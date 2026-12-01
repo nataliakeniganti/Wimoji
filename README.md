@@ -14,12 +14,13 @@
   </a>
 </p>
 
-## Why Wimoji
+## What you can do
 
-- **Browse a focused catalog:** search by name, category, Unicode value, or tags.
-- **Make it yours:** preview color, outline, duotone, and silhouette styles; then adjust palettes, strokes, badges, and skin tones.
-- **Ship in the format you need:** copy SVG markup, export ZIP files, generate PNG assets, or convert text to vector paths.
-- **Use the same library in scripts:** retrieve SVGs by emoji, icon name, ID, or Unicode code point with the Wimoji CLI.
+- **Find the right artwork:** search by name, category, Unicode value, or tags.
+- **Match your style:** preview color, outline, duotone, and silhouette; customize palettes, strokes, badges, and skin tones.
+- **Export for your product:** copy SVG markup, download selected icons as a ZIP, or generate PNGs at 64, 128, 256, and 512 px.
+- **Make text resolution-independent:** convert text to vector paths using included glyph outlines, so SVGs do not depend on fonts at render time.
+- **Automate from the terminal:** retrieve artwork by emoji, name, ID, or Unicode code point with the Wimoji CLI.
 
 ## Try the CLI
 
@@ -38,7 +39,6 @@ wimoji get "🎉" > party-popper.svg
 
 Use `--style color|outline|duotone|silhouette` and `--size <pixels>` to customize the result. Run `wimoji --help` for all commands.
 
-[Deploy website](https://github.com/nataliakeniganti/Wimoji/actions/workflows/deploy-pages.yml/badge.svg)
 [![Deploy website](https://github.com/nataliakeniganti/Wimoji/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/nataliakeniganti/Wimoji/actions/workflows/deploy-pages.yml)
 [![Generate SVGs](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-svgs.yml/badge.svg)](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-svgs.yml)
 [![Generate PNGs](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-pngs.yml/badge.svg)](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-pngs.yml)
@@ -56,12 +56,3 @@ Use `--style color|outline|duotone|silhouette` and `--size <pixels>` to customiz
 ## Announcement
 
 [Wimoji 1.0 is coming soon](https://milanszulc.blogspot.com/2026/11/wimoji-100-is-coming-soon-on-november.html).
-
-## Features
-
-- Search and browse icons by category, name, Unicode value, or tags.
-- Preview color, outline, duotone, and silhouette styles.
-- Customize palettes, stroke settings, badges, and skin tones.
-- Inspect and copy SVG markup, or export selected icons as a ZIP.
-- Generate PNG assets at 64×64, 128×128, 256×256, and 512×512.
-- Convert SVG text to vector paths using precomputed Noto Sans, Noto Sans CJK SC, and Noto Serif Devanagari glyph outlines. The resulting SVGs do not depend on fonts at render time.
