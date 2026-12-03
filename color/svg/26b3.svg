@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="ceres-symbol">
-<g stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M19 6c-6 0-10 4-10 10s4 6 7 6" />
-        <line x1="16" y1="14" x2="16" y2="27" />
-        <line x1="12" y1="22" x2="20" y2="22" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="#10B981" stroke="#059669" stroke-width="1.2" />
+        <g stroke="#FFFFFF" stroke-width="2" fill="none">
+          <path d="M18.5 8.5c-4.2 0-7 2.8-7 6.8 0 3.2 2.5 4.5 4.5 4.5" />
+          <path d="M16 14.5V24M12.8 20.5h6.4" />
+        </g>
       </g>
 </svg>

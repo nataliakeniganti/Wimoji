@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-dc">
+<defs><clipPath id="wimoji-flag-us-dc-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+      <g clip-path="url(#wimoji-flag-us-dc-clip)">
+        <rect x="2" y="6" width="28" height="20" rx="3" fill="#FFFFFF" />
+        <polygon points="8.50,8.20 8.97,9.55 10.40,9.58 9.26,10.45 9.68,11.82 8.50,11.00 7.32,11.82 7.74,10.45 6.60,9.58 8.03,9.55" fill="#E81B39" /><polygon points="16.00,8.20 16.47,9.55 17.90,9.58 16.76,10.45 17.18,11.82 16.00,11.00 14.82,11.82 15.24,10.45 14.10,9.58 15.53,9.55" fill="#E81B39" /><polygon points="23.50,8.20 23.97,9.55 25.40,9.58 24.26,10.45 24.68,11.82 23.50,11.00 22.32,11.82 22.74,10.45 21.60,9.58 23.03,9.55" fill="#E81B39" />
+        <rect x="2" y="14.4" width="28" height="2.8" fill="#E81B39" />
+        <rect x="2" y="19.6" width="28" height="2.8" fill="#E81B39" />
+      </g>
+      <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.55" />
+</svg>

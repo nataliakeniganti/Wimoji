@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="tent">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M16 5L4 25h24L16 5z" />
-          <path d="M16 5v20" />
-          <path d="M12 25l4-8 4 8" />
+          <!-- Tent Canvas &amp; Side Flank Seam -->
+          <path d="M16.0 6.8 L4.2 25.0 H27.8 Z" />
+          <line x1="16.0" y1="6.8" x2="21.8" y2="25.0" stroke-width="1.16" />
+          <!-- Open Tent Doorway &amp; Rolled Flaps -->
+          <path d="M16.0 13.6 L11.4 25.0 H20.6 Z" />
+          <line x1="16.0" y1="13.6" x2="16.0" y2="25.0" stroke-width="1.16" />
+          <!-- Guy Lines &amp; Ground Line -->
+          <path d="M5.6 22.8 L2.6 25.2 M26.4 22.8 L29.4 25.2" stroke-width="1.16" />
+          <line x1="2.2" y1="25.2" x2="29.8" y2="25.2" />
         </g>
 </svg>

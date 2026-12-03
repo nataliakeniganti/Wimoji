@@ -1,16 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="bullet-train">
-<g>
-        <!-- Pointed Long Bullet Nose Aerodynamic Shape -->
-        <path d="M3 21h24c2 0 4.5-2.5 4.5-5.5s-2.5-7.5-7.5-7.5H3v13z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2" />
-        <!-- Deep Blue Accent Stripe -->
-        <path d="M3 15h28v4H3z" fill="#1D4ED8" />
-        <!-- Pointed Dark Windshield -->
-        <path d="M22 10.5h3c3 0 4.5 1.5 4.5 3h-7.5v-3z" fill="#0F172A" />
-        <!-- Headlight on Nose -->
-        <ellipse cx="29.5" cy="17" rx="1.2" ry="0.8" fill="#FBBF24" />
-        <!-- Wheels and Ground Track -->
-        <circle cx="8" cy="23.5" r="2.2" fill="#0F172A" />
-        <circle cx="21" cy="23.5" r="2.2" fill="#0F172A" />
-        <line x1="1" y1="26" x2="31" y2="26" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-bullet-clip-color">
+            <path d="M29.0 9.6 H16.2 C13.2 9.6 10.8 11.2 8.2 13.8 C5.6 16.4 3.0 17.8 2.6 19.6 C2.3 20.8 3.2 21.8 4.8 21.8 H29.0 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Rail Track &amp; Recessed Bogie Wheels -->
+        <line x1="1.8" y1="25.4" x2="30.2" y2="25.4" stroke="#64748B" stroke-width="1.8" />
+        <rect x="9.6" y="21.0" width="5.2" height="2.6" rx="0.8" fill="#334155" />
+        <rect x="21.6" y="21.0" width="5.2" height="2.6" rx="0.8" fill="#334155" />
+        <circle cx="12.2" cy="23.4" r="1.8" fill="#0F172A" stroke="#94A3B8" stroke-width="0.7" />
+        <circle cx="24.2" cy="23.4" r="1.8" fill="#0F172A" stroke="#94A3B8" stroke-width="0.7" />
+
+        <!-- Aerodynamic Shinkansen Bullet Nose Body -->
+        <path d="M29.0 9.6 H16.2 C13.2 9.6 10.8 11.2 8.2 13.8 C5.6 16.4 3.0 17.8 2.6 19.6 C2.3 20.8 3.2 21.8 4.8 21.8 H29.0 Z" fill="#F8FAFC" fill-opacity="1" />
+        <g clip-path="url(#wimoji-bullet-clip-color)">
+          <!-- Royal Blue Lower Speed Band &amp; Aero Belly -->
+          <rect x="2" y="16.8" width="27.5" height="2.4" fill="#1D4ED8" />
+          <rect x="2" y="19.2" width="27.5" height="2.8" fill="#CBD5E1" opacity="0.65" />
+          <!-- Sloped Cockpit Glass &amp; Passenger Windows -->
+          <path d="M13.6 10.6 L8.4 14.0 H14.4 C14.9 14.0 15.2 13.6 15.2 13.0 V10.6 Z" fill="#0F172A" />
+          <path d="M13.2 11.4 L10.0 13.4 H14.4 V11.4 Z" fill="#38BDF8" opacity="0.55" />
+          <rect x="17.2" y="11.6" width="4.4" height="2.8" rx="0.6" fill="#38BDF8" stroke="#0284C7" stroke-width="0.5" />
+          <rect x="23.2" y="11.6" width="4.4" height="2.8" rx="0.6" fill="#38BDF8" stroke="#0284C7" stroke-width="0.5" />
+          <!-- Nose Headlight -->
+          <ellipse cx="4.8" cy="18.0" rx="1.1" ry="0.75" fill="#FEF08A" />
+        </g>
+        <path d="M29.0 9.6 H16.2 C13.2 9.6 10.8 11.2 8.2 13.8 C5.6 16.4 3.0 17.8 2.6 19.6 C2.3 20.8 3.2 21.8 4.8 21.8 H29.0 Z" fill="none" stroke="#475569" stroke-width="0.95" />
       </g>
 </svg>

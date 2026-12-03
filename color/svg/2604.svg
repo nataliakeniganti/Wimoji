@@ -1,7 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="comet">
-<g>
-        <path d="M18 8L5 18M19 11L4 23M20 14L8 27" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.8" />
-        <circle cx="21.5" cy="10.5" r="5" fill="#38BDF8" />
-        <circle cx="20" cy="9" r="2" fill="#FFFFFF" opacity="0.8" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="wimoji-comet-tail" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.9" />
+            <stop offset="52%" stop-color="#7DD3FC" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#E0F2FE" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="wimoji-comet-core" cx="0.38" cy="0.38" r="0.65">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="45%" stop-color="#BAE6FD" />
+            <stop offset="100%" stop-color="#0284C7" />
+          </radialGradient>
+        </defs>
+
+        <!-- Sweeping Tapered Ion &amp; Dust Tail -->
+        <path d="M6.2 18.8 L25.6 3.2 L28.8 6.8 L13.0 25.8 Z" fill="url(#wimoji-comet-tail)" />
+        <path d="M8.4 20.6 L24.8 5.2" stroke="#E0F2FE" stroke-width="1.6" opacity="0.85" />
+        <path d="M7.2 18.4 L21.0 6.8" stroke="#7DD3FC" stroke-width="1.1" opacity="0.7" />
+        <path d="M11.6 23.8 L25.2 10.6" stroke="#38BDF8" stroke-width="1.1" opacity="0.6" />
+
+        <!-- Outer Coma Glow -->
+        <circle cx="9.8" cy="22.2" r="6.4" fill="#7DD3FC" opacity="0.32" />
+
+        <!-- Icy Comet Nucleus -->
+        <circle cx="9.8" cy="22.2" r="4.5" fill="url(#wimoji-comet-core)" fill-opacity="1" stroke="#0369A1" stroke-width="0.9" />
+        <!-- Ice Facet &amp; Specular Shine -->
+        <circle cx="8.4" cy="20.7" r="1.4" fill="#FFFFFF" opacity="0.85" />
+        <circle cx="11.2" cy="23.6" r="0.9" fill="#0369A1" opacity="0.28" />
+
+        <!-- Trailing Ice &amp; Star Dust Motes -->
+        <circle cx="19.5" cy="14.5" r="0.8" fill="#E0F2FE" />
+        <circle cx="23.2" cy="9.4" r="0.65" fill="#BAE6FD" />
+        <circle cx="17.2" cy="9.8" r="0.6" fill="#7DD3FC" />
+        <circle cx="26.8" cy="7.6" r="0.55" fill="#FFFFFF" opacity="0.8" />
       </g>
 </svg>

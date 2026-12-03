@@ -6,7 +6,7 @@
         <rect x="2" y="13.1" width="28" height="5.8" fill="#FFFFFF" />
         <rect x="2" y="18.9" width="28" height="0.9" fill="#CE1126" />
         <rect x="2" y="19.8" width="28" height="6.2" fill="#1EB53A" />
-        <path d="M7.9 7.2 A2.0 2.0 0 1 0 7.9 11.2 A1.55 1.55 0 1 1 7.9 7.2 Z" fill="#FFFFFF" />
+        <path d="M8.308 7.786 A2.000 2.000 0 1 0 8.308 10.414 A1.620 1.620 0 1 1 8.308 7.786 Z" fill="#FFFFFF" />
         <circle cx="14.2" cy="7.6" r="0.48" fill="#FFFFFF" /><circle cx="16.2" cy="7.6" r="0.48" fill="#FFFFFF" /><circle cx="18.2" cy="7.6" r="0.48" fill="#FFFFFF" /><circle cx="12.2" cy="9.3" r="0.48" fill="#FFFFFF" /><circle cx="14.2" cy="9.3" r="0.48" fill="#FFFFFF" /><circle cx="16.2" cy="9.3" r="0.48" fill="#FFFFFF" /><circle cx="18.2" cy="9.3" r="0.48" fill="#FFFFFF" /><circle cx="10.2" cy="11" r="0.48" fill="#FFFFFF" /><circle cx="12.2" cy="11" r="0.48" fill="#FFFFFF" /><circle cx="14.2" cy="11" r="0.48" fill="#FFFFFF" /><circle cx="16.2" cy="11" r="0.48" fill="#FFFFFF" /><circle cx="18.2" cy="11" r="0.48" fill="#FFFFFF" />
       </g>
       <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.55" />

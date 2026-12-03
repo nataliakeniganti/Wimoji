@@ -1,13 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="hospital">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="5" width="22" height="23" rx="1.8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2" />
-        <!-- Prominent Red Medical Cross Emblem -->
-        <rect x="14.25" y="8" width="3.5" height="9" fill="#EF4444" />
-        <rect x="11.5" y="10.75" width="9" height="3.5" fill="#EF4444" />
-        <!-- Emergency Glass Entrance -->
-        <rect x="8" y="19" width="3.5" height="3.5" rx="0.5" fill="#38BDF8" />
-        <rect x="20.5" y="19" width="3.5" height="3.5" rx="0.5" fill="#38BDF8" />
-        <rect x="13.5" y="21" width="5" height="7" fill="#0284C7" />
-        <line x1="16" y1="21" x2="16" y2="28" stroke="#FFFFFF" stroke-width="0.6" />
+        <!-- Flanking Hospital Wings -->
+        <rect x="4" y="12" width="5.2" height="16" rx="0.6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.8" />
+        <rect x="22.8" y="12" width="5.2" height="16" rx="0.6" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.8" />
+        <!-- Central Tower -->
+        <rect x="9" y="4.5" width="14" height="23.5" rx="1" fill="#F8FAFC" fill-opacity="1" stroke="#94A3B8" stroke-width="0.9" />
+        <rect x="9" y="4.5" width="14" height="2.0" rx="0.6" fill="#EF4444" />
+
+        <!-- Red Medical Cross Sign -->
+        <circle cx="16" cy="11.0" r="4.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.6" />
+        <path d="M14.9 8.2 H17.1 V9.9 H18.8 V12.1 H17.1 V13.8 H14.9 V12.1 H13.2 V9.9 H14.9 Z" fill="#EF4444" />
+
+        <!-- Hospital Glass Windows -->
+        <g fill="#38BDF8">
+          <rect x="5.4" y="14.8" width="2.4" height="2.6" rx="0.4" />
+          <rect x="5.4" y="19.0" width="2.4" height="2.6" rx="0.4" />
+          <rect x="24.2" y="14.8" width="2.4" height="2.6" rx="0.4" />
+          <rect x="24.2" y="19.0" width="2.4" height="2.6" rx="0.4" />
+          <rect x="11.0" y="16.8" width="3.4" height="2.6" rx="0.4" />
+          <rect x="17.6" y="16.8" width="3.4" height="2.6" rx="0.4" />
+        </g>
+
+        <!-- Emergency Canopy &amp; Sliding Glass Entrance -->
+        <rect x="12.5" y="22.2" width="7" height="5.8" fill="#0284C7" />
+        <line x1="16" y1="22.2" x2="16" y2="28" stroke="#FFFFFF" stroke-width="0.65" />
+        <rect x="11.2" y="21.0" width="9.6" height="1.4" rx="0.5" fill="#EF4444" />
       </g>
 </svg>

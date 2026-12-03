@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-vt">
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="2" y="6" width="28" height="20" rx="3" />
+      <path d="M12.6 11.0 H19.4 V15.8 C19.4 18.2 16 19.8 16 19.8 C16 19.8 12.6 18.2 12.6 15.8 Z" stroke-width="0.95" />
+         <polygon points="16,12.0 14.3,15.8 17.7,15.8" stroke-width="0.8" />
+    </g>
+</svg>

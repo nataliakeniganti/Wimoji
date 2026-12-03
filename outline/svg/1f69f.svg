@@ -1,15 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="suspension-railway">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Overhead Track &amp; Support -->
-          <line x1="2" y1="5" x2="30" y2="5" />
-          <!-- Suspension Bogie Arms -->
-          <line x1="10" y1="5" x2="10" y2="13" />
-          <line x1="22" y1="5" x2="22" y2="13" />
-          <!-- Suspended Passenger Car -->
-          <rect x="5" y="13" width="22" height="13" rx="2" />
-          <!-- Windows -->
-          <rect x="8" y="16" width="4" height="5" rx="0.5" />
-          <rect x="14" y="16" width="4" height="5" rx="0.5" />
-          <rect x="20" y="16" width="4" height="5" rx="0.5" />
+          <!-- Overhead Steel Rail Girder &amp; Truss Bracing -->
+          <rect x="2.0" y="4.8" width="28.0" height="3.0" rx="0.6" />
+          <path d="M3.0 7.4 L6.0 5.3 L9.0 7.4 L12.0 5.3 L15.0 7.4 L18.0 5.3 L21.0 7.4 L24.0 5.3 L27.0 7.4 L29.4 5.6" stroke-width="1.16" />
+          <!-- Twin Bogie Clamps &amp; Hanger Struts -->
+          <rect x="10.7" y="4.2" width="3.2" height="3.8" rx="0.6" stroke-width="1.16" />
+          <rect x="21.3" y="4.2" width="3.2" height="3.8" rx="0.6" stroke-width="1.16" />
+          <path d="M11.3 8.0 H13.3 L13.8 13.8 H10.8 Z" />
+          <path d="M21.9 8.0 H23.9 L24.4 13.8 H21.4 Z" />
+          <!-- Streamlined Suspended Coach -->
+          <path d="M28.2 13.8 H11.2 C8.8 13.8 6.8 15.2 5.0 18.0 L3.5 20.6 C3.0 21.5 2.8 22.4 2.8 23.4 C2.8 24.6 3.7 25.6 5.0 25.6 H27.2 C28.2 25.6 29.0 24.8 29.0 23.8 V14.6 C29.0 14.1 28.7 13.8 28.2 13.8 Z" />
+          <!-- Sloped Windshield, Windows, Boarding Door &amp; Beltline -->
+          <path d="M10.8 15.4 L6.4 20.0 H11.6 V15.4 Z" stroke-width="1.16" />
+          <rect x="13.4" y="15.6" width="4.2" height="4.2" rx="0.6" stroke-width="1.16" />
+          <rect x="19.2" y="15.4" width="3.8" height="9.0" rx="0.5" stroke-width="1.16" />
+          <rect x="24.4" y="15.6" width="3.2" height="4.2" rx="0.6" stroke-width="1.16" />
+          <line x1="3.8" y1="21.6" x2="28.6" y2="21.6" stroke-width="1.16" />
         </g>
 </svg>

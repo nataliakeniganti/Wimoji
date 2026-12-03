@@ -1,9 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="fountain">
-<g>
-        <ellipse cx="16" cy="25" rx="11" ry="3.5" fill="#64748B" />
-        <rect x="14" y="17" width="4" height="8" fill="#475569" />
-        <ellipse cx="16" cy="17" rx="7" ry="2.5" fill="#64748B" />
-        <path d="M16 17c0-6-6-7-6-13" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none" />
-        <path d="M16 17c0-6 6-7 6-13" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Lower Stone Basin &amp; Shimmering Pool -->
+        <path d="M5.0 24.0 V26.0 C5.0 27.8 9.9 29.0 16.0 29.0 C22.1 29.0 27.0 27.8 27.0 26.0 V24.0 Z" fill="#94A3B8" stroke="#64748B" stroke-width="0.75" />
+        <ellipse cx="16" cy="24.0" rx="11.0" ry="2.8" fill="#E2E8F0" stroke="#64748B" stroke-width="0.75" />
+        <ellipse cx="16" cy="24.1" rx="9.4" ry="2.0" fill="#0284C7" />
+        <path d="M10.5 24.2 Q16 25.0 21.5 24.2" fill="none" stroke="#E0F2FE" stroke-width="0.65" opacity="0.75" />
+
+        <!-- Center Pedestal Column &amp; Lower Spill Arcs -->
+        <rect x="14.2" y="18.2" width="3.6" height="5.8" fill="#94A3B8" stroke="#64748B" stroke-width="0.65" />
+        <path d="M10.8 16.6 C8.8 17.8 8.2 20.8 8.2 23.8" fill="none" stroke="#7DD3FC" stroke-width="1.35" />
+        <path d="M21.2 16.6 C23.2 17.8 23.8 20.8 23.8 23.8" fill="none" stroke="#7DD3FC" stroke-width="1.35" />
+
+        <!-- Upper Scalloped Stone Bowl -->
+        <path d="M10.0 15.2 H22.0 C21.5 17.6 19.2 18.6 16.0 18.6 C12.8 18.6 10.5 17.6 10.0 15.2 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="0.75" />
+        <ellipse cx="16" cy="15.2" rx="5.4" ry="1.0" fill="#0284C7" />
+
+        <!-- Tall Sparkling Water Jet &amp; Cascading Spray -->
+        <path d="M16 15.2 V4.8" stroke="#7DD3FC" stroke-width="2.1" />
+        <path d="M16 15.2 V5.6" stroke="#FFFFFF" stroke-width="0.8" opacity="0.85" />
+        <path d="M16 11.8 C15.6 5.8 9.2 5.8 7.6 14.8" fill="none" stroke="#7DD3FC" stroke-width="1.45" />
+        <path d="M16 11.8 C16.4 5.8 22.8 5.8 24.4 14.8" fill="none" stroke="#7DD3FC" stroke-width="1.45" />
+        <circle cx="9.6" cy="5.6" r="0.65" fill="#E0F2FE" />
+        <circle cx="22.4" cy="5.6" r="0.65" fill="#E0F2FE" />
+        <circle cx="16.0" cy="3.6" r="0.7" fill="#FFFFFF" />
       </g>
 </svg>

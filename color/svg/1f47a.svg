@@ -1,12 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="goblin">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="16" cy="17" r="10" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
-        <!-- Thick bushy eyebrows and mustache -->
-        <path d="M10 12 L14 13 M22 12 L18 13" stroke="#FFFFFF" stroke-width="1.8" />
-        <circle cx="12" cy="15" r="1.2" fill="#0F172A" />
-        <circle cx="20" cy="15" r="1.2" fill="#0F172A" />
-        <!-- Famous long protruding nose -->
-        <rect x="7" y="16" width="9" height="3.5" rx="1.7" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
-        <path d="M12 23 C14 25 18 25 20 23" stroke="#1E293B" stroke-width="1.8" fill="none" />
+        <!-- Red mask with soft highlight -->
+        <path d="M5.5 14 C5.5 8 9.5 4.5 16 4.5 C22.5 4.5 26.5 8 26.5 14 C26.5 19.5 24 24 20.5 26.2 C18.2 27.4 13.8 27.4 11.5 26.2 C8 24 5.5 19.5 5.5 14 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+        <ellipse cx="14" cy="11" rx="8.5" ry="6" opacity="0.22" fill="#FCA5A5" />
+        <!-- Cheek wrinkles -->
+        <path d="M8 18 C9 19.5 10 20 11.2 20.2 M23.5 17 C23 18.5 22.2 19.4 21 20" stroke="#991B1B" stroke-width="0.8" fill="none" opacity="0.7" />
+        <!-- Long protruding nose with shaded underside -->
+        <path d="M14.2 12.5 C17.5 12.3 22.5 14.6 27.6 19.2 C29.2 20.8 27.8 23.6 25.2 23 C21 22.2 17 20.6 14.2 18.6 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.8" />
+        <path d="M14.4 18.4 C17.4 20.4 21.2 22 25.2 22.8 C27.4 23.2 28.6 21.6 28 20.4 C25 21.4 19.5 20.6 14.4 17.2 Z" fill="#991B1B" opacity="0.35" stroke="none" />
+        <path d="M17 13.6 C19.6 14.2 22.6 16 25 18" stroke="#FCA5A5" stroke-width="1" fill="none" opacity="0.6" />
+        <!-- Eyes: white, brown iris, dark pupil -->
+        <ellipse cx="11" cy="13.4" rx="2.5" ry="1.8" transform="rotate(18 11 13.4)" fill="#FFFFFF" stroke="#3B1A14" stroke-width="0.6" />
+        <circle cx="11.3" cy="13.7" r="1.25" fill="#8D5524" />
+        <circle cx="11.3" cy="13.7" r="0.6" fill="#1E0F0A" />
+        <ellipse cx="20.6" cy="13" rx="2.5" ry="1.8" transform="rotate(-18 20.6 13)" fill="#FFFFFF" stroke="#3B1A14" stroke-width="0.6" />
+        <circle cx="20.3" cy="13.3" r="1.25" fill="#8D5524" />
+        <circle cx="20.3" cy="13.3" r="0.6" fill="#1E0F0A" />
+        <!-- Thick angry brows slanting down toward the nose -->
+        <path d="M7 8.6 L13.8 12" stroke="#3B1A14" stroke-width="2.6" fill="none" />
+        <path d="M25 8 L18 11.4" stroke="#3B1A14" stroke-width="2.6" fill="none" />
+        <!-- Dark moustache and downturned mouth -->
+        <path d="M6.8 19.4 C9.5 19.4 11.6 20.8 12.6 22.6" stroke="#3B1A14" stroke-width="2.2" fill="none" />
+        <path d="M9.8 24.6 C12.2 22 17.6 22 20.6 24.6" stroke="#3B1A14" stroke-width="2" fill="none" />
       </g>
 </svg>

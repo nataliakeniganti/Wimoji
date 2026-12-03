@@ -1,14 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="skateboard">
-<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Front &amp; Rear Polyurethane Wheels -->
-        <circle cx="9" cy="22.5" r="2.8" fill="#EF4444" stroke="#991B1B" stroke-width="0.8" />
-        <circle cx="23" cy="25" r="2.8" fill="#EF4444" stroke="#991B1B" stroke-width="0.8" />
-        <!-- Metal Trucks -->
-        <rect x="8" y="19" width="3" height="3" fill="#64748B" />
-        <rect x="22" y="21.5" width="3" height="3" fill="#64748B" />
-        <!-- Skateboard Deck with Grip Tape -->
-        <path d="M3.5 13.5c1.2-2.5 4.5-1.5 7 1l11 6c2.5 1.5 5.5 1.2 7-1" stroke="#1E293B" stroke-width="4.2" fill="none" />
-        <!-- Wooden Core Underside Stripe -->
-        <path d="M3.5 14.5c1.2-2.5 4.5-1.5 7 1l11 6c2.5 1.5 5.5 1.2 7-1" stroke="#F59E0B" stroke-width="1.2" fill="none" />
+<g stroke-linecap="round" stroke-linejoin="round" transform="rotate(24 16 16)">
+        <!-- Far Wheels (3/4 depth peek) -->
+        <circle cx="11.2" cy="19.6" r="2.0" fill="#B91C1C" />
+        <circle cx="20.8" cy="19.6" r="2.0" fill="#B91C1C" />
+        <!-- Brushed Aluminum Trucks -->
+        <path d="M8.0 16.5 H11.2 L10.2 20.0 H9.0 Z" fill="#94A3B8" stroke="#475569" stroke-width="0.55" />
+        <path d="M20.8 16.5 H24.0 L23.0 20.0 H21.8 Z" fill="#94A3B8" stroke="#475569" stroke-width="0.55" />
+        <!-- Near Polyurethane Wheels &amp; Bearings -->
+        <circle cx="9.4" cy="20.4" r="2.4" fill="#EF4444" stroke="#991B1B" stroke-width="0.6" />
+        <circle cx="9.4" cy="20.4" r="0.85" fill="#F8FAFC" />
+        <circle cx="22.6" cy="20.4" r="2.4" fill="#EF4444" stroke="#991B1B" stroke-width="0.6" />
+        <circle cx="22.6" cy="20.4" r="0.85" fill="#F8FAFC" />
+        <!-- Contoured Maple Deck + Grip Tape + Graphic Bottom -->
+        <path d="M3.2 12.2 C4.6 14.0 6.2 14.6 8.2 14.6 H23.8 C25.8 14.6 27.4 14.0 28.8 12.2 C29.4 13.0 28.8 14.4 27.4 15.4 C26.2 16.2 24.8 16.6 23.4 16.6 H8.6 C7.2 16.6 5.8 16.2 4.6 15.4 C3.2 14.4 2.6 13.0 3.2 12.2 Z" fill="#0EA5E9" stroke="#1E293B" stroke-width="0.6" />
+        <path d="M3.2 12.2 C4.6 14.0 6.2 14.6 8.2 14.6 H23.8 C25.8 14.6 27.4 14.0 28.8 12.2 C28.5 13.1 26.8 15.2 23.6 15.3 H8.4 C5.2 15.2 3.5 13.1 3.2 12.2 Z" fill="#1E293B" />
+        <path d="M4.2 14.2 Q6.5 15.8 8.8 15.8 H23.2 Q25.5 15.8 27.8 14.2" fill="none" stroke="#F59E0B" stroke-width="0.95" />
       </g>
 </svg>

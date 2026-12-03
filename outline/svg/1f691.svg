@@ -1,9 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="ambulance">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M4 20h24v-8l-4-4h-8l-4 4H4v8z" />
-          <circle cx="9" cy="23" r="2.5" />
-          <circle cx="23" cy="23" r="2.5" />
-          <!-- Red cross -->
-          <path d="M12 14h4M14 12v4" />
+          <!-- Flush Roof Siren Lightbar -->
+          <rect x="13.6" y="5.6" width="4.4" height="2.0" rx="0.6" stroke-width="1.16" />
+          <!-- Body Shell -->
+          <path d="M3.6 9.8 C3.6 8.4 4.6 7.6 6.0 7.6 H19.4 C21.2 7.6 22.4 8.2 23.6 9.8 L26.0 13.4 L28.0 14.4 C28.8 14.8 29.2 15.6 29.2 16.6 V21.4 C29.2 22.0 28.6 22.4 27.8 22.4 H26.2 C25.9 20.6 24.8 19.6 23.2 19.6 C21.6 19.6 20.5 20.6 20.2 22.4 H11.8 C11.5 20.6 10.4 19.6 8.8 19.6 C7.2 19.6 6.1 20.6 5.8 22.4 H4.4 C3.9 22.4 3.6 22.0 3.6 21.4 Z" />
+          <!-- Cab Windshield &amp; Star of Life -->
+          <path d="M19.8 9.6 H22.6 L24.6 13.6 H19.8 Z" stroke-width="1.16" />
+          <g stroke-width="1.44">
+            <line x1="11.0" y1="10.0" x2="11.0" y2="15.6" />
+            <line x1="8.58" y1="11.4" x2="13.42" y2="14.2" />
+            <line x1="8.58" y1="14.2" x2="13.42" y2="11.4" />
+          </g>
+          <line x1="3.8" y1="17.8" x2="29.0" y2="17.8" stroke-width="1.16" />
+          <!-- Tires -->
+          <circle cx="8.8" cy="22.6" r="2.8" />
+          <circle cx="23.2" cy="22.6" r="2.8" />
         </g>
 </svg>

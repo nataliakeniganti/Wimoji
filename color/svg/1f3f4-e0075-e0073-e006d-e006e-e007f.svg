@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-mn">
+<defs><clipPath id="wimoji-flag-us-mn-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+      <g clip-path="url(#wimoji-flag-us-mn-clip)">
+        <rect x="2" y="6" width="28" height="20" rx="3" fill="#52C4E8" />
+        <path d="M2 6 H14.5 L10.2 16 L14.5 26 H2 Z" fill="#002D5D" />
+        <polygon points="6.80,13.00 7.24,14.94 8.92,13.88 7.86,15.56 9.80,16.00 7.86,16.44 8.92,18.12 7.24,17.06 6.80,19.00 6.36,17.06 4.68,18.12 5.74,16.44 3.80,16.00 5.74,15.56 4.68,13.88 6.36,14.94" fill="#FFFFFF" />
+      </g>
+      <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#0284C7" stroke-width="0.8" opacity="0.45" />
+</svg>

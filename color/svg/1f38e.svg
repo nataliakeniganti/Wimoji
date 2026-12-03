@@ -1,16 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="japanese-dolls">
-<g>
-        <!-- Left Doll: Emperor (Blue Kimono) -->
-        <path d="M5.5 25c0-6 2.5-9 5.5-9s5.5 3 5.5 9h-11z" fill="#38BDF8" stroke="#0369A1" stroke-width="1" />
-        <!-- Emperor Head &amp; Crown -->
-        <circle cx="11" cy="11.5" r="3.8" fill="#FED7AA" />
-        <path d="M7.5 11c0-2.5 1.5-4 3.5-4s3.5 1.5 3.5 4z" fill="#0F172A" />
-        <rect x="10.2" y="5" width="1.6" height="3" fill="#0F172A" />
-        <!-- Right Doll: Empress (Pink/Red Kimono) -->
-        <path d="M15.5 25c0-6 2.5-9 5.5-9s5.5 3 5.5 9h-11z" fill="#EC4899" stroke="#BE185D" stroke-width="1" />
-        <!-- Empress Head &amp; Golden Headdress Tiara -->
-        <circle cx="21" cy="11.5" r="3.8" fill="#FED7AA" />
-        <path d="M17.5 11.5c0-2.5 1.5-4 3.5-4s3.5 1.5 3.5 4z" fill="#0F172A" />
-        <polygon points="21,5 23,8 19,8" fill="#FBBF24" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Red Dais Carpet &amp; Lacquer Base (Hinadan) -->
+        <rect x="2.0" y="24.5" width="28.0" height="3.0" rx="0.7" fill="#EF4444" stroke="#E65100" stroke-width="0.95" />
+        <rect x="1.6" y="27.4" width="28.8" height="2.3" rx="0.7" fill="#451A03" stroke="#78350F" stroke-width="0.9" />
+        <!-- Lacquer Gold Floral Medallions -->
+        <circle cx="6.5" cy="28.55" r="0.6" fill="#FBBF24" />
+        <circle cx="16.0" cy="28.55" r="0.7" fill="#FBBF24" />
+        <circle cx="25.5" cy="28.55" r="0.6" fill="#FBBF24" />
+
+        <!-- Tatami Pedestal Mats under Dolls -->
+        <rect x="3.8" y="23.4" width="11.0" height="1.6" rx="0.45" fill="#ECFDF5" stroke="#E65100" stroke-width="0.85" />
+        <rect x="17.2" y="23.4" width="11.0" height="1.6" rx="0.45" fill="#ECFDF5" stroke="#E65100" stroke-width="0.85" />
+
+        <!-- LEFT DOLL: Emperor (Odairi-sama) -->
+        <path d="M6.6 15.2 C5.1 17.6 3.7 20.5 3.6 23.5 L15.0 23.5 C14.9 20.5 13.5 17.6 12.0 15.2 Z" fill="#2563EB" stroke="#E65100" stroke-width="1.05" />
+        <!-- Layered Sleeve Border &amp; Gold/Purple Court Sash -->
+        <path d="M5.7 18.0 L4.5 22.8 M12.9 18.0 L14.1 22.8" fill="none" stroke="#FB8C00" stroke-width="0.95" />
+        <path d="M8.4 19.6 L10.2 19.6 L10.5 23.1 L8.1 23.1 Z" fill="#7C3AED" stroke="#E65100" stroke-width="0.7" />
+        <path d="M7.4 15.1 L9.3 18.0 L11.2 15.1 Z" fill="#FEF3C7" stroke="#E65100" stroke-width="0.8" />
+        <!-- Emperor Wooden Shaku Scepter &amp; Hands -->
+        <path d="M7.4 15.7 L8.5 15.7 L8.3 20.2 L7.6 20.2 Z" fill="#FDE68A" stroke="#E65100" stroke-width="0.85" />
+        <circle cx="8.4" cy="19.3" r="1.05" fill="#FFFFFF" stroke="#E65100" stroke-width="0.9" />
+        <circle cx="10.2" cy="19.3" r="1.05" fill="#FFFFFF" stroke="#E65100" stroke-width="0.9" />
+        <!-- Emperor Head, Hair &amp; Kanmuri Crown -->
+        <path d="M6.2 11.8 A3.1 3.3 0 1 0 12.4 11.8 A3.1 3.3 0 1 0 6.2 11.8 Z" fill="#FFFFFF" stroke="#E65100" stroke-width="1.05" />
+        <path d="M6.2 11.5 C6.0 8.9 7.5 7.9 9.3 7.9 C11.1 7.9 12.6 8.9 12.4 11.5 C11.7 10.1 10.6 9.5 9.3 9.3 C8.0 9.5 6.9 10.1 6.2 11.5 Z" fill="#1E293B" stroke="#E65100" stroke-width="0.95" />
+        <path d="M9.3 6.5 L9.8 1.7 L11.2 2.0 L10.3 6.5 Z" fill="#1E293B" stroke="#E65100" stroke-width="0.85" />
+        <path d="M8.0 8.2 L8.0 6.7 C8.0 6.1 10.6 6.1 10.6 6.7 L10.6 8.2 Z" fill="#1E293B" stroke="#E65100" stroke-width="0.85" />
+        <line x1="7.2" y1="7.4" x2="11.4" y2="7.4" stroke="#FBBF24" stroke-width="0.85" />
+        <!-- Emperor Face (person-standing style) -->
+        <circle cx="8.1" cy="12.0" r="0.6" fill="#37474F" />
+        <circle cx="10.5" cy="12.0" r="0.6" fill="#37474F" />
+        <path d="M8.5 13.3 C9.0 13.85 9.6 13.85 10.1 13.3" fill="none" stroke="#37474F" stroke-width="0.75" />
+
+        <!-- RIGHT DOLL: Empress (Ohina-sama) -->
+        <path d="M20.0 15.2 C18.5 17.6 17.1 20.5 17.0 23.5 L28.4 23.5 C28.3 20.5 26.9 17.6 25.4 15.2 Z" fill="#EF4444" stroke="#E65100" stroke-width="1.05" />
+        <!-- Layered Junihitoe Sleeve Trim &amp; Flowing Orange Cords -->
+        <path d="M19.1 17.8 L17.9 22.8 M26.3 17.8 L27.5 22.8" fill="none" stroke="#FB923C" stroke-width="0.95" />
+        <path d="M21.9 21.0 L21.7 23.2 M23.5 21.0 L23.7 23.2" fill="none" stroke="#FBBF24" stroke-width="0.85" />
+        <path d="M20.8 15.1 L22.7 17.6 L24.6 15.1 Z" fill="#FEF3C7" stroke="#E65100" stroke-width="0.8" />
+        <!-- Empress Open Folding Fan (Hiogi) &amp; Hands -->
+        <path d="M19.0 18.6 Q22.7 15.9 26.4 18.6 L22.7 20.9 Z" fill="#FFFBEB" stroke="#E65100" stroke-width="0.85" />
+        <path d="M22.7 20.4 L20.9 18.0 M22.7 20.4 L22.7 17.2 M22.7 20.4 L24.5 18.0" fill="none" stroke="#D97706" stroke-width="0.5" />
+        <circle cx="22.7" cy="18.2" r="0.65" fill="#16A34A" />
+        <circle cx="21.7" cy="20.5" r="0.95" fill="#FFFFFF" stroke="#E65100" stroke-width="0.9" />
+        <circle cx="23.7" cy="20.5" r="0.95" fill="#FFFFFF" stroke="#E65100" stroke-width="0.9" />
+        <!-- Empress Osuberakashi Hair Halo, Face &amp; Golden Crown -->
+        <path d="M18.2 12.6 C18.0 8.9 20.1 7.2 22.7 7.2 C25.3 7.2 27.4 8.9 27.2 12.6 C26.7 14.3 25.5 14.9 24.5 14.6 L20.9 14.6 C19.9 14.9 18.7 14.3 18.2 12.6 Z" fill="#1E293B" stroke="#E65100" stroke-width="1.0" />
+        <path d="M19.6 12.0 A3.1 3.3 0 1 0 25.8 12.0 A3.1 3.3 0 1 0 19.6 12.0 Z" fill="#FFFFFF" stroke="#E65100" stroke-width="1.05" />
+        <path d="M19.7 11.4 C20.2 9.1 21.4 8.7 22.7 8.7 C24.0 8.7 25.2 9.1 25.7 11.4 C24.8 10.1 23.6 9.6 22.7 9.4 C21.8 9.6 20.6 10.1 19.7 11.4 Z" fill="#1E293B" stroke="#E65100" stroke-width="0.9" />
+        <path d="M20.8 7.5 L21.2 5.4 L22.1 6.7 L22.7 4.9 L23.3 6.7 L24.2 5.4 L24.6 7.5 Z" fill="#FBBF24" stroke="#E65100" stroke-width="0.85" />
+        <!-- Empress Face (person-standing style) -->
+        <circle cx="21.5" cy="12.2" r="0.6" fill="#37474F" />
+        <circle cx="23.9" cy="12.2" r="0.6" fill="#37474F" />
+        <path d="M21.9 13.5 C22.4 14.05 23.0 14.05 23.5 13.5" fill="none" stroke="#37474F" stroke-width="0.75" />
       </g>
 </svg>

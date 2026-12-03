@@ -10,7 +10,7 @@
         <!-- Bittersweet Smile -->
         <path d="M11 18.8c1.2 2.4 3.2 3 5 3s3.8-.6 5-3" stroke="#37474F" stroke-width="2" stroke-linecap="round" fill="none" />
         <!-- Single Glossy Teardrop -->
-        <path d="M22.6 15.6 C22.6 15.6 25.6 19.4 25.6 21.4 C25.6 23 24.2 24.2 22.6 24.2 C21 24.2 19.6 23 19.6 21.4 C19.6 19.4 22.6 15.6 22.6 15.6 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.8" />
-        <circle cx="21.8" cy="21.4" r="0.7" fill="#FFFFFF" opacity="0.85" />
+        <path d="M22.6 15.6 C23.5 17.8 25.5 19.3 25.5 21.6 C25.5 23.4 24.2 24.6 22.6 24.6 C21 24.6 19.7 23.4 19.7 21.6 C19.7 19.3 21.7 17.8 22.6 15.6 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
+        <ellipse cx="21.6" cy="22" rx="0.65" ry="1.25" fill="#FFFFFF" />
       </g>
 </svg>

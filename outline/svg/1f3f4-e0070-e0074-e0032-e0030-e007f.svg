@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-pt-20">
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="2" y="6" width="28" height="20" rx="3" />
+          <line x1="13.2" y1="6" x2="13.2" y2="26" stroke-width="1" />
+          <path d="M4.2 8.2 H7.6 V10.8 C7.6 12.2 5.9 13.2 5.9 13.2 C5.9 13.2 4.2 12.2 4.2 10.8 Z" stroke-width="0.85" />
+          <path d="M13.2 14.0 C14.6 13.6 16.4 14.2 17.6 15.6 C15.8 15.5 14.6 16.0 13.4 17.2 L12.0 19.2 L11.4 16.8 C10.0 15.8 8.8 15.5 8.8 15.5 C10.4 14.2 11.8 13.6 13.2 14.0 Z" stroke-width="0.85" />
+          <circle cx="9.21" cy="12.03" r="0.38" fill="#000000" stroke="none" /><circle cx="9.89" cy="11.03" r="0.38" fill="#000000" stroke="none" /><circle cx="10.84" cy="10.26" r="0.38" fill="#000000" stroke="none" /><circle cx="11.97" cy="9.77" r="0.38" fill="#000000" stroke="none" /><circle cx="13.2" cy="9.6" r="0.38" fill="#000000" stroke="none" /><circle cx="14.43" cy="9.77" r="0.38" fill="#000000" stroke="none" /><circle cx="15.56" cy="10.26" r="0.38" fill="#000000" stroke="none" /><circle cx="16.51" cy="11.03" r="0.38" fill="#000000" stroke="none" /><circle cx="17.19" cy="12.03" r="0.38" fill="#000000" stroke="none" />
+        </g>
+</svg>

@@ -1,7 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="fuel-pump">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="5" y="7" width="14" height="20" rx="3" />
-          <rect x="8" y="10" width="8" height="6" rx="1" />
-          <path d="M19 12h2a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2h-1v-4" />
+          <!-- Main Pump Housing &amp; Base Plinth -->
+          <path d="M6.2 7.2 C6.2 5.4 7.4 4.4 9.2 4.4 H15.8 C17.6 4.4 18.8 5.4 18.8 7.2 V25.2 H6.2 Z" />
+          <rect x="4.5" y="25.2" width="16.0" height="2.6" rx="0.8" />
+          <!-- Meter Screen -->
+          <rect x="8.4" y="7.4" width="8.2" height="5.6" rx="0.9" stroke-width="1.16" />
+          <line x1="10.0" y1="10.2" x2="15.0" y2="10.2" stroke-width="1.16" />
+          <!-- Fuel Drop Emblem -->
+          <path d="M12.5 16.0 C12.5 16.0 10.4 18.4 10.4 19.8 A2.1 2.1 0 0 0 14.6 19.8 C14.6 18.4 12.5 16.0 12.5 16.0 Z" stroke-width="1.16" />
+          <!-- Hose &amp; Dispensing Nozzle -->
+          <path d="M18.8 11.4 H20.8 C22.5 11.4 23.6 12.6 23.6 14.4 V22.2 C23.6 23.8 24.8 24.6 26.0 24.4 C27.2 24.2 27.8 23.0 27.8 21.4 V11.2" />
+          <path d="M27.8 11.2 L25.0 7.8 M27.8 11.2 L28.4 9.2" stroke-width="1.16" />
         </g>
 </svg>

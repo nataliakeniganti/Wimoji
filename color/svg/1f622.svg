@@ -8,7 +8,8 @@
         <ellipse cx="20.5" cy="13.5" rx="1.6" ry="2.2" fill="#37474F" />
         <circle cx="12" cy="12.8" r="0.6" fill="#FFFFFF" />
         <circle cx="21" cy="12.8" r="0.6" fill="#FFFFFF" />
-        <path d="M7.5 15 C6.5 15 5.5 16.8 6.5 19 C7.5 20.8 9 19.8 8.8 17.5 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
+        <path d="M8.4 15.4 C9.3 17.6 11.1 19.2 11.1 21.5 C11.1 23.3 9.9 24.5 8.4 24.5 C6.9 24.5 5.7 23.3 5.7 21.5 C5.7 19.2 7.5 17.6 8.4 15.4 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
+        <ellipse cx="7.4" cy="21.9" rx="0.65" ry="1.25" fill="#FFFFFF" />
         <path d="M11.5 21.5 C13 19.2 19 19.2 20.5 21.5" stroke="#37474F" stroke-width="2.2" stroke-linecap="round" fill="none" />
       </g>
 </svg>

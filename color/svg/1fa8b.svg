@@ -1,9 +1,39 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="meteor">
-<g>
-        <!-- Fiery Flame Trails -->
-        <path d="M18 8L5 18M19 11L4 23M20 14L8 27" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" opacity="0.85" />
-        <!-- Burning Space Rock / Meteorite Head -->
-        <circle cx="21.5" cy="10.5" r="5" fill="#EA580C" />
-        <circle cx="20" cy="9" r="2" fill="#FEF08A" opacity="0.9" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="wimoji-meteor-fire" x1="0.1" y1="0.9" x2="0.9" y2="0.1">
+            <stop offset="0%" stop-color="#DC2626" />
+            <stop offset="48%" stop-color="#F97316" />
+            <stop offset="100%" stop-color="#FACC15" stop-opacity="0.1" />
+          </linearGradient>
+          <linearGradient id="wimoji-meteor-core" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stop-color="#78350F" />
+            <stop offset="65%" stop-color="#9A3412" />
+            <stop offset="100%" stop-color="#EA580C" />
+          </linearGradient>
+        </defs>
+
+        <!-- Outer Blazing Flame Envelope &amp; Shockwave -->
+        <path d="M6.2 18.4 C3.8 21.0 4.2 25.2 7.0 27.0 C9.8 28.6 13.4 27.6 15.2 24.8 C19.2 19.2 24.0 12.2 28.4 3.8 C20.6 8.6 12.8 13.0 6.2 18.4 Z" fill="url(#wimoji-meteor-fire)" fill-opacity="0.92" />
+        <!-- Inner Superheated Golden Flame Sheath -->
+        <path d="M7.4 19.2 C5.6 21.2 5.8 24.2 7.8 25.6 C10.0 26.8 12.8 25.8 14.0 23.8 C17.4 19.0 21.2 13.8 24.8 7.4 C18.6 11.4 12.4 15.0 7.4 19.2 Z" fill="#FACC15" opacity="0.8" />
+        <!-- White-Hot Leading Shockwave Rim -->
+        <path d="M5.4 20.6 C4.4 23.2 5.8 25.8 8.4 26.6" stroke="#FEF08A" stroke-width="1.3" fill="none" opacity="0.9" />
+
+        <!-- Forked Flame Plume Streaks -->
+        <path d="M13.8 16.4 L23.6 7.8 M16.4 18.6 L24.6 11.4 M10.6 16.8 L19.4 9.6" stroke="#FB923C" stroke-width="1.25" fill="none" opacity="0.8" />
+
+        <!-- Jagged Cratered Space Rock / Meteorite -->
+        <path d="M7.5 19.8 L10.6 18.4 L13.4 20.0 L13.8 23.0 L11.4 25.2 L8.0 24.8 L6.6 22.2 Z" fill="url(#wimoji-meteor-core)" stroke="#451A03" stroke-width="0.95" />
+        <!-- Craters &amp; Glowing Molten Cracks -->
+        <circle cx="9.6" cy="21.4" r="1.0" fill="#451A03" opacity="0.55" />
+        <circle cx="11.6" cy="23.2" r="0.65" fill="#451A03" opacity="0.5" />
+        <path d="M7.4 22.8 L9.0 23.8 L10.8 24.4" stroke="#FDBA74" stroke-width="0.8" fill="none" opacity="0.85" />
+
+        <!-- Flying Molten Embers -->
+        <circle cx="19.6" cy="8.4" r="0.85" fill="#FDE047" />
+        <circle cx="23.4" cy="13.8" r="0.75" fill="#F97316" />
+        <circle cx="16.2" cy="11.2" r="0.65" fill="#FEF08A" />
+        <circle cx="26.2" cy="9.2" r="0.6" fill="#FB923C" opacity="0.85" />
       </g>
 </svg>

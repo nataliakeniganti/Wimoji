@@ -1,25 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="headstone-graveyard-symbol">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Sky &amp; Ground Badge -->
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="#0C4A6E" />
-        <path d="M3 18h26v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#064E3B" />
-        <!-- Crescent Moon &amp; Stars in Night Sky -->
-        <path d="M8 5.5a3 3 0 1 0 3.2 3.5A2.4 2.4 0 0 1 8 5.5z" fill="#F0FDFA" />
-        <circle cx="16" cy="6.5" r="0.4" fill="#F0FDFA" opacity="0.8" />
-        <circle cx="25" cy="8.5" r="0.4" fill="#F0FDFA" opacity="0.8" />
-        <!-- Distant tombstone right -->
-        <rect x="19" y="11" width="5.5" height="5.5" rx="0.5" fill="#064E3B" stroke="#022C22" stroke-width="0.8" />
-        <!-- Distant tombstone center -->
-        <rect x="14" y="16" width="3.5" height="5.5" rx="0.5" fill="#042F2E" stroke="#022C22" stroke-width="0.8" />
-        <!-- Left foreground tombstone with cross -->
-        <rect x="5.5" y="14" width="6.5" height="11.5" rx="0.8" fill="#134E4A" stroke="#042F2E" stroke-width="1" />
-        <rect x="7" y="16" width="3.5" height="7.5" rx="0.5" fill="#042F2E" />
-        <!-- Cross on top of left tombstone -->
-        <path d="M8.75 10.5h1v3.5h-1zM7.25 11.75h4v1h-4z" fill="#134E4A" stroke="#042F2E" stroke-width="0.8" />
-        <!-- Right foreground stepped tombstone -->
-        <path d="M21.5 15v-1.5h4V15H27v10.5h-7V15z" fill="#134E4A" stroke="#042F2E" stroke-width="1" />
-        <rect x="21.5" y="17" width="4" height="6.5" rx="0.5" fill="#042F2E" />
-        <!-- Tile Border -->
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="#0F172A" stroke-width="1.2" />
+        <defs>
+          <clipPath id="wimoji-graveyard-clip-color">
+            <rect x="3" y="3" width="26" height="26" rx="5" />
+          </clipPath>
+          <linearGradient id="wimoji-graveyard-sky-color" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#090E1F" />
+            <stop offset="100%" stop-color="#1E3A8A" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#wimoji-graveyard-clip-color)">
+          <!-- Night Sky &amp; Grassy Hill -->
+          <rect x="3" y="3" width="26" height="26" fill="url(#wimoji-graveyard-sky-color)" fill-opacity="1" />
+          <path d="M8.2 5.4 a2.6 2.6 0 1 0 3.0 3.2 A2.1 2.1 0 0 1 8.2 5.4 Z" fill="#FEF08A" />
+          <circle cx="16.0" cy="6.6" r="0.5" fill="#FEF08A" opacity="0.85" />
+          <circle cx="25.0" cy="8.2" r="0.5" fill="#FFFFFF" opacity="0.75" />
+          <path d="M3 18.6 Q16 15.8 29 18.6 V29 H3 Z" fill="#14532D" fill-opacity="1" />
+          <path d="M3 18.6 Q16 15.8 29 18.6" fill="none" stroke="#16A34A" stroke-width="0.65" opacity="0.55" />
+
+          <!-- Distant Stones -->
+          <path d="M18.6 11.8 A2.5 1.8 0 0 1 23.6 11.8 V19.5 H18.6 Z" fill="#64748B" stroke="#334155" stroke-width="0.65" />
+          <path d="M14.0 16.4 A1.8 1.5 0 0 1 17.6 16.4 V22.4 H14.0 Z" fill="#94A3B8" stroke="#334155" stroke-width="0.65" />
+
+          <!-- Left Foreground Stone &amp; Cross -->
+          <path d="M8.3 10.0 H9.1 V13.2 H8.3 Z M7.1 11.1 H10.3 V11.9 H7.1 Z" fill="#94A3B8" stroke="#334155" stroke-width="0.5" />
+          <path d="M5.6 15.0 A3.1 2.2 0 0 1 11.8 15.0 V25.2 H5.6 Z" fill="#CBD5E1" stroke="#334155" stroke-width="0.8" />
+          <rect x="6.9" y="16.2" width="3.6" height="7.4" rx="0.4" fill="#94A3B8" opacity="0.55" />
+          <path d="M4.8 25.2 H12.6 V26.8 H4.8 Z" fill="#94A3B8" stroke="#334155" stroke-width="0.7" />
+
+          <!-- Right Foreground Stepped Stone -->
+          <path d="M21.0 15.0 V13.6 H25.2 V15.0 H26.6 V25.2 H19.6 V15.0 Z" fill="#CBD5E1" stroke="#334155" stroke-width="0.8" />
+          <rect x="21.0" y="16.6" width="4.2" height="7.2" rx="0.4" fill="#94A3B8" opacity="0.45" />
+          <path d="M21.8 18.2 H24.4 M22.0 20.1 H24.2" stroke="#334155" stroke-width="0.65" opacity="0.7" />
+          <path d="M18.8 25.2 H27.4 V26.8 H18.8 Z" fill="#94A3B8" stroke="#334155" stroke-width="0.7" />
+        </g>
       </g>
 </svg>

@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="soon-arrow">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="26" height="22" rx="3.5" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2" />
-        <g stroke="#FFFFFF" stroke-width="2" fill="none">
-          <path d="M9.5 10 C8.5 9 6.5 9.5 6.5 10.8 C6.5 12 9.5 12.2 9.5 13.5 C9.5 14.8 7.5 15.2 6.5 14" />
-          <circle cx="13" cy="12" r="2.3" />
-          <circle cx="19" cy="12" r="2.3" />
-          <path d="M23 14.5 V9.5 L26.5 14.5 V9.5" />
-          <path d="M10 21 H22 M18 17 L22 21 L18 25" stroke-width="2.6" />
+        <!-- Right Arrow -->
+        <path d="M25.5 11.0 L19.0 6.4 V9.2 H7.0 V12.8 H19.0 V15.6 Z" fill="#0F172A" />
+        <!-- SOON Text -->
+        <g stroke="#0F172A" stroke-width="1.7" fill="none">
+          <!-- S -->
+          <path d="M9.3 19.8 C8.9 19.0 7.8 18.7 6.9 19.0 C6.0 19.3 5.8 20.4 6.5 21.0 C7.2 21.6 8.8 21.8 9.3 22.7 C9.8 23.7 9.0 24.8 7.7 24.8 C6.7 24.8 6.0 24.3 5.7 23.5" />
+          <!-- O -->
+          <ellipse cx="12.7" cy="21.8" rx="1.9" ry="3.0" />
+          <!-- O -->
+          <ellipse cx="18.2" cy="21.8" rx="1.9" ry="3.0" />
+          <!-- N -->
+          <path d="M22.1 24.8 V18.8 L26.0 24.8 V18.8" />
         </g>
       </g>
 </svg>

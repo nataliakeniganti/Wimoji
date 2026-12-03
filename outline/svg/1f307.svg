@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="sunset">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <!-- Sun peeking between the buildings -->
-          <path d="M12.2 15A5.5 5.5 0 0 1 21.1 17" />
-          <!-- Skyline -->
-          <path d="M4 20h5v-5h5v7h5v-5h4v4h5" />
+          <clipPath id="wimoji-sunset-outline-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <mask id="wimoji-sunset-sun-mask" maskUnits="userSpaceOnUse" x="4" y="4" width="24" height="24">
+            <rect x="4" y="4" width="24" height="24" fill="#FFFFFF" />
+            <path d="M4 28 V19.5 H6.8 V12.0 H10.8 V17.5 H13.6 V22.0 H18.4 V16.5 H21.2 V11.0 L23.4 9.5 L25.6 11.0 V19.0 H28 V28 Z" fill="#000000" />
+          </mask>
+          <g clip-path="url(#wimoji-sunset-outline-clip)">
+            <!-- Low Setting Sun behind City Valley -->
+            <g mask="url(#wimoji-sunset-sun-mask)">
+              <circle cx="16.0" cy="18.2" r="5.6" />
+            </g>
+            <!-- Foreground Skyline -->
+            <path d="M4 19.5 H6.8 V12.0 H10.8 V17.5 H13.6 V22.0 H18.4 V16.5 H21.2 V11.0 L23.4 9.5 L25.6 11.0 V19.0 H28" />
+            <!-- Windows -->
+            <path d="M8.0 14.5 H9.6 M8.0 17.0 H9.6 M22.6 13.5 H24.2 M22.6 16.0 H24.2" stroke-width="1.16" />
+          </g>
+          <rect x="4" y="4" width="24" height="24" rx="4" />
         </g>
 </svg>

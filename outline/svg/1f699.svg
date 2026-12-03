@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="sport-utility-vehicle">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M4 20h24v-7l-4-5h-8l-2 3H4v9z" />
-          <circle cx="9" cy="23" r="2.8" />
-          <circle cx="23" cy="23" r="2.8" />
+          <!-- Roof Rack -->
+          <path d="M12.2 6.8 V5.4 H24.2 V6.8" stroke-width="1.16" />
+          <!-- SUV Body &amp; Rear Spare Tire -->
+          <path d="M3.2 15.8 C3.2 14.0 4.0 13.0 5.4 12.6 L8.8 11.8 L11.4 7.6 C11.8 7.0 12.6 6.8 13.5 6.8 H24.5 C25.6 6.8 26.4 7.6 26.6 8.8 L27.2 19.6 H25.0 A3.3 3.3 0 0 0 18.6 19.6 H11.6 A3.3 3.3 0 0 0 5.2 19.6 H3.2 Z" />
+          <rect x="27.2" y="12.2" width="1.8" height="6.2" rx="0.8" stroke-width="1.16" />
+          <!-- Windows -->
+          <path d="M10.4 11.8 L12.4 8.2 H17.2 V11.8 Z" stroke-width="1.16" />
+          <rect x="18.8" y="8.2" width="5.8" height="3.6" rx="0.5" stroke-width="1.16" />
+          <!-- Wheels -->
+          <circle cx="8.4" cy="20.4" r="3.0" />
+          <circle cx="8.4" cy="20.4" r="1.1" stroke-width="1.16" />
+          <circle cx="21.8" cy="20.4" r="3.0" />
+          <circle cx="21.8" cy="20.4" r="1.1" stroke-width="1.16" />
         </g>
 </svg>

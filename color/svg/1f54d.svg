@@ -1,15 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="synagogue">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Stone sanctuary facade -->
-        <path d="M6 14 L16 7 L26 14 V27 H6 Z" fill="#E2E8F0" stroke="#1E40AF" stroke-width="2" />
-        <!-- Roof pediment trim -->
-        <path d="M5 14 L16 6 L27 14" stroke="#2563EB" stroke-width="2.5" fill="none" />
-        <!-- Star of David badge -->
-        <circle cx="16" cy="12.5" r="2.8" fill="#F59E0B" stroke="#1E40AF" stroke-width="1.4" />
-        <!-- Arched doorway -->
-        <path d="M13 27 V20.5 C13 18 19 18 19 20.5 V27 Z" fill="#1E293B" stroke="#1E40AF" stroke-width="1.4" />
-        <!-- Stained-glass side arched windows -->
-        <rect x="8" y="16" width="3" height="6" rx="1.5" fill="#2563EB" stroke="#1E40AF" stroke-width="1.4" />
-        <rect x="21" y="16" width="3" height="6" rx="1.5" fill="#2563EB" stroke="#1E40AF" stroke-width="1.4" />
+        <!-- Central Blue Dome &amp; Golden Finial -->
+        <line x1="16" y1="2.4" x2="16" y2="4.6" stroke="#F59E0B" stroke-width="1.2" />
+        <path d="M11 10.8 C11 6.2 13.2 4.5 16 4.5 C18.8 4.5 21 6.2 21 10.8 Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.8" />
+        <path d="M12.8 9.2 C13.2 6.8 14.3 5.8 15.6 5.6" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.55" />
+
+        <!-- Flanking Turret Domes &amp; Wings -->
+        <path d="M4.5 14 C4.5 11.6 5.6 10.5 7 10.5 C8.4 10.5 9.5 11.6 9.5 14 Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.7" />
+        <path d="M22.5 14 C22.5 11.6 23.6 10.5 25 10.5 C26.4 10.5 27.5 11.6 27.5 14 Z" fill="#2563EB" stroke="#1D4ED8" stroke-width="0.7" />
+        <rect x="4.5" y="14" width="5" height="14" fill="#E2E8F0" stroke="#64748B" stroke-width="0.75" />
+        <rect x="22.5" y="14" width="5" height="14" fill="#E2E8F0" stroke="#64748B" stroke-width="0.75" />
+
+        <!-- Central Sanctuary Gable Facade -->
+        <path d="M9.5 14 L16 9.5 L22.5 14 V28 H9.5 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="0.8" />
+        <path d="M8.8 14.2 L16 9.2 L23.2 14.2" fill="none" stroke="#2563EB" stroke-width="1.3" />
+
+        <!-- Six-Pointed Star of David -->
+        <g stroke="#2563EB" stroke-width="0.7" fill="none">
+          <path d="M16 11.4 L17.3 13.7 H14.7 Z" />
+          <path d="M16 14.4 L14.7 12.1 H17.3 Z" />
+        </g>
+
+        <!-- Side Arched Stained-Glass Windows -->
+        <path d="M6.2 21.5 V18 A0.8 0.8 0 0 1 7.8 18 V21.5 Z" fill="#38BDF8" stroke="#1D4ED8" stroke-width="0.55" />
+        <path d="M24.2 21.5 V18 A0.8 0.8 0 0 1 25.8 18 V21.5 Z" fill="#38BDF8" stroke="#1D4ED8" stroke-width="0.55" />
+
+        <!-- Arched Double Wooden Entrance &amp; Steps -->
+        <path d="M13.6 28 V21.5 A2.4 2.4 0 0 1 18.4 21.5 V28 Z" fill="#78350F" stroke="#64748B" stroke-width="0.65" />
+        <line x1="16" y1="19.2" x2="16" y2="28" stroke="#F59E0B" stroke-width="0.55" opacity="0.8" />
+        <rect x="3" y="27.5" width="26" height="1.5" rx="0.4" fill="#CBD5E1" />
       </g>
 </svg>

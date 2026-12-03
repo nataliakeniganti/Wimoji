@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-ky">
+<defs><clipPath id="wimoji-flag-us-ky-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+  <g clip-path="url(#wimoji-flag-us-ky-clip)">
+    <rect x="2" y="6" width="28" height="20" rx="3" fill="#002868" />
+    <g>
+          <g fill="#FACC15" stroke="none" transform="translate(13.151 10) scale(0.001 -0.001)"><path d="M687 0L469 0L328 273L271 239L271 0L77 0L77 714L271 714L271 404Q283 427 299 450.5Q315 474 330 495L480 714L691 714L466 394Z" transform="translate(0 0)" /><path d="M501 0L77 0L77 714L501 714L501 559L270 559L270 447L484 447L484 292L270 292L270 157L501 157Z" transform="translate(727 0)" /><path d="M757 0L504 0L243 503L239 503Q241 480 243 447.5Q245 415 246.5 382Q248 349 248 322L248 0L77 0L77 714L329 714L589 218L592 218Q591 241 589 272Q587 303 586 335Q585 367 585 391L585 714L757 714Z" transform="translate(1316 0)" /><path d="M392 0L199 0L199 556L25 556L25 714L566 714L566 556L392 556Z" transform="translate(2190 0)" /><path d="M684 284Q684 194 650 128Q616 62 547.5 26Q479 -10 376 -10Q228 -10 150.5 65.5Q73 141 73 280L73 714L267 714L267 295Q267 219 295.5 185Q324 151 379 151Q419 151 443.5 166Q468 181 479.5 213Q491 245 491 296L491 714L684 714Z" transform="translate(2821 0)" /><path d="M395 566Q361 566 334 551.5Q307 537 288 509.5Q269 482 259 443Q249 404 249 354Q249 287 266 241Q283 195 318 171.5Q353 148 406 148Q453 148 497.5 161Q542 174 587 193L587 30Q540 9 490.5 -0.5Q441 -10 385 -10Q269 -10 195 36Q121 82 86 164.5Q51 247 51 355Q51 436 73.5 503.5Q96 571 140 620.5Q184 670 248.5 697Q313 724 397 724Q449 724 506 712Q563 700 618 674L559 522Q520 541 480 553.5Q440 566 395 566Z" transform="translate(3618 0)" /><path d="M687 0L469 0L328 273L271 239L271 0L77 0L77 714L271 714L271 404Q283 427 299 450.5Q315 474 330 495L480 714L691 714L466 394Z" transform="translate(4307 0)" /><path d="M332 449L455 714L664 714L429 279L429 0L235 0L235 273L0 714L210 714Z" transform="translate(5034 0)" /></g>
+          <circle cx="16" cy="16.2" r="4.6" fill="#1E3A8A" stroke="#FACC15" stroke-width="1.0" />
+          <circle cx="16" cy="16.2" r="3.2" fill="#FFFFFF" />
+          <circle cx="14.9" cy="15.6" r="1.0" fill="#1E293B" />
+          <circle cx="17.1" cy="15.6" r="1.0" fill="#78350F" />
+          <path d="M11.6 21.0 Q16 23.0 20.4 21.0" stroke="#FACC15" stroke-width="1.1" stroke-linecap="round" fill="none" />
+        </g>
+  </g>
+  <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.45" />
+</svg>

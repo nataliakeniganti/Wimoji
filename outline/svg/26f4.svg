@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="ferry">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M4 22l3 5h18l3-5H4z" />
-          <rect x="8" y="14" width="16" height="8" rx="1" />
-          <rect x="12" y="9" width="8" height="5" rx="1" />
-          <path d="M16 6v3" />
+          <!-- Funnel Smokestack &amp; Bridge Mast -->
+          <rect x="11.5" y="6.8" width="2.6" height="3.2" stroke-width="1.16" />
+          <line x1="18.0" y1="6.4" x2="18.0" y2="10.0" stroke-width="1.16" />
+          <!-- Upper &amp; Lower Passenger Decks -->
+          <path d="M9.5 14.5 L10.8 10.0 H21.6 L23.5 14.5" />
+          <path d="M6.2 20.5 L7.6 14.5 H24.8 L26.2 20.5" />
+          <!-- Cabin Windows -->
+          <path d="M12.5 12.2 H15.5 M17.5 12.2 H20.2" stroke-width="1.16" />
+          <circle cx="10.5" cy="17.5" r="0.8" stroke-width="1.16" />
+          <circle cx="14.2" cy="17.5" r="0.8" stroke-width="1.16" />
+          <circle cx="17.8" cy="17.5" r="0.8" stroke-width="1.16" />
+          <circle cx="21.5" cy="17.5" r="0.8" stroke-width="1.16" />
+          <!-- Hull &amp; Ocean Waves -->
+          <path d="M3.5 20.5 H28.5 L26.0 25.6 H6.0 Z" />
+          <path d="M2.5 25.5 Q5.5 24.0 8.5 25.5 T14.5 25.5 T20.5 25.5 T26.5 25.5 T29.5 25.5" stroke-width="1.16" />
         </g>
 </svg>

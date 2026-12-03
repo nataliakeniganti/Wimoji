@@ -1,12 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="hospital">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="5" y="5" width="22" height="23" rx="1.5" />
-          <!-- Red Cross -->
-          <path d="M14 9h4v8h-4z" />
-          <path d="M12 11h8v4h-8z" />
-          <!-- Windows &amp; Door -->
-          <rect x="8" y="18" width="4" height="4" />
-          <rect x="20" y="18" width="4" height="4" />
-          <rect x="14" y="22" width="4" height="6" />
+          <!-- Side Wings &amp; Central Tower -->
+          <rect x="4" y="12" width="5" height="16" />
+          <rect x="23" y="12" width="5" height="16" />
+          <rect x="9" y="4.5" width="14" height="23.5" rx="1" />
+          <!-- Medical Cross -->
+          <path d="M14.8 7.5 H17.2 V9.8 H19.5 V12.2 H17.2 V14.5 H14.8 V12.2 H12.5 V9.8 H14.8 Z" stroke-width="1.16" />
+          <!-- Windows &amp; Canopy Entrance -->
+          <path d="M5.5 15.5 H7.5 M5.5 19.5 H7.5 M24.5 15.5 H26.5 M24.5 19.5 H26.5" stroke-width="1.16" />
+          <rect x="11" y="16.5" width="3.2" height="2.6" stroke-width="1.16" />
+          <rect x="17.8" y="16.5" width="3.2" height="2.6" stroke-width="1.16" />
+          <path d="M12 22 H20 M13 22 V28 M19 22 V28 M16 22 V28" stroke-width="1.16" />
         </g>
 </svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-ca-nt">
+<defs><clipPath id="wimoji-flag-ca-nt-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath><clipPath id="wimoji-flag-ca-nt-sh"><path d="M12.2 10.6 H19.8 V16.2 C19.8 19.6 16.0 21.8 16.0 21.8 C16.0 21.8 12.2 19.6 12.2 16.2 Z" /></clipPath></defs>
+      <g clip-path="url(#wimoji-flag-ca-nt-clip)">
+        <rect x="2" y="6" width="28" height="20" rx="3" fill="#FFFFFF" />
+        <rect x="2" y="6" width="7.0" height="20" fill="#0033A0" />
+        <rect x="23.0" y="6" width="7.0" height="20" fill="#0033A0" />
+        <g clip-path="url(#wimoji-flag-ca-nt-sh)">
+          <rect x="12" y="10.5" width="8" height="3.2" fill="#FFFFFF" />
+          <path d="M12.2 12.2 Q14.1 11.4 16.0 12.2 T19.8 12.2" stroke="#38BDF8" stroke-width="0.9" fill="none" />
+          <polygon points="12,13.7 20,13.7 12,21.8" fill="#15803D" />
+          <polygon points="20,13.7 20,22 12,21.8" fill="#C8102E" />
+          <circle cx="17.2" cy="17.6" r="0.7" fill="#FACC15" />
+        </g>
+        <path d="M12.2 10.6 H19.8 V16.2 C19.8 19.6 16.0 21.8 16.0 21.8 C16.0 21.8 12.2 19.6 12.2 16.2 Z" fill="none" stroke="#FACC15" stroke-width="0.75" />
+      </g>
+      <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.5" />
+</svg>

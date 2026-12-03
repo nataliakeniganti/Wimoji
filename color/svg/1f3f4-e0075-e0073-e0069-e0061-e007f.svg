@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-ia">
+<defs><clipPath id="wimoji-flag-us-ia-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+  <g clip-path="url(#wimoji-flag-us-ia-clip)">
+    <rect x="2" y="6" width="9.6" height="20" fill="#002868" />
+    <rect x="11.33" y="6" width="9.6" height="20" fill="#FFFFFF" />
+    <rect x="20.67" y="6" width="9.6" height="20" fill="#BF0A30" />
+    <g>
+          <path d="M12.2 14.4 C13.6 11.2 18.4 11.2 19.8 14.4 L16 13.2 Z" fill="#78350F" />
+          <circle cx="16" cy="12.0" r="0.95" fill="#FFFFFF" stroke="#78350F" stroke-width="0.4" />
+          <path d="M11.6 16.3 Q16 17.7 20.4 16.3" stroke="#002868" stroke-width="1.0" fill="none" />
+          <g fill="#BF0A30" stroke="none" transform="translate(12.923 21.6) scale(0.002 -0.002)"><path d="M406 0L34 0L34 110L123 144L123 571L34 604L34 714L406 714L406 604L317 571L317 144L406 110Z" transform="translate(0 0)" /><path d="M745 358Q745 275 725 207.5Q705 140 663 91Q621 42 555.5 16Q490 -10 398 -10Q308 -10 242.5 16Q177 42 134.5 91Q92 140 71.5 207.5Q51 275 51 359Q51 470 88 552.5Q125 635 202 680Q279 725 399 725Q521 725 597.5 679.5Q674 634 709.5 551.5Q745 469 745 358ZM254 358Q254 294 268.5 247.5Q283 201 315 176Q347 151 398 151Q451 151 482.5 176Q514 201 528 247.5Q542 294 542 358Q542 455 510 511Q478 567 399 567Q347 567 315 541.5Q283 516 268.5 469.5Q254 423 254 358Z" transform="translate(465 0)" /><path d="M1024 714L848 0L620 0L552 311Q550 320 546 341Q542 362 536.5 389Q531 416 527 442Q523 468 521 486Q519 468 514.5 442Q510 416 505 389Q500 362 495.5 341Q491 320 489 311L420 0L192 0L15 714L201 714L279 356Q282 343 287 318.5Q292 294 297.5 266Q303 238 308 211.5Q313 185 315 167Q319 197 325.5 236Q332 275 340 314.5Q348 354 355.5 388Q363 422 368 444L431 714L610 714L671 444Q676 423 683.5 388.5Q691 354 699 314Q707 274 714 235Q721 196 724 167Q727 192 734 229Q741 266 748 301.5Q755 337 759 355L838 714Z" transform="translate(1287 0)" /><path d="M515 0L480 134L248 134L212 0L0 0L233 717L490 717L726 0ZM409 409Q404 428 395 463.5Q386 499 377 537Q368 575 363 599Q359 575 350.5 539Q342 503 333.5 468Q325 433 319 409L288 292L440 292Z" transform="translate(2351 0)" /></g>
+        </g>
+  </g>
+  <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.55" />
+</svg>

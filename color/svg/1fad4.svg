@@ -1,16 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="tamale">
-<g>
-        <!-- Golden Wrapped Corn Husk Body -->
-        <path d="M4 22L20 6c2-2 5-1 7 1l1 1c2 2 3 5 1 7L12 27c-2 2-5 1-7-1l-1-1c-2-2-2-2 0-3z" fill="#FEF08A" stroke="#B45309" stroke-width="1.2" />
-        <!-- Husk Ribbed Grain Lines -->
-        <line x1="7" y1="20" x2="21" y2="7" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-        <line x1="9" y1="23" x2="24" y2="9" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-        <line x1="6" y1="22" x2="18" y2="11" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-        <!-- Husk Tie Strings on Ends -->
-        <line x1="7" y1="19" x2="10" y2="23" stroke="#92400E" stroke-width="2" stroke-linecap="round" />
-        <line x1="21" y1="5" x2="25" y2="9" stroke="#92400E" stroke-width="2" stroke-linecap="round" />
-        <!-- Steamed Masa &amp; Savory Red Chili Filling -->
-        <ellipse cx="23.5" cy="8" rx="2.5" ry="3.5" transform="rotate(45 23.5 8)" fill="#F59E0B" stroke="#B45309" stroke-width="0.8" />
-        <circle cx="23.5" cy="8" r="1.5" fill="#DC2626" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Back Flared Corn Husk Wings -->
+        <path d="M14.5 11.5 C18.2 6.0 23.2 4.0 27.2 4.6 C26.6 8.0 24.8 11.2 21.8 13.5 Z" fill="#EAB308" stroke="#854D0E" stroke-width="1.1" />
+        <path d="M18.6 17.2 C22.8 16.5 26.5 14.2 28.2 10.8 C27.0 8.2 24.8 7.0 22.0 7.4 Z" fill="#CA8A04" stroke="#854D0E" stroke-width="1.1" />
+        <!-- Steamed Masa Body Emerging from Husk -->
+        <path d="M13.6 12.5 L20.2 7.2 C22.0 5.8 24.8 6.6 25.4 8.6 C26.0 10.6 24.8 12.6 23.0 14.0 L18.2 17.6 L13.6 12.5 Z" fill="#FEF08A" stroke="#854D0E" stroke-width="1.1" />
+        <!-- Open Masa Cross-Section with Red Chili &amp; Green Herb -->
+        <ellipse cx="22.4" cy="10.2" rx="2.4" ry="3.2" transform="rotate(-40 22.4 10.2)" fill="#FEF9C3" stroke="#854D0E" stroke-width="0.9" />
+        <ellipse cx="22.5" cy="10.2" rx="1.3" ry="1.8" transform="rotate(-40 22.5 10.2)" fill="#DC2626" />
+        <circle cx="22.0" cy="9.5" r="0.55" fill="#16A34A" />
+        <!-- Main Folded Corn Husk Wrapper -->
+        <path d="M5.2 26.5 C4.2 24.5 5.0 21.0 7.5 17.5 L12.5 11.5 C15.2 12.2 18.2 15.2 19.2 18.2 L13.5 24.0 C10.0 26.8 6.5 27.6 5.2 26.5 Z" fill="#EAB308" stroke="#854D0E" stroke-width="1.2" />
+        <!-- Husk Ribbed Leaf Veins -->
+        <path d="M7.6 23.4 L13.8 15.6" stroke="#854D0E" stroke-width="0.9" opacity="0.55" />
+        <path d="M9.6 24.8 L16.2 17.2" stroke="#854D0E" stroke-width="0.9" opacity="0.55" />
+        <path d="M11.6 24.8 L17.6 18.4" stroke="#854D0E" stroke-width="0.9" opacity="0.45" />
+        <!-- Tied Corn Husk Cinch Cord &amp; Bow -->
+        <path d="M8.4 17.0 C10.6 19.6 12.8 21.8 15.4 23.2" fill="none" stroke="#854D0E" stroke-width="1.9" />
+        <path d="M11.6 20.2 L9.4 22.8 M11.6 20.2 L14.2 21.2" fill="none" stroke="#854D0E" stroke-width="1.3" />
       </g>
 </svg>

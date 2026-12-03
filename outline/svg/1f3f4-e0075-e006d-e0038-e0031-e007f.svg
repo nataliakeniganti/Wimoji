@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-um-81">
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="2" y="6" width="28" height="20" rx="3" />
+          <line x1="2" y1="15.0" x2="30" y2="15.0" stroke-width="0.85" />
+          <line x1="2" y1="18.2" x2="30" y2="18.2" stroke-width="0.85" />
+          <polygon points="9.20,8.60 9.67,9.95 11.10,9.98 9.96,10.85 10.38,12.22 9.20,11.40 8.02,12.22 8.44,10.85 7.30,9.98 8.73,9.95" stroke-width="0.85" />
+          <ellipse cx="21.0" cy="11.8" rx="3.4" ry="1.8" stroke-width="0.8" />
+        </g>
+</svg>

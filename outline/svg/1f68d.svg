@@ -1,10 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="oncoming-bus">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="6" y="5" width="20" height="20" rx="4" />
-          <rect x="8" y="8" width="16" height="8" rx="1" />
-          <circle cx="10" cy="20" r="1.5" />
-          <circle cx="22" cy="20" r="1.5" />
-          <circle cx="9" cy="26" r="1.5" />
-          <circle cx="23" cy="26" r="1.5" />
+          <!-- Roof AC Pod -->
+          <rect x="11.6" y="3.3" width="8.8" height="1.7" rx="0.6" stroke-width="1.16" />
+          <!-- Side Mirrors -->
+          <path d="M5.8 9.2 H3.8 V13.6 H5.4" stroke-width="1.16" />
+          <path d="M26.2 9.2 H28.2 V13.6 H26.6" stroke-width="1.16" />
+          <!-- Coach Front Body -->
+          <path d="M6.0 9.0 C6.0 6.4 7.4 5.0 10.2 5.0 H21.8 C24.6 5.0 26.0 6.4 26.0 9.0 V22.4 C26.0 23.4 25.2 24.0 24.2 24.0 H7.8 C6.8 24.0 6.0 23.4 6.0 22.4 Z" />
+          <!-- Destination Header &amp; Tall Coach Windshield -->
+          <rect x="10.2" y="6.4" width="11.6" height="1.6" rx="0.4" stroke-width="1.16" />
+          <rect x="7.8" y="9.0" width="16.4" height="7.6" rx="1.2" stroke-width="1.16" />
+          <!-- Headlights, Grille &amp; License Plate -->
+          <circle cx="9.2" cy="19.6" r="1.35" stroke-width="1.16" />
+          <circle cx="22.8" cy="19.6" r="1.35" stroke-width="1.16" />
+          <path d="M12.4 19.2 H19.6 M12.4 20.8 H19.6" stroke-width="1.16" />
+          <!-- Tires -->
+          <rect x="7.4" y="24.0" width="3.2" height="3.2" rx="0.8" />
+          <rect x="21.4" y="24.0" width="3.2" height="3.2" rx="0.8" />
         </g>
 </svg>

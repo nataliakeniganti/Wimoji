@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-ct">
+<defs><clipPath id="wimoji-flag-us-ct-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+  <g clip-path="url(#wimoji-flag-us-ct-clip)">
+    <rect x="2" y="6" width="28" height="20" rx="3" fill="#002868" />
+    <g>
+          <path d="M11.8 9.6 H20.2 V14.8 C20.2 17.8 16 20.2 16 20.2 C16 20.2 11.8 17.8 11.8 14.8 Z" fill="#FFFFFF" stroke="#FACC15" stroke-width="0.9" />
+          <circle cx="14.2" cy="12.6" r="1.0" fill="#15803D" />
+          <circle cx="17.8" cy="12.6" r="1.0" fill="#15803D" />
+          <circle cx="16.0" cy="16.4" r="1.0" fill="#15803D" />
+          <path d="M11.6 21.8 Q16 23.0 20.4 21.8" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" fill="none" />
+        </g>
+  </g>
+  <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.45" />
+</svg>

@@ -1,16 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="trolleybus">
-<g>
-        <!-- Dual Overhead Trolley Poles -->
-        <line x1="15" y1="8" x2="22" y2="2.5" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="12" y1="8" x2="19" y2="2.5" stroke="#475569" stroke-width="1.8" stroke-linecap="round" />
-        <!-- Electric Bus Body (Emerald) -->
-        <rect x="3" y="8" width="26" height="15" rx="3" fill="#10B981" stroke="#047857" stroke-width="1.2" />
-        <!-- Windows -->
-        <rect x="6" y="11" width="5" height="5" rx="1" fill="#38BDF8" />
-        <rect x="13.5" y="11" width="5" height="5" rx="1" fill="#38BDF8" />
-        <rect x="21" y="11" width="5" height="5" rx="1" fill="#38BDF8" />
-        <!-- Rubber Tires -->
-        <circle cx="8" cy="24" r="2.8" fill="#0F172A" stroke="#94A3B8" stroke-width="1" />
-        <circle cx="24" cy="24" r="2.8" fill="#0F172A" stroke="#94A3B8" stroke-width="1" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-trolley-clip-color">
+            <path d="M3.5 11.2 C3.5 9.8 4.6 8.8 6.0 8.8 H25.0 C26.6 8.8 27.8 9.8 28.2 11.4 L29.0 16.5 V22.4 C29.0 23.2 28.4 23.6 27.6 23.6 H26.2 C25.9 21.8 24.8 20.8 23.4 20.8 C22.0 20.8 20.9 21.8 20.6 23.6 H11.4 C11.1 21.8 10.0 20.8 8.6 20.8 C7.2 20.8 6.1 21.8 5.8 23.6 H4.6 C3.9 23.6 3.5 23.2 3.5 22.4 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Overhead Power Wire &amp; Dual Collector Poles -->
+        <line x1="2" y1="2.8" x2="30" y2="2.8" stroke="#64748B" stroke-width="1.3" />
+        <line x1="12.2" y1="7.2" x2="17.8" y2="2.8" stroke="#475569" stroke-width="1.35" />
+        <line x1="15.0" y1="7.2" x2="20.6" y2="2.8" stroke="#475569" stroke-width="1.35" />
+        <rect x="10.2" y="7.0" width="7.2" height="1.9" rx="0.5" fill="#475569" />
+
+        <!-- Trolleybus Chassis -->
+        <path d="M3.5 11.2 C3.5 9.8 4.6 8.8 6.0 8.8 H25.0 C26.6 8.8 27.8 9.8 28.2 11.4 L29.0 16.5 V22.4 C29.0 23.2 28.4 23.6 27.6 23.6 H26.2 C25.9 21.8 24.8 20.8 23.4 20.8 C22.0 20.8 20.9 21.8 20.6 23.6 H11.4 C11.1 21.8 10.0 20.8 8.6 20.8 C7.2 20.8 6.1 21.8 5.8 23.6 H4.6 C3.9 23.6 3.5 23.2 3.5 22.4 Z" fill="#10B981" fill-opacity="1" />
+        <g clip-path="url(#wimoji-trolley-clip-color)">
+          <!-- Clean White Upper Window Band -->
+          <rect x="3" y="8.8" width="26.5" height="7.6" fill="#F8FAFC" />
+          <!-- Tinted Passenger Windows &amp; Sloped Front Windshield -->
+          <rect x="5.4" y="10.6" width="5.2" height="4.6" rx="0.7" fill="#38BDF8" stroke="#0284C7" stroke-width="0.5" />
+          <rect x="12.0" y="10.6" width="5.2" height="4.6" rx="0.7" fill="#38BDF8" stroke="#0284C7" stroke-width="0.5" />
+          <rect x="18.6" y="10.6" width="4.4" height="4.6" rx="0.7" fill="#38BDF8" stroke="#0284C7" stroke-width="0.5" />
+          <path d="M24.2 10.6 H27.2 L28.2 15.2 H24.2 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.5" />
+          <!-- Front Headlight &amp; Rear Taillight -->
+          <rect x="27.4" y="18.8" width="1.8" height="1.8" rx="0.4" fill="#FEF08A" />
+          <rect x="3.2" y="19.0" width="1.2" height="2.0" rx="0.3" fill="#EF4444" />
+        </g>
+        <path d="M3.5 11.2 C3.5 9.8 4.6 8.8 6.0 8.8 H25.0 C26.6 8.8 27.8 9.8 28.2 11.4 L29.0 16.5 V22.4 C29.0 23.2 28.4 23.6 27.6 23.6 H26.2 C25.9 21.8 24.8 20.8 23.4 20.8 C22.0 20.8 20.9 21.8 20.6 23.6 H11.4 C11.1 21.8 10.0 20.8 8.6 20.8 C7.2 20.8 6.1 21.8 5.8 23.6 H4.6 C3.9 23.6 3.5 23.2 3.5 22.4 Z" fill="none" stroke="#047857" stroke-width="0.95" />
+
+        <!-- Tires &amp; Alloy Rims -->
+        <circle cx="8.6" cy="23.8" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.7" />
+        <circle cx="8.6" cy="23.8" r="1.15" fill="#CBD5E1" />
+        <circle cx="23.4" cy="23.8" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.7" />
+        <circle cx="23.4" cy="23.8" r="1.15" fill="#CBD5E1" />
       </g>
 </svg>

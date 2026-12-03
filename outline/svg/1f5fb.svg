@@ -1,10 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="mount-fuji">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Rising Sun -->
-          <circle cx="16" cy="7" r="4.5" />
-          <!-- Volcanic Cone -->
-          <polygon points="3,27 12,9 20,9 29,27" />
-          <!-- Snowline Crest -->
-          <path d="M10 14l2 3 2-2 2 3 2-2 2 3 2-3" />
+          <mask id="wimoji-fuji-outline-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+            <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+            <path d="M2.6 26.6 Q10.2 20.2 13.0 10.6 Q14.5 11.4 16.0 10.7 Q17.5 11.4 19.0 10.6 Q21.8 20.2 29.4 26.6 Z" fill="#000000" />
+          </mask>
+          <!-- Rising Sun Masked Behind Peak -->
+          <g mask="url(#wimoji-fuji-outline-mask)">
+            <circle cx="16.0" cy="8.8" r="4.8" stroke-width="1.16" />
+          </g>
+          <!-- Concave Volcanic Cone &amp; Snowline -->
+          <path d="M2.6 26.6 Q10.2 20.2 13.0 10.6 Q14.5 11.4 16.0 10.7 Q17.5 11.4 19.0 10.6 Q21.8 20.2 29.4 26.6 Z" />
+          <path d="M10.4 17.0 L12.4 15.8 L14.2 17.8 L16.2 15.6 L18.2 17.8 L19.8 15.8 L21.6 17.0" stroke-width="1.16" />
+          <!-- Foothill Cloud Wisps -->
+          <path d="M5.4 24.4 Q8.2 23.0 11.2 24.4" stroke-width="1.16" />
+          <path d="M20.8 24.4 Q23.8 23.0 26.6 24.4" stroke-width="1.16" />
         </g>
 </svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-ca-pe">
+<defs><clipPath id="wimoji-flag-ca-pe-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+      <g clip-path="url(#wimoji-flag-ca-pe-clip)">
+        <rect x="2" y="6" width="28" height="20" rx="3" fill="#FFFFFF" />
+        <rect x="2" y="6" width="25.2" height="6.5" fill="#C8102E" />
+        <path d="M10.5 9.6 C12.0 8.5 17.5 8.5 19.2 9.4 L18.4 10.6 H11.2 Z" fill="#FACC15" />
+        <!-- Right alternating red/white fringe -->
+        <rect x="27.4" y="6" width="2.6" height="4" fill="#C8102E" />
+        <rect x="27.4" y="14" width="2.6" height="4" fill="#C8102E" />
+        <rect x="27.4" y="22" width="2.6" height="4" fill="#C8102E" />
+        <!-- Green island &amp; oak trees -->
+        <ellipse cx="15.0" cy="22.4" rx="8.4" ry="1.6" fill="#15803D" />
+        <line x1="18.5" y1="19.5" x2="18.5" y2="21.8" stroke="#78350F" stroke-width="1.1" />
+        <circle cx="18.5" cy="17.4" r="2.8" fill="#15803D" />
+        <circle cx="10.2" cy="19.8" r="1.2" fill="#15803D" />
+        <circle cx="12.6" cy="19.8" r="1.2" fill="#15803D" />
+        <circle cx="14.8" cy="19.8" r="1.2" fill="#15803D" />
+      </g>
+      <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.5" />
+</svg>

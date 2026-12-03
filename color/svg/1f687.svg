@@ -1,16 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="metro">
-<g>
-        <!-- Metro Front Shell (Red Urban Subway) -->
-        <rect x="6" y="4" width="20" height="21" rx="3.5" fill="#EF4444" stroke="#991B1B" stroke-width="1.2" />
-        <!-- Front Destination Board Window -->
-        <rect x="8.5" y="7" width="15" height="8" rx="1.5" fill="#0F172A" />
-        <rect x="11" y="8" width="10" height="2" rx="0.5" fill="#FBBF24" />
-        <!-- White Front Panel Inserts -->
-        <circle cx="10" cy="20" r="1.8" fill="#FFFFFF" stroke="#991B1B" stroke-width="0.8" />
-        <circle cx="22" cy="20" r="1.8" fill="#FFFFFF" stroke="#991B1B" stroke-width="0.8" />
-        <!-- Track Rails -->
-        <line x1="4" y1="28" x2="28" y2="28" stroke="#64748B" stroke-width="2" stroke-linecap="round" />
-        <line x1="9" y1="25" x2="7" y2="28" stroke="#94A3B8" stroke-width="2" />
-        <line x1="23" y1="25" x2="25" y2="28" stroke="#94A3B8" stroke-width="2" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-metro-clip">
+            <circle cx="16" cy="16" r="13" />
+          </clipPath>
+        </defs>
+
+        <!-- Outer Black Tunnel Circle -->
+        <circle cx="16" cy="16" r="13" fill="#0F172A" fill-opacity="1" />
+
+        <g clip-path="url(#wimoji-metro-clip)">
+          <!-- Subtle Tunnel Arch Depth Shading -->
+          <circle cx="16" cy="16" r="12.3" fill="none" stroke="#334155" stroke-width="1.3" opacity="0.65" />
+          <path d="M5.5 23.5 C5.5 11.5 9.5 5.2 16.0 5.2 C22.5 5.2 26.5 11.5 26.5 23.5" fill="none" stroke="#1E293B" stroke-width="1.4" opacity="0.8" />
+
+          <!-- Track Bed &amp; Perspective Rails inside Black Circle -->
+          <path d="M9.6 25.4 H22.4 M8.2 27.6 H23.8" stroke="#475569" stroke-width="1.1" />
+          <path d="M11.6 23.2 L8.2 29.0 M20.4 23.2 L23.8 29.0" stroke="#94A3B8" stroke-width="1.35" />
+
+          <!-- Oncoming Metro Train Cab -->
+          <path d="M9.2 10.6 C9.2 8.2 11.4 7.2 16.0 7.2 C20.6 7.2 22.8 8.2 22.8 10.6 V21.2 C22.8 22.3 21.8 23.2 20.6 23.2 H11.4 C10.2 23.2 9.2 22.3 9.2 21.2 Z" fill="#EF4444" fill-opacity="1" stroke="#991B1B" stroke-width="0.9" />
+          <!-- Upper Metallic Trim Band -->
+          <path d="M9.5 17.6 H22.5 V20.8 C22.5 22.0 21.7 22.8 20.5 22.8 H11.5 C10.3 22.8 9.5 22.0 9.5 20.8 Z" fill="#F8FAFC" opacity="0.95" />
+
+          <!-- Destination Indicator Strip -->
+          <rect x="12.4" y="8.4" width="7.2" height="1.7" rx="0.5" fill="#0F172A" />
+          <rect x="13.4" y="8.9" width="5.2" height="0.7" rx="0.3" fill="#FACC15" />
+
+          <!-- Front Windshield Glass -->
+          <rect x="10.8" y="11.0" width="10.4" height="5.2" rx="1.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.7" />
+          <path d="M11.6 15.2 L14.4 11.6 H16.4 L13.6 15.2 Z" fill="#38BDF8" opacity="0.35" />
+
+          <!-- Twin Glowing Headlights &amp; Center Grille -->
+          <circle cx="11.8" cy="19.9" r="1.4" fill="#FACC15" stroke="#D97706" stroke-width="0.55" />
+          <circle cx="20.2" cy="19.9" r="1.4" fill="#FACC15" stroke="#D97706" stroke-width="0.55" />
+          <rect x="14.2" y="19.0" width="3.6" height="1.9" rx="0.4" fill="#334155" />
+        </g>
       </g>
 </svg>

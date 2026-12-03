@@ -1,12 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="post-office">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="16,4 3,11.5 29,11.5" fill="#DC2626" stroke="#991B1B" stroke-width="1.2" />
-        <rect x="5.5" y="11.5" width="21" height="16.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1" />
-        <!-- Golden Post Horn Emblem -->
-        <circle cx="16" cy="16.5" r="2.8" fill="none" stroke="#F59E0B" stroke-width="1.5" />
-        <path d="M16 13.7h3.5v5" stroke="#F59E0B" stroke-width="1.5" fill="none" />
-        <polygon points="19.5,18 21.5,19.5 19.5,21" fill="#F59E0B" stroke="none" />
-        <!-- Entrance Door -->
-        <rect x="13" y="21.5" width="6" height="6.5" fill="#78350F" />
+        <!-- Civic Stone Building Body -->
+        <rect x="5.5" y="11.2" width="21" height="16.8" fill="#FEF3C7" fill-opacity="1" stroke="#D97706" stroke-width="0.85" />
+        <!-- Red Pitched Roof &amp; Eaves -->
+        <polygon points="16,4 3.2,11.2 28.8,11.2" fill="#DC2626" stroke="#991B1B" stroke-width="0.95" />
+        <rect x="13.5" y="6.8" width="5" height="2.4" rx="0.5" fill="#F8FAFC" opacity="0.85" />
+
+        <!-- Golden European Post Horn Emblem -->
+        <g stroke="#D97706" fill="none" stroke-width="1.15">
+          <circle cx="15.8" cy="15.4" r="2.1" />
+          <path d="M12.2 15.3 H13.8" />
+        </g>
+        <polygon points="17.8,15.3 20.5,13.9 20.5,16.7" fill="#D97706" />
+
+        <!-- Windows &amp; Arched Entrance -->
+        <rect x="7.5" y="19.5" width="3.2" height="4.2" rx="0.6" fill="#38BDF8" stroke="#0284C7" stroke-width="0.55" />
+        <rect x="21.3" y="19.5" width="3.2" height="4.2" rx="0.6" fill="#38BDF8" stroke="#0284C7" stroke-width="0.55" />
+        <path d="M13 28 V21.5 A3 3 0 0 1 19 21.5 V28 Z" fill="#78350F" stroke="#451A03" stroke-width="0.65" />
+        <line x1="16" y1="21.5" x2="16" y2="28" stroke="#FBBF24" stroke-width="0.55" opacity="0.75" />
+        <rect x="4" y="27.5" width="24" height="1.5" rx="0.4" fill="#CBD5E1" />
       </g>
 </svg>

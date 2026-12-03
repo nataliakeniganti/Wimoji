@@ -1,14 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="speedboat">
-<g>
-        <!-- Windshield -->
-        <polygon points="12.5,15 15,9.5 21.5,9.5 23.5,15" fill="#38BDF8" stroke="#0284C7" stroke-width="0.8" />
-        <!-- Steering / Cockpit -->
-        <rect x="15" y="12" width="5" height="3" fill="#0F172A" />
-        <!-- Speedboat Hull (Sporty Red) -->
-        <polygon points="4,21.5 6.5,25.5 24.5,25.5 28.5,21.5 25,15 11,15" fill="#EF4444" stroke="#991B1B" stroke-width="1.2" />
-        <!-- Hull Deck Top (White) -->
-        <polygon points="11,15 25,15 28.5,21.5 25,21.5" fill="#F8FAFC" />
-        <!-- Water Spray Wake -->
-        <path d="M2 27c4-1.5 8 1.5 12 0s8-1.5 14 0" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-speedboat-clip-color">
+            <path d="M2.6 18.2 L12.2 16.4 H27.2 L25.6 22.8 H8.2 C5.4 22.0 3.6 20.2 2.6 18.2 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Cockpit Seat Back &amp; Roll Bar -->
+        <path d="M21.2 13.8 H24.2 L25.4 16.4 H20.8 Z" fill="#334155" stroke="#0F172A" stroke-width="0.6" />
+        <!-- Wraparound Tinted Windshield -->
+        <path d="M11.6 16.5 L15.2 12.2 H21.6 L20.0 16.4 Z" fill="#0F172A" stroke="#475569" stroke-width="0.75" />
+        <path d="M12.6 16.0 L15.4 12.7 H18.2 L16.2 16.0 Z" fill="#38BDF8" opacity="0.72" />
+
+        <!-- Sleek Sporty Hull (White Upper Deck + Red Planing Lower Hull) -->
+        <path d="M2.6 18.2 L12.2 16.4 H27.2 L25.6 22.8 H8.2 C5.4 22.0 3.6 20.2 2.6 18.2 Z" fill="#F8FAFC" fill-opacity="1" />
+        <g clip-path="url(#wimoji-speedboat-clip-color)">
+          <rect x="2.0" y="19.1" width="26.5" height="4.5" fill="#EF4444" />
+          <line x1="3.4" y1="18.2" x2="27.2" y2="18.2" stroke="#EF4444" stroke-width="0.8" />
+        </g>
+        <path d="M2.6 18.2 L12.2 16.4 H27.2 L25.6 22.8 H8.2 C5.4 22.0 3.6 20.2 2.6 18.2 Z" fill="none" stroke="#991B1B" stroke-width="0.95" />
+
+        <!-- Water Surface &amp; Stern Rooster-Tail Spray -->
+        <path d="M2.2 24.4 Q6.0 22.8 10.0 24.2 Q14.0 25.4 18.0 24.2 Q22.0 22.8 26.0 24.2 Q28.2 24.8 30.0 24.0 V28.5 H2.2 Z" fill="#38BDF8" opacity="0.28" />
+        <path d="M26.6 21.8 Q28.8 20.0 29.8 17.6" stroke="#FFFFFF" stroke-width="1.35" fill="none" />
+        <path d="M2.5 23.8 Q6.2 22.2 10.0 23.6 Q14.0 25.0 18.0 23.6 Q22.0 22.2 26.0 23.6 Q28.2 24.4 29.8 23.6" stroke="#38BDF8" stroke-width="1.95" fill="none" />
+        <path d="M6.2 26.6 Q12.0 25.4 18.0 26.6 Q23.5 27.6 28.5 26.4" stroke="#0284C7" stroke-width="1.35" fill="none" opacity="0.75" />
       </g>
 </svg>

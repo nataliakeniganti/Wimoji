@@ -1,16 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="camping">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Evergreen Pine Tree Behind -->
-        <polygon points="26,5 22,12 25,12 21,18 27,18 23,24 29,24" fill="#16A34A" stroke="#15803D" stroke-width="0.8" />
-        <rect x="25" y="24" width="2" height="3" fill="#78350F" />
-        <!-- Tent Side Canvas -->
-        <polygon points="14,10 28,14 24,26 14,26" fill="#C2410C" stroke="#9A3412" stroke-width="1" />
-        <!-- Front Tent Opening (A-Frame Face) -->
-        <polygon points="14,10 4,26 14,26" fill="#EA580C" stroke="#9A3412" stroke-width="1.2" />
-        <!-- Open Tent Flap (Interior Dark Void) -->
-        <polygon points="14,13 8,26 14,26" fill="#431407" />
+        <!-- Soft Twilight Horizon Glow &amp; Crescent Moon -->
+        <path d="M3.2 25.8 Q16 20.5 28.8 25.8" fill="none" stroke="#CBD5E1" stroke-width="0.8" opacity="0.4" />
+        <path d="M9.0 5.8 A2.5 2.5 0 1 0 11.6 9.4 A1.9 1.9 0 1 1 9.0 5.8 Z" fill="#FDE047" stroke="#F59E0B" stroke-width="0.55" />
+
+        <!-- Distant Mountain Ridge -->
+        <path d="M3.5 25.2 L12.0 10.6 L19.2 16.4 L23.5 12.2 L28.5 18.0 V25.8 Z" fill="#64748B" opacity="0.32" />
+
+        <!-- Layered Evergreen Pine Tree -->
+        <rect x="23.8" y="22.4" width="2.0" height="3.2" fill="#78350F" />
+        <path d="M24.8 7.0 L21.4 12.6 H23.2 L20.4 17.6 H22.6 L19.6 22.8 H30.0 L27.0 17.6 H29.2 L26.4 12.6 H28.2 Z" fill="#16A34A" stroke="#15803D" stroke-width="0.85" />
+
+        <!-- Green Campsite Meadow Mound -->
+        <path d="M2.5 26.2 Q16 23.0 29.5 26.2 V28.4 H2.5 Z" fill="#22C55E" fill-opacity="0.92" />
+
+        <!-- 3D Pitched Camping Tent -->
+        <path d="M11.0 13.8 L19.2 15.8 L22.0 25.4 H18.0 Z" fill="#C2410C" stroke="#9A3412" stroke-width="0.9" />
+        <path d="M11.0 13.8 L4.0 25.4 H18.0 Z" fill="#EA580C" fill-opacity="1" stroke="#9A3412" stroke-width="0.95" />
+        <path d="M11.0 18.0 L8.2 25.4 H13.8 Z" fill="#431407" />
+        <path d="M11.0 18.0 L8.2 25.4 L7.2 25.4 Q8.8 21.4 11.0 18.0 Z" fill="#FDBA74" />
+        <path d="M11.0 18.0 L13.8 25.4 L14.8 25.4 Q13.2 21.4 11.0 18.0 Z" fill="#FB923C" />
         <!-- Guy Line Pegs -->
-        <line x1="4" y1="26" x2="2" y2="28" stroke="#78350F" stroke-width="1" />
-        <line x1="24" y1="26" x2="26" y2="28" stroke="#78350F" stroke-width="1" />
+        <line x1="4.4" y1="24.6" x2="2.8" y2="26.0" stroke="#78350F" stroke-width="0.85" />
+        <line x1="21.8" y1="24.6" x2="23.2" y2="26.0" stroke="#78350F" stroke-width="0.85" />
       </g>
 </svg>

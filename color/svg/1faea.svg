@@ -1,12 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="distorted-face">
 <g>
+        <defs>
+          <radialGradient id="wimoji-distorted-blush" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#FB7185" stop-opacity="0.8" />
+            <stop offset="52%" stop-color="#FB7185" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#FB7185" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <!-- Fisheye-swollen slightly-smiling-face sphere -->
         <circle cx="16" cy="16" r="13" fill="#FFCA28" stroke="#FFA000" stroke-width="0.8" />
         <!-- Central fisheye lens highlight dome -->
         <circle cx="16" cy="14.6" r="9.8" fill="#FFE082" opacity="0.36" />
         <!-- Squeezed outward rim blush from 😳 -->
-        <ellipse cx="5.2" cy="21.2" rx="2.2" ry="2.8" transform="rotate(-24 5.2 21.2)" fill="#FB7185" opacity="0.65" />
-        <ellipse cx="26.8" cy="21.2" rx="2.2" ry="2.8" transform="rotate(24 26.8 21.2)" fill="#FB7185" opacity="0.65" />
+        <ellipse cx="5.8" cy="21.2" rx="2.4" ry="3" transform="rotate(-24 5.8 21.2)" fill="url(#wimoji-distorted-blush)" />
+        <ellipse cx="26.2" cy="21.2" rx="2.4" ry="3" transform="rotate(24 26.2 21.2)" fill="url(#wimoji-distorted-blush)" />
         <!-- Warped steeply arched 😳 eyebrows -->
         <path d="M6.4 7.6 C8.4 4.2 12.6 4.4 14.2 7.4" stroke="#37474F" stroke-width="1.6" stroke-linecap="round" fill="none" />
         <path d="M25.6 7.6 C23.6 4.2 19.4 4.4 17.8 7.4" stroke="#37474F" stroke-width="1.6" stroke-linecap="round" fill="none" />

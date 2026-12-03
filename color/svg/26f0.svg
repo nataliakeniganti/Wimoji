@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="mountain">
-<g>
-        <path d="M17 17l6-9 8 18H17z" fill="#475569" />
-        <path d="M2 26L13 8l11 18H2z" fill="#64748B" />
-        <path d="M13 8l-3.5 6 3 2 3-2z" fill="#F8FAFC" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Distant Right Ridge -->
+        <path d="M16.5 22.5 L22.2 12.2 L29.2 26.5 H16.5 Z" fill="#57534E" />
+        <!-- Main Rocky Mountain Facets -->
+        <path d="M2.8 26.5 L8.8 16.0 L10.6 17.2 L14.4 7.0 L21.0 21.0 L24.5 26.5 Z" fill="#78716C" fill-opacity="1" />
+        <path d="M14.4 7.0 L13.4 13.5 L15.2 18.2 L14.0 26.5 H24.5 L21.0 21.0 Z" fill="#57534E" fill-opacity="1" />
+        <!-- Crag Ridge Highlight -->
+        <path d="M14.4 7.0 L13.4 13.5 L15.2 18.2 L14.0 23.6" fill="none" stroke="#D6D3D1" stroke-width="0.6" opacity="0.65" />
+        <!-- Verdant Green Foothills -->
+        <path d="M2.8 26.5 Q8.5 21.6 15.0 23.6 Q21.5 21.2 29.2 26.5 Z" fill="#16A34A" />
+        <path d="M15.0 23.6 Q21.5 21.2 29.2 26.5 H14.8 Z" fill="#15803D" opacity="0.45" />
       </g>
 </svg>

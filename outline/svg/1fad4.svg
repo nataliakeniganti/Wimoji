@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="tamale">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Wrapped Corn Husk Parcel -->
-          <path d="M4 22L20 6c2-2 5-1 7 1l1 1c2 2 3 5 1 7L12 27c-2 2-5 1-7-1l-1-1c-2-2-2-2 0-3z" />
-          <!-- Husk Grain Lines -->
-          <line x1="7" y1="21" x2="22" y2="7" />
-          <line x1="9" y1="24" x2="25" y2="10" />
-          <!-- Tie cords on ends -->
-          <path d="M8 20l2 2" stroke-width="2.8" />
-          <path d="M22 6l2 2" stroke-width="2.8" />
-          <!-- Savory filling peeking out -->
-          <ellipse cx="24" cy="8" rx="2" ry="3" transform="rotate(45 24 8)" />
+          <path d="M14.5 11.5 C18.2 6.0 23.2 4.0 27.2 4.6 C26.6 7.4 25.0 10.2 22.8 12.2" />
+          <path d="M18.6 17.2 C22.8 16.5 26.5 14.2 28.2 10.8 C27.0 8.8 25.4 7.6 23.6 7.4" />
+          <path d="M13.6 12.5 L20.2 7.2 C22.0 5.8 24.8 6.6 25.4 8.6 C26.0 10.6 24.8 12.6 23.0 14.0 L18.2 17.6" />
+          <path d="M5.2 26.5 C4.2 24.5 5.0 21.0 7.5 17.5 L12.5 11.5 C15.2 12.2 18.2 15.2 19.2 18.2 L13.5 24.0 C10.0 26.8 6.5 27.6 5.2 26.5 Z" />
+          <!-- Husk veins &amp; tie strip -->
+          <path d="M8.5 23.5 L14.5 16.5" stroke-width="1.4" />
+          <path d="M10.5 24.8 L16.2 18.2" stroke-width="1.4" />
+          <path d="M8.4 17.0 C10.6 19.6 12.8 21.8 15.4 23.2" stroke-width="1.7" />
+          <circle cx="22.4" cy="10.2" r="1.2" />
         </g>
 </svg>

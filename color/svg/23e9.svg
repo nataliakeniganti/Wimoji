@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="fast-forward">
-<g fill="#3B82F6">
-        <path d="M6 8l9 8-9 8V8z" />
-        <path d="M16 8l9 8-9 8V8z" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="#3B82F6" stroke="#1D4ED8" stroke-width="1.2" />
+        <g fill="#FFFFFF" stroke="none" stroke-width="0">
+          <path d="M8 10l7.5 6L8 22V10z" />
+          <path d="M16 10l7.5 6-7.5 6V10z" />
+        </g>
       </g>
 </svg>

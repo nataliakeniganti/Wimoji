@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-ca-bc">
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="2" y="6" width="28" height="20" rx="3" />
+          <g stroke="#000000" stroke-width="0.9" fill="none">
+    <rect x="2" y="6" width="28" height="8.2" />
+    <line x1="2" y1="6" x2="30" y2="14.2" />
+    <line x1="30" y1="6" x2="2" y2="14.2" />
+    <line x1="16" y1="6" x2="16" y2="14.2" stroke-width="1.1" />
+    <line x1="2" y1="10.1" x2="30" y2="10.1" stroke-width="1.1" />
+  </g>
+          <path d="M2 15.5 Q6 14.5 10 15.5 T18 15.5 T26 15.5 T30 15.5" stroke-width="0.9" /><path d="M2 18.2 Q6 17.2 10 18.2 T18 18.2 T26 18.2 T30 18.2" stroke-width="0.9" /><path d="M2 20.9 Q6 19.9 10 20.9 T18 20.9 T26 20.9 T30 20.9" stroke-width="0.9" /><path d="M2 23.6 Q6 22.6 10 23.6 T18 23.6 T26 23.6 T30 23.6" stroke-width="0.9" />
+          <path d="M12.0 24.5 A4.0 4.0 0 0 1 20.0 24.5" stroke-width="1" />
+        </g>
+</svg>

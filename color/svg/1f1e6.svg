@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="regional-indicator-a">
 <g>
       <rect x="4" y="4" width="24" height="24" rx="6" fill="#3B82F6" stroke="#1D4ED8" stroke-width="0" />
-      <g fill="#FFFFFF" stroke="none" transform="translate(11.156 21.5) scale(0.014 -0.014)"><path d="M526.7 0 471.81 167.931H219.919L164.808 0H0L250.941 717H439.298L691.679 0ZM386.769 451.122Q382.549 465.831 374.329 495.676Q366.109 525.521 358.084 557.476Q350.059 589.431 345.449 608.75Q341.059 586.31 333.729 556.356Q326.399 526.401 319.069 498.421Q311.74 470.441 306.52 451.122L256.019 295.51H436.88Z" transform="translate(0 0)" /></g>
+      <g fill="#FFFFFF" stroke="none" transform="translate(11.156 21.5) scale(0.014 -0.014)"><path d="M527 0L472 168L220 168L165 0L0 0L251 717L439 717L692 0ZM387 451Q383 466 374.5 496Q366 526 358 557.5Q350 589 345 609Q341 586 333.5 556Q326 526 319 498Q312 470 307 451L256 296L437 296Z" transform="translate(0 0)" /></g>
     </g>
 </svg>

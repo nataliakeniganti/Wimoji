@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-ca-qc">
+<defs><clipPath id="wimoji-flag-ca-qc-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+      <g clip-path="url(#wimoji-flag-ca-qc-clip)">
+        <rect x="2" y="6" width="28" height="20" rx="3" fill="#003399" />
+        <rect x="14.0" y="6" width="4.0" height="20" fill="#FFFFFF" />
+        <rect x="2" y="14.0" width="28" height="4.0" fill="#FFFFFF" />
+        <path d="M8 7.8999999999999995 C8.9 9.2 8.6 10.2 8 10.7 C7.4 10.2 7.1 9.2 8 7.8999999999999995 Z
+                 M6.4 10.399999999999999 C6.2 9.299999999999999 7.6 9.399999999999999 7.8 10.799999999999999 Z
+                 M9.6 10.399999999999999 C9.8 9.299999999999999 8.4 9.399999999999999 8.2 10.799999999999999 Z
+                 M6.8 11.299999999999999 H9.2 M8 10.7 V12.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" /><path d="M24 7.8999999999999995 C24.9 9.2 24.6 10.2 24 10.7 C23.4 10.2 23.1 9.2 24 7.8999999999999995 Z
+                 M22.4 10.399999999999999 C22.2 9.299999999999999 23.6 9.399999999999999 23.8 10.799999999999999 Z
+                 M25.6 10.399999999999999 C25.8 9.299999999999999 24.4 9.399999999999999 24.2 10.799999999999999 Z
+                 M22.8 11.299999999999999 H25.2 M24 10.7 V12.1" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" /><path d="M8 19.5 C8.9 20.8 8.6 21.8 8 22.3 C7.4 21.8 7.1 20.8 8 19.5 Z
+                 M6.4 22 C6.2 20.900000000000002 7.6 21 7.8 22.400000000000002 Z
+                 M9.6 22 C9.8 20.900000000000002 8.4 21 8.2 22.400000000000002 Z
+                 M6.8 22.900000000000002 H9.2 M8 22.3 V23.7" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" /><path d="M24 19.5 C24.9 20.8 24.6 21.8 24 22.3 C23.4 21.8 23.1 20.8 24 19.5 Z
+                 M22.4 22 C22.2 20.900000000000002 23.6 21 23.8 22.400000000000002 Z
+                 M25.6 22 C25.8 20.900000000000002 24.4 21 24.2 22.400000000000002 Z
+                 M22.8 22.900000000000002 H25.2 M24 22.3 V23.7" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.45" stroke-linecap="round" />
+      </g>
+      <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#1E3A8A" stroke-width="0.8" opacity="0.45" />
+</svg>

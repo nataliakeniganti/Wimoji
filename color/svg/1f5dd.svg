@@ -1,8 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="old-key">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="10" cy="10" r="6" fill="#F59E0B" stroke="#78350F" stroke-width="1.2" />
-        <circle cx="10" cy="10" r="2.5" fill="#0A0A0A" stroke="#78350F" stroke-width="1" />
-        <line x1="14.2" y1="14.2" x2="25.5" y2="25.5" stroke="#F59E0B" stroke-width="3" />
-        <path d="M22 22l3.5-3.5M25 25l2.5-2.5" stroke="#F59E0B" stroke-width="2.5" />
+        <!-- Ornate Warded Skeleton Bit -->
+        <path d="M20.2 17.2 H26.2 V22.8 H24.2 V19.6 H22.2 V22.8 H20.2 Z" fill="#D97706" stroke="#451A03" stroke-width="1.1" />
+        <!-- Cylindrical Barrel Shaft &amp; Tip Knob -->
+        <path d="M11.5 14.6 H27.4 A1.4 1.4 0 0 1 27.4 17.4 H11.5 Z" fill="#B45309" stroke="#451A03" stroke-width="1.1" />
+        <circle cx="27.8" cy="16.0" r="1.7" fill="#D97706" stroke="#451A03" stroke-width="1.0" />
+        <!-- Decorative Shaft Collar Rings -->
+        <rect x="12.0" y="13.0" width="1.9" height="6.0" rx="0.9" fill="#D97706" stroke="#451A03" stroke-width="1.0" />
+        <rect x="14.4" y="13.8" width="1.4" height="4.4" rx="0.7" fill="#D97706" stroke="#451A03" stroke-width="0.9" />
+        <!-- Ornate Trefoil Clover Bow with Transparent Filigree Holes -->
+        <path d="M11.8 14.4 C12.4 10.6 9.8 7.8 6.8 8.4 C4.6 8.8 3.6 10.8 4.4 12.6 C2.2 13.6 2.2 18.4 4.4 19.4 C3.6 21.2 4.6 23.2 6.8 23.6 C9.8 24.2 12.4 21.4 11.8 17.6 Z M8.6 11.6 A1.6 1.6 0 1 0 5.4 11.6 A1.6 1.6 0 1 0 8.6 11.6 Z M8.6 20.4 A1.6 1.6 0 1 0 5.4 20.4 A1.6 1.6 0 1 0 8.6 20.4 Z M6.2 16.0 A1.4 1.4 0 1 0 3.4 16.0 A1.4 1.4 0 1 0 6.2 16.0 Z" fill="#B45309" fill-rule="evenodd" stroke="#451A03" stroke-width="1.1" />
+        <!-- Subtle Aged Brass Highlight Along Shaft -->
+        <line x1="16.5" y1="15.5" x2="26.0" y2="15.5" stroke="#FCD34D" stroke-width="0.85" opacity="0.65" />
       </g>
 </svg>

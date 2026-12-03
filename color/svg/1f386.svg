@@ -1,19 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="fireworks">
-<g>
-        <!-- Bursting Sparks Rays -->
-        <line x1="16" y1="3" x2="16" y2="9" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
-        <line x1="16" y1="23" x2="16" y2="29" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
-        <line x1="3" y1="16" x2="9" y2="16" stroke="#EF4444" stroke-width="2" stroke-linecap="round" />
-        <line x1="23" y1="16" x2="29" y2="16" stroke="#EF4444" stroke-width="2" stroke-linecap="round" />
-        <line x1="6.8" y1="6.8" x2="11" y2="11" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
-        <line x1="21" y1="21" x2="25.2" y2="25.2" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
-        <line x1="25.2" y1="6.8" x2="21" y2="11" stroke="#A855F7" stroke-width="2" stroke-linecap="round" />
-        <line x1="11" y1="21" x2="6.8" y2="25.2" stroke="#A855F7" stroke-width="2" stroke-linecap="round" />
-        <!-- Star Dots -->
-        <circle cx="16" cy="16" r="3.2" fill="#FEF08A" />
-        <circle cx="16" cy="2" r="1.2" fill="#F59E0B" />
-        <circle cx="16" cy="30" r="1.2" fill="#F59E0B" />
-        <circle cx="2" cy="16" r="1.2" fill="#EF4444" />
-        <circle cx="30" cy="16" r="1.2" fill="#EF4444" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-fireworks-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <linearGradient id="wimoji-fireworks-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#090D24" />
+            <stop offset="100%" stop-color="#1E1B4B" />
+          </linearGradient>
+        </defs>
+
+        <g clip-path="url(#wimoji-fireworks-clip)">
+          <!-- Midnight Sky -->
+          <rect x="4" y="4" width="24" height="24" fill="url(#wimoji-fireworks-sky)" fill-opacity="1" />
+
+          <!-- Distant Night Stars -->
+          <circle cx="7.5" cy="8.2" r="0.65" fill="#E2E8F0" opacity="0.7" />
+          <circle cx="24.5" cy="22.8" r="0.6" fill="#E2E8F0" opacity="0.6" />
+          <circle cx="24.8" cy="6.8" r="0.55" fill="#FDE68A" opacity="0.7" />
+
+          <!-- Subtle Ascending Shell Trail -->
+          <path d="M14.8 28.0 Q16.6 21.0 17.6 13.6" stroke="#FACC15" stroke-width="0.9" stroke-dasharray="1.3 1.8" fill="none" opacity="0.55" />
+
+          <!-- Main Multi-Color Firework Burst -->
+          <circle cx="17.8" cy="12.6" r="5.4" fill="#EC4899" opacity="0.14" />
+          <g fill="none" stroke-width="1.25">
+            <path d="M17.8 12.6 Q17.9 8.8 17.8 6.4" stroke="#FACC15" />
+            <path d="M17.8 12.6 Q21.5 9.2 24.4 9.0" stroke="#EC4899" />
+            <path d="M17.8 12.6 Q22.4 12.6 25.0 15.2" stroke="#FACC15" />
+            <path d="M17.8 12.6 Q21.2 16.4 21.4 19.6" stroke="#EC4899" />
+            <path d="M17.8 12.6 Q16.4 16.4 15.4 19.0" stroke="#FACC15" />
+            <path d="M17.8 12.6 Q14.0 9.0 11.2 9.2" stroke="#EC4899" />
+            <path d="M17.8 12.6 Q13.4 12.6 11.0 15.2" stroke="#FACC15" />
+          </g>
+          <!-- Inner Shorter Rays -->
+          <g fill="none" stroke="#FEF08A" stroke-width="0.95" opacity="0.9">
+            <path d="M17.8 12.6 L19.8 9.2 M17.8 12.6 L21.4 11.6 M17.8 12.6 L20.6 15.4 M17.8 12.6 L15.0 15.2 M17.8 12.6 L14.4 11.2 M17.8 12.6 L15.8 9.2" />
+          </g>
+          <circle cx="17.8" cy="12.6" r="1.4" fill="#FFFFFF" />
+          <!-- Glowing Tips -->
+          <circle cx="17.8" cy="6.2" r="0.85" fill="#FEF08A" />
+          <circle cx="24.6" cy="9.0" r="0.85" fill="#F9A8D4" />
+          <circle cx="25.2" cy="15.3" r="0.85" fill="#FEF08A" />
+          <circle cx="21.4" cy="19.8" r="0.8" fill="#F9A8D4" />
+          <circle cx="11.0" cy="9.2" r="0.85" fill="#F9A8D4" />
+          <circle cx="10.8" cy="15.3" r="0.8" fill="#FEF08A" />
+
+          <!-- Secondary Electric-Cyan Firework Burst -->
+          <circle cx="10.2" cy="20.4" r="4.0" fill="#38BDF8" opacity="0.16" />
+          <g fill="none" stroke="#38BDF8" stroke-width="1.15">
+            <path d="M10.2 20.4 Q10.2 17.6 10.2 15.8" />
+            <path d="M10.2 20.4 Q13.2 18.8 15.2 19.8" />
+            <path d="M10.2 20.4 Q12.6 22.8 12.6 25.4" />
+            <path d="M10.2 20.4 Q7.2 18.8 5.4 19.8" />
+            <path d="M10.2 20.4 Q7.6 22.8 7.4 25.4" />
+          </g>
+          <circle cx="10.2" cy="20.4" r="1.15" fill="#FFFFFF" />
+          <circle cx="10.2" cy="15.6" r="0.7" fill="#BAE6FD" />
+          <circle cx="15.4" cy="19.8" r="0.7" fill="#BAE6FD" />
+          <circle cx="12.6" cy="25.6" r="0.7" fill="#BAE6FD" />
+          <circle cx="5.2" cy="19.8" r="0.7" fill="#BAE6FD" />
+          <circle cx="7.4" cy="25.6" r="0.7" fill="#BAE6FD" />
+        </g>
       </g>
 </svg>

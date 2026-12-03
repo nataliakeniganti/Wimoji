@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-nepal">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="5.5,4.2 25.5,14.6 14.5,14.6 26.5,27.8 5.5,27.8" />
-          <path d="M9.2 11.4 A2.1 2.1 0 0 0 13.4 11.4 A1.8 1.4 0 0 1 9.2 11.4 Z" stroke-width="0.85" />
-          <circle cx="11.3" cy="22.4" r="2.1" stroke-width="0.85" />
+          <polygon points="5.75,3.5103 25.35,13.80 14.35,13.80 26.25,28.50 5.75,28.50" />
+          <path d="M9.122 9.101 A2.250 2.250 0 1 0 12.478 9.101 A1.850 1.850 0 1 1 9.122 9.101 Z" stroke-width="0.8" />
+          <circle cx="10.8" cy="10.05" r="0.55" fill="#000000" stroke="none" />
+          <circle cx="11.0" cy="22.8" r="2.1" stroke-width="0.85" />
         </g>
 </svg>

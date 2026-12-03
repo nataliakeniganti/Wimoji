@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-saudi-arabia">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M8.5 12.6 H11.5 M13 11.4 V13.4 M14.8 11.8 H18.4 M20 11.4 V13.4 M21.5 12.6 H23.8 M9.2 14.8 H22.8" stroke-width="0.85" />
-          <path d="M8.2 19.6 H23.5 M21.2 18.4 V20.8" stroke-width="0.92" />
+          <path d="M8.2 14.6 H11.2 L12.0 13.6 M9.3 12.2 V14.6 M10.6 11.4 V13.8 M12.8 14.6 C13.3 13.2 14.4 13.2 14.8 14.6 H17.2 M13.8 11.3 V13.4 M15.6 11.3 V14.6 M16.8 12.4 V14.6 M18.2 14.6 C19.0 14.6 19.6 13.6 19.6 12.5 V11.4 M21.0 11.5 V14.6 M22.3 11.4 V14.6 H23.9 M9.0 16.2 Q12.2 16.9 15.8 16.2 M17.0 16.2 Q20.4 16.9 23.6 16.2" stroke-width="0.75" />
+          <path d="M8.0 19.6 H23.8 M21.2 18.4 V20.8" stroke-width="0.92" />
           <rect x="2" y="6" width="28" height="20" rx="3" />
         </g>
 </svg>

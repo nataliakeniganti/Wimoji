@@ -1,7 +1,65 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="foggy">
-<g>
-        <path d="M8 8v16M24 8v16" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" />
-        <path d="M4 14c8 3 16 3 24 0" stroke="#EF4444" stroke-width="1.8" fill="none" />
-        <path d="M5 20h22M3 24h26M6 28h20" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-foggy-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <linearGradient id="wimoji-foggy-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94A3B8" />
+            <stop offset="55%" stop-color="#CBD5E1" />
+            <stop offset="100%" stop-color="#F1F5F9" />
+          </linearGradient>
+          <linearGradient id="wimoji-foggy-mist" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+            <stop offset="55%" stop-color="#E2E8F0" stop-opacity="0.96" />
+            <stop offset="100%" stop-color="#CBD5E1" />
+          </linearGradient>
+        </defs>
+
+        <g clip-path="url(#wimoji-foggy-clip)">
+          <!-- Hazy Overcast Sky -->
+          <rect x="4" y="4" width="24" height="24" fill="url(#wimoji-foggy-sky)" fill-opacity="1" />
+
+          <!-- Pale Diffused Sun Behind Mist -->
+          <circle cx="17.8" cy="9.2" r="3.4" fill="#FFFFFF" opacity="0.26" />
+          <circle cx="17.8" cy="9.2" r="1.8" fill="#F8FAFC" opacity="0.45" />
+
+          <!-- Distant Soft Fog Bank Behind Bridge -->
+          <path d="M3.5 19.0 Q8.5 16.5 14.0 18.0 Q20.5 15.8 28.5 18.2 V28.5 H3.5 Z" fill="#F1F5F9" opacity="0.48" />
+
+          <!-- Bridge Suspender Verticals -->
+          <g stroke="#DC2626" stroke-width="0.55" opacity="0.55">
+            <line x1="6.4" y1="13.2" x2="6.4" y2="17.8" />
+            <line x1="8.4" y1="11.4" x2="8.4" y2="17.8" />
+            <line x1="13.2" y1="11.8" x2="13.2" y2="17.8" />
+            <line x1="16.0" y1="13.4" x2="16.0" y2="17.8" />
+            <line x1="18.8" y1="12.2" x2="18.8" y2="17.8" />
+            <line x1="24.8" y1="12.6" x2="24.8" y2="17.8" />
+          </g>
+
+          <!-- Main Catenary Suspension Cables &amp; Bridge Deck -->
+          <path d="M3.5 14.0 Q7.6 13.4 10.3 8.4 Q16.0 16.2 21.8 9.8 Q24.8 13.8 28.5 14.8" stroke="#991B1B" stroke-width="0.95" fill="none" opacity="0.8" />
+          <rect x="3.5" y="17.6" width="25.0" height="1.2" fill="#991B1B" opacity="0.72" />
+
+          <!-- Left Golden Gate Tower -->
+          <path d="M9.3 21.5 V8.4 H10.0 V10.8 H10.6 V8.4 H11.3 V21.5 Z" fill="#DC2626" />
+          <rect x="9.5" y="11.0" width="1.6" height="0.9" fill="#991B1B" />
+          <rect x="9.4" y="14.4" width="1.8" height="1.0" fill="#991B1B" />
+
+          <!-- Right Golden Gate Tower (Receding Slightly into Mist) -->
+          <path d="M20.9 21.5 V9.8 H21.5 V12.0 H22.1 V9.8 H22.7 V21.5 Z" fill="#DC2626" opacity="0.82" />
+          <rect x="21.0" y="12.2" width="1.5" height="0.85" fill="#991B1B" opacity="0.8" />
+          <rect x="21.0" y="15.2" width="1.6" height="0.9" fill="#991B1B" opacity="0.8" />
+
+          <!-- Midground Drifting Mist Ribbon -->
+          <path d="M3.5 19.6 Q8.0 17.8 13.4 19.2 Q19.2 17.4 24.4 19.2 Q26.8 18.6 28.5 19.6 V28.5 H3.5 Z" fill="#FFFFFF" opacity="0.62" />
+
+          <!-- Thick Rolling Foreground Fog Bank -->
+          <path d="M3.5 21.8 Q7.2 19.6 11.2 21.2 Q15.4 18.8 19.8 20.6 Q24.2 18.8 28.5 21.0 V28.5 H3.5 Z" fill="url(#wimoji-foggy-mist)" />
+
+          <!-- Soft Horizontal Drift Streaks in Foreground Mist -->
+          <path d="M5.6 23.8 H15.8 M19.2 23.6 H26.2 M7.2 26.0 H19.6 M22.0 26.2 H25.6" stroke="#FFFFFF" stroke-width="1.2" opacity="0.75" />
+          <path d="M5.0 25.0 H12.4 M15.2 25.2 H23.6" stroke="#94A3B8" stroke-width="0.8" opacity="0.32" />
+        </g>
       </g>
 </svg>

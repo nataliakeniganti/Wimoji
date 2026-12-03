@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="sunrise">
-<g stroke="#000000" stroke-width="2" stroke-linecap="round" fill="none">
-          <path d="M10 18a6 6 0 0 1 12 0" />
-          <path d="M16 6v3M8 10l2 2M24 10l-2 2" />
-          <path d="M4 22h24M6 26h20" />
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <clipPath id="wimoji-sunrise-outline-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <g clip-path="url(#wimoji-sunrise-outline-clip)">
+            <!-- Rising Sun above Sea Horizon -->
+            <path d="M10.8 18.5 A5.2 5.2 0 0 1 21.2 18.5" />
+            <!-- Sun Rays -->
+            <path d="M16.0 8.5 V10.6 M9.6 11.2 L11.1 12.7 M22.4 11.2 L20.9 12.7 M6.8 15.8 L8.7 16.4 M25.2 15.8 L23.3 16.4" stroke-width="1.2" />
+            <!-- Sea Horizon &amp; Shimmering Waves -->
+            <line x1="4" y1="18.5" x2="28" y2="18.5" />
+            <path d="M9.5 21.4 H22.5 M11.5 23.8 H20.5 M13.5 26.2 H18.5" stroke-width="1.2" />
+          </g>
+          <rect x="4" y="4" width="24" height="24" rx="4" />
         </g>
 </svg>

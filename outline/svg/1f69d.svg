@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="monorail">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Monorail Beam -->
-          <line x1="2" y1="23" x2="30" y2="23" />
-          <line x1="16" y1="23" x2="16" y2="29" />
-          <!-- Monorail Cab Body -->
-          <path d="M4 22V12c0-3 3-5 7-5h9c5 0 8 3 8 7v8c0 1-1 1-2 1h-2v-3H8v3H6c-1 0-2 0-2-1z" />
-          <!-- Windows -->
-          <rect x="7" y="10" width="4" height="4" rx="1" />
-          <rect x="13" y="10" width="4" height="4" rx="1" />
-          <path d="M19 10h4c2 0 3 1 3 3v1h-7v-4z" />
-          <!-- Headlight -->
-          <circle cx="26" cy="18" r="1" />
+          <!-- Streamlined Monorail Cab -->
+          <path d="M29.0 8.8 H13.4 C10.4 8.8 7.8 10.6 5.4 13.8 C4.0 15.6 3.2 17.4 3.2 18.8 C3.2 19.6 3.8 20.2 4.8 20.2 H29.0 Z" />
+          <!-- Sloped Cockpit Glass &amp; Passenger Windows -->
+          <path d="M12.2 10.2 L7.4 14.8 H13.0 V10.2 Z" stroke-width="1.16" />
+          <rect x="15.2" y="10.8" width="4.4" height="3.8" rx="0.6" stroke-width="1.16" />
+          <rect x="21.2" y="10.8" width="4.4" height="3.8" rx="0.6" stroke-width="1.16" />
+          <!-- Speed Trim &amp; Headlight -->
+          <line x1="4.4" y1="16.8" x2="28.8" y2="16.8" stroke-width="1.16" />
+          <!-- Elevated Concrete Guideway Beam &amp; Support Pylon -->
+          <path d="M2.2 20.2 H29.8 V23.2 H2.2 Z" />
+          <path d="M12.8 23.2 H19.2 L18.2 25.0 V29.0 H13.8 V25.0 Z" />
         </g>
 </svg>

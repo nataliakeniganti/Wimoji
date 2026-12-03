@@ -1,9 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flushed-face">
 <g>
+        <defs>
+          <radialGradient id="wimoji-flushed-blush" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#FB7185" stop-opacity="0.8" />
+            <stop offset="52%" stop-color="#FB7185" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#FB7185" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" id="Ellipse" fill="#FFCA28" stroke="#FFA000" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-width="0.8" />
         <ellipse cx="16" cy="15" rx="11" ry="11" id="Ellipse 1" opacity="0.3" fill="#FFE082" />
-        <ellipse cx="5.8" cy="19.8" rx="2.6" ry="1.8" fill="#FB7185" opacity="0.65" />
-        <ellipse cx="26.2" cy="19.8" rx="2.6" ry="1.8" fill="#FB7185" opacity="0.65" />
+        <ellipse cx="6.2" cy="19.8" rx="2.8" ry="2" fill="url(#wimoji-flushed-blush)" />
+        <ellipse cx="25.8" cy="19.8" rx="2.8" ry="2" fill="url(#wimoji-flushed-blush)" />
         <path d="M8 8 C9.4 6 12.6 6 14 7.8" stroke="#37474F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         <path d="M 24 8 C 22.6 6 19.4 6 18 7.8" stroke="#37474F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         <ellipse cx="11.2" cy="13.4" rx="3.4" ry="4" fill="#FFFFFF" stroke="#37474F" stroke-width="1" />

@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="doubled-female-sign">
-<g stroke="#EC4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- First Venus -->
-        <circle cx="11" cy="11" r="5" />
-        <line x1="11" y1="16" x2="11" y2="26" />
-        <line x1="7" y1="21" x2="15" y2="21" />
-        <!-- Second Venus -->
-        <circle cx="21" cy="11" r="5" />
-        <line x1="21" y1="16" x2="21" y2="26" />
-        <line x1="17" y1="21" x2="25" y2="21" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="#EC4899" stroke="#DB2777" stroke-width="1.2" />
+        <g stroke="#FFFFFF" stroke-width="1.9" fill="none">
+          <circle cx="12" cy="12.5" r="3.5" />
+          <path d="M12 16v7.5M9.5 19.8h5" />
+          <circle cx="20" cy="12.5" r="3.5" />
+          <path d="M20 16v7.5M17.5 19.8h5" />
+        </g>
       </g>
 </svg>

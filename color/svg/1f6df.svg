@@ -1,15 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="ring-buoy">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Main Torus Body (Orange) -->
-        <circle cx="16" cy="16" r="11" fill="#EA580C" stroke="#C2410C" stroke-width="1.2" />
-        <!-- White Quadrant Straps -->
-        <path d="M16 5a11 11 0 0 1 7.8 3.2L20.2 11.8A6 6 0 0 0 16 10z" fill="#F8FAFC" />
-        <path d="M16 27a11 11 0 0 1-7.8-3.2l3.6-3.6A6 6 0 0 0 16 22z" fill="#F8FAFC" />
-        <path d="M5 16a11 11 0 0 1 3.2-7.8l3.6 3.6A6 6 0 0 0 10 16z" fill="#F8FAFC" />
-        <path d="M27 16a11 11 0 0 1-3.2 7.8l-3.6-3.6A6 6 0 0 0 22 16z" fill="#F8FAFC" />
-        <!-- Center Cutout Hole -->
-        <circle cx="16" cy="16" r="5" fill="#18181B" stroke="#C2410C" stroke-width="1" />
-        <!-- Grab Rope Straps -->
-        <circle cx="16" cy="16" r="13" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="2 3" fill="none" />
+        <!-- Outer Scalloped Grab Rope -->
+        <path d="M16 5.5 Q28.0 4.0 26.5 16 Q28.0 28.0 16 26.5 Q4.0 28.0 5.5 16 Q4.0 4.0 16 5.5 Z" fill="none" stroke="#94A3B8" stroke-width="2.0" />
+        <path d="M16 5.5 Q28.0 4.0 26.5 16 Q28.0 28.0 16 26.5 Q4.0 28.0 5.5 16 Q4.0 4.0 16 5.5 Z" fill="none" stroke="#E2E8F0" stroke-width="1.05" />
+
+        <!-- Crisp White Lifebuoy Torus Base -->
+        <path d="M16 5.8 A10.2 10.2 0 1 1 16 26.2 A10.2 10.2 0 1 1 16 5.8 Z M16 11.1 A4.9 4.9 0 1 0 16 20.9 A4.9 4.9 0 1 0 16 11.1 Z" fill="#FFFFFF" fill-rule="evenodd" />
+
+        <!-- Subtle Torus Depth &amp; Lower Rim Shading on White Buoy -->
+        <circle cx="16" cy="16" r="8.2" fill="none" stroke="#CBD5E1" stroke-width="1.5" opacity="0.35" />
+        <circle cx="15.4" cy="15.4" r="7.4" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.65" />
+
+        <!-- 4 Bold Red Quadrant Panels -->
+        <path d="M25.39 19.99 A10.2 10.2 0 0 1 19.99 25.39 L17.91 20.51 A4.9 4.9 0 0 0 20.51 17.91 Z M12.01 25.39 A10.2 10.2 0 0 1 6.61 19.99 L11.49 17.91 A4.9 4.9 0 0 0 14.09 20.51 Z M6.61 12.01 A10.2 10.2 0 0 1 12.01 6.61 L14.09 11.49 A4.9 4.9 0 0 0 11.49 14.09 Z M19.99 6.61 A10.2 10.2 0 0 1 25.39 12.01 L20.51 14.09 A4.9 4.9 0 0 0 17.91 11.49 Z" fill="#EF4444" fill-opacity="1" />
+        <path d="M25.39 19.99 A10.2 10.2 0 0 1 19.99 25.39 L17.91 20.51 A4.9 4.9 0 0 0 20.51 17.91 Z M12.01 25.39 A10.2 10.2 0 0 1 6.61 19.99 L11.49 17.91 A4.9 4.9 0 0 0 14.09 20.51 Z M6.61 12.01 A10.2 10.2 0 0 1 12.01 6.61 L14.09 11.49 A4.9 4.9 0 0 0 11.49 14.09 Z M19.99 6.61 A10.2 10.2 0 0 1 25.39 12.01 L20.51 14.09 A4.9 4.9 0 0 0 17.91 11.49 Z" fill="none" stroke="#B91C1C" stroke-width="0.55" opacity="0.7" />
+
+        <!-- Outer &amp; Inner Torus Borders -->
+        <circle cx="16" cy="16" r="10.2" fill="none" stroke="#64748B" stroke-width="0.9" />
+        <circle cx="16" cy="16" r="4.9" fill="none" stroke="#64748B" stroke-width="0.9" />
+
+        <!-- 4 Rope Anchor Straps at N / E / S / W -->
+        <rect x="14.9" y="4.9" width="2.2" height="1.5" rx="0.5" fill="#475569" />
+        <rect x="14.9" y="25.6" width="2.2" height="1.5" rx="0.5" fill="#475569" />
+        <rect x="4.9" y="14.9" width="1.5" height="2.2" rx="0.5" fill="#475569" />
+        <rect x="25.6" y="14.9" width="1.5" height="2.2" rx="0.5" fill="#475569" />
       </g>
 </svg>

@@ -1,7 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="womans-hat">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="16" cy="20" rx="14" ry="4.5" fill="#FDE047" stroke="#CA8A04" stroke-width="0.8" />
-        <path d="M9 19 C9 11 12 9 16 9 C20 9 23 11 23 19 Z" fill="#FDE047" stroke="#CA8A04" stroke-width="0.8" />
-        <path d="M9.5 17.5 C13 18.5 19 18.5 22.5 17.5 L22.5 19 C19 20 13 20 9.5 19 Z" fill="#10B981" />
+        <!-- Wide Straw Sun Hat Brim &amp; Inner Shade -->
+        <path d="M2.2 19.6 C2.2 16.4 8.4 14.4 16.0 14.4 C23.6 14.4 29.8 16.4 29.8 19.6 C29.8 22.8 23.6 24.8 16.0 24.8 C8.4 24.8 2.2 22.8 2.2 19.6 Z" fill="#FDE047" fill-opacity="1" stroke="#A16207" stroke-width="0.95" />
+        <path d="M3.6 19.8 C5.8 22.4 10.6 23.8 16.0 23.8 C21.4 23.8 26.2 22.4 28.4 19.8" fill="none" stroke="#EAB308" stroke-width="1.2" opacity="0.55" />
+
+        <!-- Rounded Straw Crown -->
+        <path d="M9.0 17.6 C9.0 10.6 12.0 8.2 16.0 8.2 C20.0 8.2 23.0 10.6 23.0 17.6 C20.4 18.8 11.6 18.8 9.0 17.6 Z" fill="#FDE047" fill-opacity="1" stroke="#A16207" stroke-width="0.9" />
+        <path d="M11.6 11.4 Q14.0 9.6 17.8 10.2" fill="none" stroke="#FEF9C3" stroke-width="1.1" opacity="0.7" />
+
+        <!-- Wrapped Ribbon Band, Bow Loops &amp; Draped Tails -->
+        <path d="M9.2 16.2 C12.4 17.6 19.6 17.6 22.8 16.2 L23.0 18.2 C19.6 19.6 12.4 19.6 9.0 18.2 Z" fill="#10B981" stroke="#047857" stroke-width="0.6" />
+        <path d="M21.4 18.4 Q20.4 21.4 18.6 23.4 L20.4 23.8 Q21.6 21.6 22.0 18.6 Z M22.2 18.4 Q24.0 21.4 26.2 23.0 L24.6 23.8 Q23.2 21.6 21.8 18.6 Z" fill="#10B981" stroke="#047857" stroke-width="0.55" />
+        <path d="M21.2 17.8 C19.4 16.2 17.6 16.8 18.2 18.4 C18.8 19.6 20.6 19.2 21.4 18.2 Z" fill="#10B981" stroke="#047857" stroke-width="0.6" />
+        <path d="M22.4 17.8 C24.4 16.0 26.2 16.8 25.4 18.4 C24.6 19.8 22.8 19.2 22.2 18.2 Z" fill="#10B981" stroke="#047857" stroke-width="0.6" />
+        <circle cx="21.8" cy="18.0" r="1.1" fill="#10B981" stroke="#047857" stroke-width="0.6" />
       </g>
 </svg>

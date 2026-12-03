@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="gloves">
 <g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Left glove body &amp; fingers -->
-        <path d="M4.5 22 C4.5 16 3 13 3 10.5 C3 9 5 9 5.5 11 L6 13 V7.5 C6 6.2 7.5 6.2 7.5 7.5 V11 M7.5 11 V5.5 C7.5 4.2 9 4.2 9 5.5 V11 M9 11 V6.5 C9 5.2 10.5 5.2 10.5 6.5 V11.5 M10.5 11.5 V8.5 C10.5 7.2 12 7.2 12 8.5 V16 C12 18 11.5 22 11.5 22 Z" fill="#10B981" stroke="#047857" stroke-width="1.4" />
-        <rect x="4.5" y="22" width="7" height="4.5" rx="1" fill="#059669" stroke="#047857" stroke-width="1.4" />
-        <!-- Right glove body &amp; fingers -->
-        <path d="M27.5 22 C27.5 16 29 13 29 10.5 C29 9 27 9 26.5 11 L26 13 V7.5 C26 6.2 24.5 6.2 24.5 7.5 V11 M24.5 11 V5.5 C24.5 4.2 23 4.2 23 5.5 V11 M23 11 V6.5 C23 5.2 21.5 5.2 21.5 6.5 V11.5 M21.5 11.5 V8.5 C21.5 7.2 20 7.2 20 8.5 V16 C20 18 20.5 22 20.5 22 Z" fill="#10B981" stroke="#047857" stroke-width="1.4" />
-        <rect x="20.5" y="22" width="7" height="4.5" rx="1" fill="#059669" stroke="#047857" stroke-width="1.4" />
+        <!-- Left Knit Winter Glove -->
+        <path d="M5.2 21.8 C4.7 19.2 3.3 16.5 2.9 14.0 C2.6 12.6 3.8 11.7 4.7 12.6 L5.6 14.2 V8.0 C5.6 6.9 7.2 6.9 7.2 8.0 V11.4 V6.4 C7.2 5.3 8.9 5.3 8.9 6.4 V11.4 V7.4 C8.9 6.3 10.6 6.3 10.6 7.4 V12.2 V9.4 C10.6 8.3 12.3 8.3 12.3 9.4 V16.8 C12.3 19.0 11.8 20.6 11.5 21.8 Z" fill="#10B981" fill-opacity="1" stroke="#047857" stroke-width="0.9" />
+        <path d="M5.6 14.2 V15.4 M7.2 11.2 V13.8 M8.9 11.2 V13.8 M10.6 12.0 V14.2" stroke="#047857" stroke-width="0.8" fill="none" />
+        <rect x="4.8" y="21.6" width="7.1" height="4.6" rx="1.0" fill="#059669" stroke="#047857" stroke-width="0.9" />
+        <path d="M6.8 22.6 V25.2 M8.4 22.6 V25.2 M10.0 22.6 V25.2" stroke="#047857" stroke-width="0.65" opacity="0.55" />
+
+        <!-- Right Knit Winter Glove -->
+        <path d="M26.8 21.8 C27.3 19.2 28.7 16.5 29.1 14.0 C29.4 12.6 28.2 11.7 27.3 12.6 L26.4 14.2 V8.0 C26.4 6.9 24.8 6.9 24.8 8.0 V11.4 V6.4 C24.8 5.3 23.1 5.3 23.1 6.4 V11.4 V7.4 C23.1 6.3 21.4 6.3 21.4 7.4 V12.2 V9.4 C21.4 8.3 19.7 8.3 19.7 9.4 V16.8 C19.7 19.0 20.2 20.6 20.5 21.8 Z" fill="#10B981" fill-opacity="1" stroke="#047857" stroke-width="0.9" />
+        <path d="M26.4 14.2 V15.4 M24.8 11.2 V13.8 M23.1 11.2 V13.8 M21.4 12.0 V14.2" stroke="#047857" stroke-width="0.8" fill="none" />
+        <rect x="20.1" y="21.6" width="7.1" height="4.6" rx="1.0" fill="#059669" stroke="#047857" stroke-width="0.9" />
+        <path d="M22.0 22.6 V25.2 M23.6 22.6 V25.2 M25.2 22.6 V25.2" stroke="#047857" stroke-width="0.65" opacity="0.55" />
       </g>
 </svg>

@@ -1,18 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="bus">
-<g>
-        <!-- Yellow City Bus Body -->
-        <rect x="3" y="8" width="26" height="15" rx="3" fill="#EAB308" stroke="#A16207" stroke-width="1.2" />
-        <!-- Black Side Trim Stripe -->
-        <line x1="3" y1="18" x2="29" y2="18" stroke="#0F172A" stroke-width="1.2" />
-        <!-- Windows -->
-        <rect x="6" y="10.5" width="5" height="5" rx="1" fill="#38BDF8" />
-        <rect x="13.5" y="10.5" width="5" height="5" rx="1" fill="#38BDF8" />
-        <rect x="21" y="10.5" width="5" height="5" rx="1" fill="#38BDF8" />
-        <!-- Headlight and Taillight -->
-        <circle cx="28" cy="15" r="1" fill="#FDE047" />
-        <circle cx="4" cy="15" r="1" fill="#EF4444" />
-        <!-- Rubber Wheels -->
-        <circle cx="8" cy="24" r="2.8" fill="#0F172A" stroke="#94A3B8" stroke-width="1" />
-        <circle cx="24" cy="24" r="2.8" fill="#0F172A" stroke="#94A3B8" stroke-width="1" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-bus-clip-color">
+            <path d="M3.2 15.8 L4.4 10.6 C4.7 9.4 5.8 8.6 7.2 8.6 H26.6 C28.1 8.6 29.0 9.6 29.0 11.2 V21.8 C29.0 22.6 28.4 23.0 27.6 23.0 H26.3 A2.9 2.9 0 0 0 20.5 23.0 H11.5 A2.9 2.9 0 0 0 5.7 23.0 H4.2 C3.4 23.0 3.0 22.4 3.0 21.4 V17.4 C3.0 16.8 3.1 16.2 3.2 15.8 Z" />
+          </clipPath>
+        </defs>
+
+        <!-- Roof AC Climate Unit -->
+        <rect x="12.2" y="6.8" width="9.2" height="2.0" rx="0.7" fill="#E2E8F0" stroke="#64748B" stroke-width="0.7" />
+
+        <!-- Coach Bus Body -->
+        <path d="M3.2 15.8 L4.4 10.6 C4.7 9.4 5.8 8.6 7.2 8.6 H26.6 C28.1 8.6 29.0 9.6 29.0 11.2 V21.8 C29.0 22.6 28.4 23.0 27.6 23.0 H26.3 A2.9 2.9 0 0 0 20.5 23.0 H11.5 A2.9 2.9 0 0 0 5.7 23.0 H4.2 C3.4 23.0 3.0 22.4 3.0 21.4 V17.4 C3.0 16.8 3.1 16.2 3.2 15.8 Z" fill="#EAB308" fill-opacity="1" />
+        <g clip-path="url(#wimoji-bus-clip-color)">
+          <!-- Continuous Dark Glass Window Strip Backing -->
+          <rect x="9.0" y="10.0" width="19.6" height="5.6" rx="0.6" fill="#0F172A" />
+          <!-- Lower Coach Livery Stripe &amp; Rocker Skirt -->
+          <rect x="2.8" y="16.8" width="26.5" height="1.4" fill="#DC2626" />
+          <rect x="2.8" y="21.0" width="26.5" height="2.4" fill="#B45309" opacity="0.28" />
+          <!-- Underfloor Luggage Bay Doors -->
+          <rect x="12.2" y="18.7" width="3.5" height="2.6" fill="none" stroke="#A16207" stroke-width="0.6" opacity="0.65" />
+          <rect x="16.1" y="18.7" width="3.5" height="2.6" fill="none" stroke="#A16207" stroke-width="0.6" opacity="0.65" />
+          <!-- Headlight &amp; Taillight -->
+          <rect x="2.9" y="18.6" width="1.6" height="1.8" rx="0.4" fill="#FEF08A" />
+          <rect x="27.6" y="18.6" width="1.4" height="1.8" rx="0.4" fill="#EF4444" />
+        </g>
+        <path d="M3.2 15.8 L4.4 10.6 C4.7 9.4 5.8 8.6 7.2 8.6 H26.6 C28.1 8.6 29.0 9.6 29.0 11.2 V21.8 C29.0 22.6 28.4 23.0 27.6 23.0 H26.3 A2.9 2.9 0 0 0 20.5 23.0 H11.5 A2.9 2.9 0 0 0 5.7 23.0 H4.2 C3.4 23.0 3.0 22.4 3.0 21.4 V17.4 C3.0 16.8 3.1 16.2 3.2 15.8 Z" fill="none" stroke="#A16207" stroke-width="0.95" />
+
+        <!-- Panoramic Front Windshield &amp; Tinted Passenger Windows -->
+        <path d="M4.0 15.2 L5.1 10.4 H8.0 V15.2 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="0.7" />
+        <rect x="9.5" y="10.4" width="3.8" height="4.8" rx="0.45" fill="#38BDF8" />
+        <rect x="14.3" y="10.4" width="4.0" height="4.8" rx="0.45" fill="#38BDF8" />
+        <rect x="19.3" y="10.4" width="4.0" height="4.8" rx="0.45" fill="#38BDF8" />
+        <rect x="24.3" y="10.4" width="3.4" height="4.8" rx="0.45" fill="#38BDF8" />
+        <!-- Front Mirror -->
+        <rect x="2.2" y="11.4" width="1.2" height="2.6" rx="0.4" fill="#1E293B" />
+
+        <!-- Tires &amp; Alloy Wheels -->
+        <circle cx="8.6" cy="23.2" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.7" />
+        <circle cx="8.6" cy="23.2" r="1.2" fill="#CBD5E1" />
+        <circle cx="23.4" cy="23.2" r="2.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.7" />
+        <circle cx="23.4" cy="23.2" r="1.2" fill="#CBD5E1" />
       </g>
 </svg>

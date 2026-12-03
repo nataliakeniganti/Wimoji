@@ -1,12 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="rose">
-<g>
-        <!-- Stem &amp; leaf -->
-        <path d="M16 16v12" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" />
-        <path d="M16 22c-3-1-5 1-6 3" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" fill="none" />
-        <path d="M16 19c3-1 5 1 6 3" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" fill="none" />
-        <!-- Rose Blossom Petals -->
-        <circle cx="16" cy="11" r="7.5" fill="#DC2626" stroke="#991B1B" stroke-width="1" />
-        <path d="M12 9c2-3 6-3 8 0s-2 6-4 6-4-3-4-6z" fill="#EF4444" />
-        <path d="M14 9c1-1.5 3-1.5 4 0s-1 2.5-2 2.5" stroke="#B91C1C" stroke-width="1.5" stroke-linecap="round" fill="none" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Thorny Stem &amp; Serrated Leaves -->
+        <path d="M16.0 16.4 C15.5 21.0 16.2 25.0 15.8 29.0" stroke="#16A34A" stroke-width="2.1" fill="none" />
+        <path d="M15.7 21.0 L13.8 20.2 L15.6 22.3 Z" fill="#15803D" />
+        <path d="M16.0 24.8 L17.9 24.0 L16.1 26.1 Z" fill="#15803D" />
+        <path d="M15.6 23.4 C12.0 23.0 9.0 21.4 7.6 18.4 C10.8 18.2 13.6 19.8 15.6 22.4 Z" fill="#16A34A" fill-opacity="1" stroke="#15803D" stroke-width="1.16" />
+        <path d="M16.1 20.4 C19.5 19.8 22.2 18.0 23.6 15.2 C20.4 15.2 17.8 16.8 16.1 19.4 Z" fill="#22C55E" fill-opacity="1" stroke="#15803D" stroke-width="1.16" />
+
+        <!-- Green Calyx Sepals -->
+        <path d="M16.0 17.2 C13.6 17.4 11.4 16.4 10.6 14.6 C12.4 15.4 14.2 15.8 16.0 16.0 C17.8 15.8 19.6 15.4 21.4 14.6 C20.6 16.4 18.4 17.4 16.0 17.2 Z" fill="#15803D" stroke="#15803D" stroke-width="0.5" />
+
+        <!-- Sculpted Layered Rose Petals -->
+        <path d="M16.0 16.4 C11.4 16.4 9.6 13.2 9.9 9.6 C10.2 6.6 12.4 4.6 16.0 4.4 C19.6 4.6 21.8 6.6 22.1 9.6 C22.4 13.2 20.6 16.4 16.0 16.4 Z" fill="#B91C1C" fill-opacity="1" stroke="#991B1B" stroke-width="0.85" />
+        <path d="M10.0 9.6 C9.5 12.8 11.8 16.1 16.0 16.3 C14.6 13.7 13.2 11.1 10.8 8.7 Z" fill="#DC2626" stroke="#991B1B" stroke-width="0.7" />
+        <path d="M22.0 9.6 C22.5 12.8 20.2 16.1 16.0 16.3 C17.4 13.7 18.8 11.1 21.2 8.7 Z" fill="#EF4444" stroke="#991B1B" stroke-width="0.7" />
+        <!-- Inner Furled Bud &amp; Spiral Center -->
+        <path d="M12.2 7.8 C13.2 5.4 18.8 5.4 19.8 7.8 C20.4 9.6 18.6 11.4 16.0 11.4 C13.4 11.4 11.6 9.6 12.2 7.8 Z" fill="#EF4444" stroke="#991B1B" stroke-width="0.75" />
+        <path d="M14.2 7.6 C14.8 6.4 17.2 6.4 17.6 7.8 C17.8 8.8 16.6 9.5 15.6 9.2 C15.0 9.0 14.9 8.1 15.7 7.8" fill="none" stroke="#991B1B" stroke-width="1.05" />
       </g>
 </svg>

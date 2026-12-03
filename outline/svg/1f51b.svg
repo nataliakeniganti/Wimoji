@@ -1,12 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="on-arrow">
-<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="5" width="26" height="22" rx="3.5" />
-          <!-- ON! Text -->
-          <circle cx="10" cy="12" r="2.8" />
-          <path d="M15 14.8 V9.5 L19.5 14.8 V9.5" />
-          <line x1="22.5" y1="9.5" x2="22.5" y2="13" />
-          <circle cx="22.5" cy="15" r="0.6" fill="#000000" />
-          <!-- Double-ended arrow -->
-          <path d="M8 21 H24 M11 18 L8 21 L11 24 M21 18 L24 21 L21 24" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Double-Ended Arrow -->
+        <path d="M5.5 11.0 L11.0 6.8 V9.3 H21.0 V6.8 L26.5 11.0 L21.0 15.2 V12.7 H11.0 V15.2 Z" fill="none" stroke="#000000" stroke-width="1.6" />
+        <!-- ON! Text -->
+        <g stroke="#000000" stroke-width="1.7" fill="none">
+          <ellipse cx="10.8" cy="21.8" rx="2.3" ry="3.0" />
+          <path d="M15.4 24.8 V18.8 L19.8 24.8 V18.8" />
+          <line x1="22.6" y1="18.8" x2="22.6" y2="22.5" />
+          <circle cx="22.6" cy="24.6" r="0.7" fill="#000000" stroke="none" />
         </g>
+      </g>
 </svg>

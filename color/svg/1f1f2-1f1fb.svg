@@ -3,7 +3,7 @@
       <g clip-path="url(#wimoji-flag-mv-clip)">
         <rect x="2" y="6" width="28" height="20" rx="3" fill="#D21034" />
         <rect x="5.5" y="9.5" width="21" height="13" rx="0.8" fill="#007E3A" />
-        <path d="M17.5 12.4 A3.6 3.6 0 1 0 17.5 19.6 A2.7 3.0 0 1 1 17.5 12.4 Z" fill="#FFFFFF" />
+        <path d="M18.650 13.431 A3.550 3.550 0 1 0 18.650 18.569 A2.950 2.950 0 1 1 18.650 13.431 Z" fill="#FFFFFF" />
       </g>
       <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#475569" stroke-width="0.8" opacity="0.5" />
 </svg>

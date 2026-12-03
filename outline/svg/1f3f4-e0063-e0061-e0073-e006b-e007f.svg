@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-ca-sk">
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="2" y="6" width="28" height="20" rx="3" />
+          <line x1="2" y1="16" x2="30" y2="16" stroke-width="1" />
+          <path d="M5.2 8.2 H10.6 V11.8 C10.6 13.8 7.9 15.2 7.9 15.2 C7.9 15.2 5.2 13.8 5.2 11.8 Z" stroke-width="0.9" />
+          <path d="M22.5 16.0 L21.0 13.5 L22.5 14.3 L24.0 13.5 L22.5 16.0 Z M22.5 16.0 L25.2 15.2 L24.3 16.6 L25.2 18.0 L22.5 16.0 Z M22.5 16.0 L19.8 15.2 L20.7 16.6 L19.8 18.0 L22.5 16.0 Z M22.5 16.0 V20.8" stroke-width="0.9" />
+        </g>
+</svg>

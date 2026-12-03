@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-ca-pe">
+<g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="2" y="6" width="28" height="20" rx="3" />
+          <line x1="2" y1="12.5" x2="27.5" y2="12.5" stroke-width="1" />
+          <line x1="27.5" y1="6" x2="27.5" y2="26" stroke-width="0.9" />
+          <ellipse cx="15" cy="22.2" rx="8.5" ry="1.6" stroke-width="0.9" />
+          <circle cx="18.8" cy="17.2" r="2.6" stroke-width="0.9" />
+        </g>
+</svg>

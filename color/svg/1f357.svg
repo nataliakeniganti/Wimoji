@@ -1,10 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="poultry-leg">
-<g transform="rotate(-20 16 16)">
-        <!-- Bone Stick -->
-        <path d="M10 20l-4 5c-1 1-2.5 0-2-1s1.5-2 1-2.5c-.5-.5-1-2 1-2l4 1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" />
-        <!-- Fried Drumstick Meat -->
-        <path d="M22 5c-5-4-11-2-14 2s0 11 4 14c3 2 7 1 9-2l3-6c2-4 1-6-2-8z" fill="#D97706" stroke="#92400E" stroke-width="1.2" />
-        <!-- Crispy texture highlight -->
-        <ellipse cx="17" cy="10" rx="3" ry="5" transform="rotate(-30 17 10)" fill="#FBBF24" opacity="0.5" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Double-Knobbed White Bone -->
+        <path d="M13.2 17.6 L7.2 23.6 C5.8 22.6 3.7 23.2 3.4 24.8 C3.1 26.2 4.1 27.2 5.4 27.1 C5.3 28.4 6.3 29.4 7.7 29.1 C9.3 28.8 9.9 26.7 8.9 25.3 L14.9 19.3 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.1" />
+        <!-- Plump Crispy Roasted Drumstick -->
+        <path d="M11.6 17.8 C10.4 13.8 12.2 8.2 16.8 5.2 C21.2 2.4 26.2 4.4 27.9 8.8 C29.5 13.2 27.2 18.8 22.4 20.6 C18.8 22.0 15.2 21.6 13.0 19.8 C12.4 19.3 12.0 18.6 11.6 17.8 Z" fill="#D97706" stroke="#78350F" stroke-width="1.2" />
+        <!-- Roasted Bottom Shade -->
+        <path d="M15.2 20.6 C19.5 21.2 24.2 18.8 26.6 14.5 C25.2 18.4 21.0 20.8 16.5 20.8 Z" fill="#92400E" opacity="0.35" />
+        <!-- Crispy Golden Highlight -->
+        <path d="M15.5 9.2 C17.6 6.8 21.2 6.2 23.6 7.8" fill="none" stroke="#FDE68A" stroke-width="1.6" opacity="0.85" />
+        <circle cx="24.5" cy="11.2" r="0.9" fill="#FBBF24" opacity="0.8" />
+        <circle cx="19.5" cy="14.5" r="0.8" fill="#92400E" opacity="0.45" />
       </g>
 </svg>

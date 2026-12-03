@@ -1,24 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="mountain-railway">
-<g>
-        <!-- Mountain Hillside Background -->
-        <polygon points="2,30 30,14 30,30 2,30" fill="#E2E8F0" />
-        <!-- Cog Railway Track -->
-        <line x1="2" y1="27" x2="30" y2="11" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" />
-        <line x1="7" y1="26" x2="5" y2="23" stroke="#334155" stroke-width="1.5" />
-        <line x1="14" y1="22" x2="12" y2="19" stroke="#334155" stroke-width="1.5" />
-        <line x1="21" y1="18" x2="19" y2="15" stroke="#334155" stroke-width="1.5" />
-        <line x1="28" y1="14" x2="26" y2="11" stroke="#334155" stroke-width="1.5" />
-        <!-- Tilted Funicular Coach -->
-        <g transform="rotate(-28 16 16)">
-          <!-- Wheels -->
-          <circle cx="10" cy="22.5" r="1.8" fill="#1E293B" stroke="#64748B" stroke-width="0.8" />
-          <circle cx="22" cy="22.5" r="1.8" fill="#1E293B" stroke="#64748B" stroke-width="0.8" />
-          <!-- Cabin Body -->
-          <rect x="6" y="11" width="20" height="11" rx="2.5" fill="#DC2626" stroke="#991B1B" stroke-width="1.2" />
-          <!-- Windows -->
-          <rect x="9" y="13.5" width="5" height="4.5" rx="0.6" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
-          <rect x="18" y="13.5" width="5" height="4.5" rx="0.6" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
-          <circle cx="24.5" cy="18" r="1" fill="#FEF08A" />
+<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Alpine Mountain Ridge &amp; Hillside Slope -->
+        <path d="M2.5 24.5 L10.2 8.2 L16.2 15.8 L22.0 6.5 L29.5 14.5 V28.5 H2.5 Z" fill="#94A3B8" opacity="0.45" />
+        <path d="M8.1 12.4 L10.2 8.2 L12.4 11.0 L11.0 11.8 L10.0 10.6 Z" fill="#FFFFFF" opacity="0.85" />
+        <path d="M19.6 10.4 L22.0 6.5 L24.5 9.2 L22.8 10.0 L21.8 9.0 Z" fill="#FFFFFF" opacity="0.85" />
+        <polygon points="2,28.5 30,14.8 30,28.5" fill="#CBD5E1" opacity="0.85" />
+
+        <!-- Angled Cog Railway Track &amp; Sleepers -->
+        <line x1="2.2" y1="27.8" x2="29.8" y2="14.3" stroke="#475569" stroke-width="2.0" />
+        <path d="M6.4 27.6 L5.2 25.2 M12.2 24.8 L11.0 22.4 M18.0 21.9 L16.8 19.5 M23.8 19.1 L22.6 16.7 M29.0 16.5 L27.8 14.1" stroke="#334155" stroke-width="1.35" />
+
+        <!-- 🚃 Railway Car Base Perched on Slope -->
+        <g transform="translate(15.2 17.6) rotate(-26) scale(0.78) translate(-16 -17.5)">
+          <!-- Top Pantograph Electric Link -->
+          <path d="M11 9 L16 4.5 L21 9" stroke="#475569" stroke-width="1.8" fill="none" />
+          <!-- Carriage Body -->
+          <rect x="3" y="9" width="26" height="14" rx="2.5" fill="#22C55E" fill-opacity="1" stroke="#15803D" stroke-width="1.2" />
+          <!-- Three Windows Row -->
+          <rect x="6" y="12" width="4.5" height="4.5" rx="0.8" fill="#F8FAFC" stroke="#15803D" stroke-width="0.6" />
+          <rect x="13.7" y="12" width="4.5" height="4.5" rx="0.8" fill="#F8FAFC" stroke="#15803D" stroke-width="0.6" />
+          <rect x="21.5" y="12" width="4.5" height="4.5" rx="0.8" fill="#F8FAFC" stroke="#15803D" stroke-width="0.6" />
+          <!-- Signature Bottom Yellow Accent Stripe -->
+          <line x1="3.4" y1="19.5" x2="28.6" y2="19.5" stroke="#FBBF24" stroke-width="1.7" />
+          <!-- Steel Track Wheels -->
+          <circle cx="8" cy="24.8" r="2.4" fill="#0F172A" stroke="#94A3B8" stroke-width="0.95" />
+          <circle cx="8" cy="24.8" r="0.85" fill="#CBD5E1" />
+          <circle cx="24" cy="24.8" r="2.4" fill="#0F172A" stroke="#94A3B8" stroke-width="0.95" />
+          <circle cx="24" cy="24.8" r="0.85" fill="#CBD5E1" />
         </g>
       </g>
 </svg>

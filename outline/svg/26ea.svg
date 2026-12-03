@@ -1,9 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="church">
 <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M16 3v5M14 5h4" />
-          <path d="M12 9l4-3 4 3v18H12V9z" />
-          <path d="M6 17l6-3v13H6V17z" />
-          <path d="M26 17l-6-3v13h6V17z" />
-          <path d="M14 27v-5h4v5" />
+          <!-- Steeple spire &amp; cross -->
+          <line x1="16" y1="2.2" x2="16" y2="5.6" stroke-width="1.2" />
+          <line x1="14.6" y1="3.6" x2="17.4" y2="3.6" stroke-width="1.2" />
+          <polygon points="14,10.8 16,5.6 18,10.8" />
+          <!-- Side aisles -->
+          <path d="M5 19 L7.5 16.5 V27.2 H5 Z" stroke-width="1.2" />
+          <path d="M27 19 L24.5 16.5 V27.2 H27 Z" stroke-width="1.2" />
+          <!-- Nave pitched roof &amp; stone facade -->
+          <polygon points="6.5,15.6 16,10.4 25.5,15.6" />
+          <path d="M7.5 15.6 V27.2 H24.5 V15.6" />
+          <!-- Rose window -->
+          <circle cx="16" cy="16.5" r="1.7" stroke-width="1.2" />
+          <!-- Side stained-glass windows -->
+          <path d="M9.6 22.8 V19.8 A0.8 0.8 0 0 1 11.2 19.8 V22.8 Z" stroke-width="1.2" />
+          <path d="M20.8 22.8 V19.8 A0.8 0.8 0 0 1 22.4 19.8 V22.8 Z" stroke-width="1.2" />
+          <!-- Arched church double doors -->
+          <path d="M13.2 27.2 V22.8 C13.2 20.8 18.8 20.8 18.8 22.8 V27.2" />
+          <line x1="16" y1="21.0" x2="16" y2="27.2" stroke-width="1.2" />
         </g>
 </svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" data-vendor="wimoji" data-id="flag-us-ga">
+<defs><clipPath id="wimoji-flag-us-ga-clip"><rect x="2" y="6" width="28" height="20" rx="3" /></clipPath></defs>
+      <g clip-path="url(#wimoji-flag-us-ga-clip)">
+        <rect x="2" y="6" width="28" height="6.7" fill="#BF0A30" />
+        <rect x="2" y="12.7" width="28" height="6.6" fill="#FFFFFF" />
+        <rect x="2" y="19.3" width="28" height="6.7" fill="#BF0A30" />
+        <rect x="2" y="6" width="12.4" height="13.3" fill="#002868" />
+        <circle cx="12.00" cy="12.60" r="0.45" fill="#FFFFFF" /><circle cx="11.56" cy="14.37" r="0.45" fill="#FFFFFF" /><circle cx="10.36" cy="15.73" r="0.45" fill="#FFFFFF" /><circle cx="8.66" cy="16.37" r="0.45" fill="#FFFFFF" /><circle cx="6.85" cy="16.15" r="0.45" fill="#FFFFFF" /><circle cx="5.36" cy="15.12" r="0.45" fill="#FFFFFF" /><circle cx="4.51" cy="13.51" r="0.45" fill="#FFFFFF" /><circle cx="4.51" cy="11.69" r="0.45" fill="#FFFFFF" /><circle cx="5.36" cy="10.08" r="0.45" fill="#FFFFFF" /><circle cx="6.85" cy="9.05" r="0.45" fill="#FFFFFF" /><circle cx="8.66" cy="8.83" r="0.45" fill="#FFFFFF" /><circle cx="10.36" cy="9.47" r="0.45" fill="#FFFFFF" /><circle cx="11.56" cy="10.83" r="0.45" fill="#FFFFFF" />
+        <path d="M6.4 14.1 V11.4 H10.0 V14.1" stroke="#FACC15" stroke-width="0.85" fill="none" />
+        <line x1="8.2" y1="11.4" x2="8.2" y2="14.1" stroke="#FACC15" stroke-width="0.7" />
+      </g>
+      <rect x="2" y="6" width="28" height="20" rx="3" fill="none" stroke="#94A3B8" stroke-width="0.8" opacity="0.45" />
+</svg>
