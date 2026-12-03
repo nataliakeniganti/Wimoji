@@ -262,35 +262,95 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      // Spread eagle, centred on x=16. The left wing is mirrored for the right side.
+      const wing = 'M14.5 12.2 C12.6 10.2 10.2 10.4 9 12.2 C10.4 12.1 11.4 12.8 11.8 13.9 C10.9 13.8 10.2 14.3 9.9 15.1 C11.5 15.1 12.5 15.9 13 17.1 L14.6 16.2 Z';
+      const tail = 'M14.3 18.4 L13.5 22.4 L14.9 21.6 L16 22.9 L17.1 21.6 L18.5 22.4 L17.7 18.4 Z';
+      const beak = 'M14.9 10.6 L13.7 11.3 L14.9 11.9 Z';
+      const shield = 'M14.2 13.4 H17.8 V16.5 Q16 18.6 14.2 16.5 Z';
+      const mirror = 'translate(32 0) scale(-1 1)';
+      const letterAttrs = 'font-size="5" font-weight="900" text-anchor="middle"';
+
       if (o) {
+        const thin = Math.max(0.75, sw * 0.36);
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <text x="7.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.stroke}" stroke="none">V</text>
-          <text x="25.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.stroke}" stroke="none">I</text>
-          <path d="M11.6 13.6 L16 15.2 L20.4 13.6 L18.4 18.8 H13.6 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <text x="5.8" y="19.6" ${letterAttrs} fill="${c.stroke}" stroke="none">V</text>
+          <text x="26.2" y="19.6" ${letterAttrs} fill="${c.stroke}" stroke="none">I</text>
+          <g stroke-width="${thin}">
+            <path d="${wing}" />
+            <path d="${wing}" transform="${mirror}" />
+            <path d="${tail}" />
+            <circle cx="16" cy="10.9" r="1.25" />
+            <path d="${shield}" />
+            <path d="M14.2 14.7 H17.8 M15.4 14.7 V17.6 M16.6 14.7 V17.6" />
+            <path d="M12.4 18.6 C11.4 20.4 11.3 22 11.9 23.6" />
+            <path d="M19.4 18.8 L20.8 23.4 M20.4 18.8 L21.6 23 M18.4 18.8 L19.6 23.6" />
+          </g>
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
 
       if (s) {
-        return `${badge}<g>
+        return `${badge}<defs><clipPath id="wimoji-flag-vi-sil-shield-clip"><path d="${shield}" /></clipPath></defs>
+        <g>
           <rect ${FLAG_RECT_ATTRS} fill="#FFFFFF" />
-          <text x="7.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.primary}">V</text>
-          <text x="25.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.primary}">I</text>
-          <path d="M11.0 13.6 L16 15.2 L21.0 13.6 L18.6 19.2 L16 20.4 L13.4 19.2 Z" fill="${c.primary}" />
+          <text x="5.8" y="19.6" ${letterAttrs} fill="${c.primary}">V</text>
+          <text x="26.2" y="19.6" ${letterAttrs} fill="${c.primary}">I</text>
+          <g fill="${c.primary}">
+            <path d="${wing}" />
+            <path d="${wing}" transform="${mirror}" />
+            <path d="${tail}" />
+            <circle cx="16" cy="10.9" r="1.25" />
+            <path d="${beak}" />
+            <ellipse cx="16" cy="15" rx="2.3" ry="3.5" />
+          </g>
+          <path d="${shield}" fill="#FFFFFF" />
+          <g clip-path="url(#wimoji-flag-vi-sil-shield-clip)" fill="${c.primary}">
+            <rect x="14.2" y="13.4" width="3.6" height="1.3" />
+            <rect x="14.2" y="14.7" width="0.72" height="4.1" />
+            <rect x="15.64" y="14.7" width="0.72" height="4.1" />
+            <rect x="17.08" y="14.7" width="0.72" height="4.1" />
+          </g>
+          <path d="M12.4 18.6 C11.4 20.4 11.3 22 11.9 23.6" fill="none" stroke="${c.primary}" stroke-width="0.8" stroke-linecap="round" />
+          <path d="M19.4 18.8 L20.8 23.4 M20.4 18.8 L21.6 23 M18.4 18.8 L19.6 23.6" fill="none" stroke="${c.primary}" stroke-width="0.7" stroke-linecap="round" />
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
       }
 
       const blueCol = d ? c.primary : '#002868';
       const goldCol = d ? c.secondary : '#FACC15';
-      return `${badge}<g>
+      const goldDark = d ? c.stroke : '#B45309';
+      const redCol = d ? c.secondary : '#DC2626';
+      const greenCol = d ? c.primary : '#16A34A';
+      return `${badge}<defs><clipPath id="wimoji-flag-vi-shield-clip"><path d="${shield}" /></clipPath></defs>
+      <g>
         <rect ${FLAG_RECT_ATTRS} fill="#FFFFFF" />
-        <text x="7.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${blueCol}">V</text>
-        <text x="25.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${blueCol}">I</text>
-        <path d="M10.8 13.5 L16 15.0 L21.2 13.5 L18.8 18.6 L16 20.2 L13.2 18.6 Z" fill="${goldCol}" />
-        <path d="M14.3 15.2 H17.7 V17.6 Q16 19.2 14.3 17.6 Z" fill="#FFFFFF" stroke="${blueCol}" stroke-width="0.6" />
-        <rect x="14.5" y="15.3" width="3.0" height="0.9" fill="${blueCol}" />
-        <path d="M11.5 18.8 L14 17.4 M20.5 18.8 L18 17.4" stroke="#16A34A" stroke-width="0.8" stroke-linecap="round" />
+        <text x="5.8" y="19.6" ${letterAttrs} fill="${blueCol}">V</text>
+        <text x="26.2" y="19.6" ${letterAttrs} fill="${blueCol}">I</text>
+        <!-- Olive branch (left talon) and three arrows (right talon) -->
+        <path d="M12.4 18.6 C11.4 20.4 11.3 22 11.9 23.6" fill="none" stroke="${greenCol}" stroke-width="0.8" stroke-linecap="round" />
+        <ellipse cx="11.0" cy="20.2" rx="1" ry="0.45" transform="rotate(-50 11.0 20.2)" fill="${greenCol}" />
+        <ellipse cx="12.2" cy="21" rx="1" ry="0.45" transform="rotate(50 12.2 21)" fill="${greenCol}" />
+        <ellipse cx="11.0" cy="22.3" rx="1" ry="0.45" transform="rotate(-50 11.0 22.3)" fill="${greenCol}" />
+        <path d="M19.4 18.8 L20.8 23.4 M20.4 18.8 L21.6 23 M18.4 18.8 L19.6 23.6" fill="none" stroke="${blueCol}" stroke-width="0.7" stroke-linecap="round" />
+        <!-- Eagle -->
+        <g fill="${goldCol}" stroke="${goldDark}" stroke-width="0.45" stroke-linejoin="round">
+          <path d="${wing}" />
+          <path d="${wing}" transform="${mirror}" />
+          <path d="${tail}" />
+          <circle cx="16" cy="10.9" r="1.25" />
+          <ellipse cx="16" cy="15" rx="2.3" ry="3.5" stroke="none" />
+          <path d="${beak}" fill="${d ? goldDark : '#EA580C'}" stroke="none" />
+        </g>
+        <circle cx="15.5" cy="10.7" r="0.25" fill="#111827" />
+        <!-- Shield on the breast: blue chief over red and white stripes -->
+        <g clip-path="url(#wimoji-flag-vi-shield-clip)">
+          <rect x="14.2" y="13.4" width="3.6" height="5.4" fill="#FFFFFF" />
+          <rect x="14.2" y="14.7" width="0.72" height="4.1" fill="${redCol}" />
+          <rect x="15.64" y="14.7" width="0.72" height="4.1" fill="${redCol}" />
+          <rect x="17.08" y="14.7" width="0.72" height="4.1" fill="${redCol}" />
+          <rect x="14.2" y="13.4" width="3.6" height="1.3" fill="${blueCol}" />
+        </g>
+        <path d="${shield}" fill="none" stroke="${goldDark}" stroke-width="0.4" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
