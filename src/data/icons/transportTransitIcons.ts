@@ -162,37 +162,97 @@ export const transportTransitIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['monorail', 'train', 'transit', 'rail', 'elevated', 'beam', 'public transit', 'commute', '🚝'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#94A3B8', fillAccent: '#38BDF8', stroke: '#1E293B' });
+      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#94A3B8', fillAccent: '#38BDF8', stroke: '#1E3A8A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Monorail Beam -->
-          <line x1="2" y1="23" x2="30" y2="23" />
-          <line x1="16" y1="23" x2="16" y2="29" />
-          <!-- Monorail Cab Body -->
-          <path d="M4 22V12c0-3 3-5 7-5h9c5 0 8 3 8 7v8c0 1-1 1-2 1h-2v-3H8v3H6c-1 0-2 0-2-1z" />
-          <!-- Windows -->
-          <rect x="7" y="10" width="4" height="4" rx="1" />
-          <rect x="13" y="10" width="4" height="4" rx="1" />
-          <path d="M19 10h4c2 0 3 1 3 3v1h-7v-4z" />
-          <!-- Headlight -->
-          <circle cx="26" cy="18" r="1" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-monorail-clip-${opts.style}`;
+
+      // Streamlined monorail car facing left, straddling the elevated guideway beam
+      const trainPath = 'M29.0 8.8 H13.4 C10.4 8.8 7.8 10.6 5.4 13.8 C4.0 15.6 3.2 17.4 3.2 18.8 C3.2 19.6 3.8 20.2 4.8 20.2 H29.0 Z';
+      const beamPath = 'M2.2 20.2 H29.8 V23.2 H2.2 Z';
+      const pylonPath = 'M12.8 23.2 H19.2 L18.2 25.0 V29.0 H13.8 V25.0 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Streamlined Monorail Cab -->
+          <path d="${trainPath}" />
+          <!-- Sloped Cockpit Glass & Passenger Windows -->
+          <path d="M12.2 10.2 L7.4 14.8 H13.0 V10.2 Z" stroke-width="${fine}" />
+          <rect x="15.2" y="10.8" width="4.4" height="3.8" rx="0.6" stroke-width="${fine}" />
+          <rect x="21.2" y="10.8" width="4.4" height="3.8" rx="0.6" stroke-width="${fine}" />
+          <!-- Speed Trim & Headlight -->
+          <line x1="4.4" y1="16.8" x2="28.8" y2="16.8" stroke-width="${fine}" />
+          <!-- Elevated Concrete Guideway Beam & Support Pylon -->
+          <path d="${beamPath}" />
+          <path d="${pylonPath}" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Concrete Elevated Beam & Pylon Pillar -->
-        <rect x="14.5" y="22" width="3" height="7" rx="0.5" fill="${c.secondary}" />
-        <rect x="2" y="21" width="28" height="3" rx="1" fill="${c.secondary}" stroke="#64748B" stroke-width="0.8" />
-        <!-- Streamlined Train Body -->
-        <path d="M4 21V12c0-3.5 3-5 7-5h9c5 0 8 3 8 7.5v6.5c0 1-0.8 1.5-1.8 1.5h-2.2v-3.5H8V22.5H5.8C4.8 22.5 4 22 4 21z" fill="${c.primary}" stroke="#1E3A8A" stroke-width="1.2" stroke-linejoin="round" />
-        <!-- Accent Stripe -->
-        <path d="M4 16h24v2H4z" fill="#FBBF24" />
-        <!-- Panoramic Glass Windows -->
-        <rect x="7" y="10" width="4.5" height="4" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-        <rect x="13" y="10" width="4.5" height="4" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-        <path d="M19 10h4c2.2 0 3.2 1.2 3.2 3.2v0.8H19V10z" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-        <!-- Bright Headlight -->
-        <circle cx="26" cy="19.5" r="1.3" fill="#FEF08A" stroke="#EAB308" stroke-width="0.6" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="${clipId}">
+              <path d="${trainPath}" />
+            </clipPath>
+          </defs>
+          <!-- Pylon & Guideway Beam -->
+          <path d="${pylonPath}" fill="${c.primary}" />
+          <rect x="2.2" y="20.4" width="27.6" height="3.0" rx="0.6" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.7" />
+          <!-- Monorail Body & Cutouts -->
+          <path d="${trainPath}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.7" />
+          <g clip-path="url(#${clipId})">
+            <path d="M12.2 10.2 L7.4 14.8 H13.0 V10.2 Z" fill="#FFFFFF" />
+            <rect x="15.2" y="10.8" width="4.4" height="3.8" rx="0.6" fill="#FFFFFF" />
+            <rect x="21.2" y="10.8" width="4.4" height="3.8" rx="0.6" fill="#FFFFFF" />
+            <line x1="3.2" y1="16.8" x2="29.0" y2="16.8" stroke="#FFFFFF" stroke-width="1.2" />
+          </g>
+        </g>`;
+      }
+
+      const bodyBlue = c.primary;
+      const beamGrey = isDuotone ? c.secondary : c.secondary;
+      const pylonGrey = isDuotone ? c.stroke : '#64748B';
+      const winBlue = isDuotone ? c.stroke : c.accent;
+      const stripeCol = isDuotone ? '#F8FAFC' : '#FBBF24';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="${clipId}">
+            <path d="${trainPath}" />
+          </clipPath>
+        </defs>
+
+        <!-- Concrete Pylon Pillar & Shadow -->
+        <path d="${pylonPath}" fill="${pylonGrey}" stroke="#475569" stroke-width="0.75" />
+        <rect x="13.8" y="23.2" width="4.4" height="1.2" fill="#334155" opacity="0.45" />
+
+        <!-- Elevated Guideway Beam -->
+        <rect x="2.2" y="20.2" width="27.6" height="3.1" rx="0.6" fill="${beamGrey}" stroke="#64748B" stroke-width="0.8" />
+        <line x1="2.8" y1="21.2" x2="29.2" y2="21.2" stroke="#CBD5E1" stroke-width="0.75" opacity="0.8" />
+
+        <!-- Streamlined Monorail Car Body -->
+        <path d="${trainPath}" fill="${bodyBlue}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#${clipId})">
+          <!-- Clean White Upper Cabin Band -->
+          <rect x="3" y="8.8" width="26.5" height="6.8" fill="#F8FAFC" opacity="${isDuotone ? '0.75' : '0.95'}" />
+          <!-- Golden Yellow Speed Stripe -->
+          <rect x="3" y="15.8" width="26.5" height="1.7" fill="${stripeCol}" />
+          <!-- Straddle Skirt Shrouds Over Beam -->
+          <rect x="8.6" y="18.6" width="5.0" height="2.0" rx="0.5" fill="#1E293B" />
+          <rect x="20.6" y="18.6" width="5.0" height="2.0" rx="0.5" fill="#1E293B" />
+          <!-- Wrap-Around Cockpit Glass & Passenger Windows -->
+          <path d="M12.4 10.0 L7.0 14.8 H13.2 V10.0 Z" fill="#0F172A" />
+          <path d="M12.0 10.8 L8.4 14.0 H12.4 V10.8 Z" fill="${winBlue}" opacity="0.65" />
+          <rect x="15.2" y="10.8" width="4.4" height="3.8" rx="0.6" fill="${winBlue}" stroke="#0284C7" stroke-width="0.5" />
+          <rect x="21.2" y="10.8" width="4.4" height="3.8" rx="0.6" fill="${winBlue}" stroke="#0284C7" stroke-width="0.5" />
+          <!-- Warm Nose Headlight -->
+          <ellipse cx="4.8" cy="17.5" rx="1.15" ry="0.75" fill="#FEF08A" />
+        </g>
+        <path d="${trainPath}" fill="none" stroke="${c.stroke}" stroke-width="0.95" />
       </g>`;
     },
   },
@@ -204,46 +264,108 @@ export const transportTransitIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['mountain railway', 'funicular', 'incline', 'cog railway', 'train', 'alpine', 'slope', '🚞'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#DC2626', fillSecondary: '#64748B', fillAccent: '#38BDF8', stroke: '#1E293B' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#22C55E',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#FBBF24',
+        stroke: '#15803D',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Angled Mountain Slope & Track -->
-          <line x1="2" y1="28" x2="30" y2="12" />
-          <line x1="7" y1="27" x2="5" y2="24" />
-          <line x1="14" y1="23" x2="12" y2="20" />
-          <line x1="21" y1="19" x2="19" y2="16" />
-          <line x1="28" y1="15" x2="26" y2="12" />
-          <!-- Tilted Train Car -->
-          <g transform="rotate(-28 16 16)">
-            <rect x="7" y="11" width="18" height="10" rx="2" />
-            <rect x="10" y="13" width="5" height="4" rx="0.5" />
-            <rect x="17" y="13" width="5" height="4" rx="0.5" />
-            <circle cx="11" cy="22" r="1.5" />
-            <circle cx="21" cy="22" r="1.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Angled railway car built from 🚃 railway-car base climbing a -26° mountain track
+      const carRot = 'translate(15.2 17.6) rotate(-26) scale(0.78) translate(-16 -17.5)';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <mask id="wimoji-mtn-rail-outline-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+            <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+            <g transform="${carRot}">
+              <rect x="3" y="9" width="26" height="14" rx="2.5" fill="#000000" />
+            </g>
+          </mask>
+          <g mask="url(#wimoji-mtn-rail-outline-mask)">
+            <!-- Alpine Mountain Peak Behind -->
+            <path d="M2.5 23.5 L10.2 8.2 L16.2 15.8 L22.0 6.5 L29.5 14.5" stroke-width="${fine}" />
+            <!-- Angled Cog Railway Track & Sleepers -->
+            <line x1="2.2" y1="28.2" x2="29.8" y2="14.7" />
+            <line x1="6.4" y1="27.8" x2="5.1" y2="25.2" stroke-width="${fine}" />
+            <line x1="12.2" y1="25.0" x2="10.9" y2="22.4" stroke-width="${fine}" />
+            <line x1="18.0" y1="22.1" x2="16.7" y2="19.5" stroke-width="${fine}" />
+            <line x1="23.8" y1="19.3" x2="22.5" y2="16.7" stroke-width="${fine}" />
+            <line x1="29.2" y1="16.6" x2="27.9" y2="14.0" stroke-width="${fine}" />
+          </g>
+          <!-- 🚃 Railway Car Base -->
+          <g transform="${carRot}">
+            <path d="M12 9 L16 5 L20 9" stroke-width="${fine}" />
+            <rect x="3" y="9" width="26" height="14" rx="2.4" />
+            <rect x="6" y="12" width="4.4" height="4.4" rx="0.6" stroke-width="${fine}" />
+            <rect x="13.8" y="12" width="4.4" height="4.4" rx="0.6" stroke-width="${fine}" />
+            <rect x="21.6" y="12" width="4.4" height="4.4" rx="0.6" stroke-width="${fine}" />
+            <line x1="3.6" y1="19.5" x2="28.4" y2="19.5" stroke-width="${fine}" />
+            <circle cx="8" cy="24.8" r="2.3" />
+            <circle cx="24" cy="24.8" r="2.3" />
           </g>
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Mountain Hillside Background -->
-        <polygon points="2,30 30,14 30,30 2,30" fill="#E2E8F0" />
-        <!-- Cog Railway Track -->
-        <line x1="2" y1="27" x2="30" y2="11" stroke="${c.secondary}" stroke-width="2.5" stroke-linecap="round" />
-        <line x1="7" y1="26" x2="5" y2="23" stroke="#334155" stroke-width="1.5" />
-        <line x1="14" y1="22" x2="12" y2="19" stroke="#334155" stroke-width="1.5" />
-        <line x1="21" y1="18" x2="19" y2="15" stroke="#334155" stroke-width="1.5" />
-        <line x1="28" y1="14" x2="26" y2="11" stroke="#334155" stroke-width="1.5" />
-        <!-- Tilted Funicular Coach -->
-        <g transform="rotate(-28 16 16)">
-          <!-- Wheels -->
-          <circle cx="10" cy="22.5" r="1.8" fill="#1E293B" stroke="#64748B" stroke-width="0.8" />
-          <circle cx="22" cy="22.5" r="1.8" fill="#1E293B" stroke="#64748B" stroke-width="0.8" />
-          <!-- Cabin Body -->
-          <rect x="6" y="11" width="20" height="11" rx="2.5" fill="${c.primary}" stroke="#991B1B" stroke-width="1.2" />
-          <!-- Windows -->
-          <rect x="9" y="13.5" width="5" height="4.5" rx="0.6" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-          <rect x="18" y="13.5" width="5" height="4.5" rx="0.6" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-          <circle cx="24.5" cy="18" r="1" fill="#FEF08A" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <!-- Mountain Slope & Track -->
+          <path d="M2.2 28.5 L29.8 14.9 V28.5 Z" fill="${c.primary}" opacity="0.35" />
+          <line x1="2.2" y1="27.8" x2="29.8" y2="14.3" stroke="${c.primary}" stroke-width="1.8" />
+          <!-- 🚃 Railway Car Base -->
+          <g transform="${carRot}">
+            <path d="M11.5 9 L16 4.8 L20.5 9" stroke="${c.primary}" stroke-width="1.8" fill="none" />
+            <rect x="3" y="9" width="26" height="14" rx="2.5" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+            <rect x="6" y="12" width="4.5" height="4.5" rx="0.8" fill="#FFFFFF" />
+            <rect x="13.7" y="12" width="4.5" height="4.5" rx="0.8" fill="#FFFFFF" />
+            <rect x="21.5" y="12" width="4.5" height="4.5" rx="0.8" fill="#FFFFFF" />
+            <line x1="3.8" y1="19.5" x2="28.2" y2="19.5" stroke="#FFFFFF" stroke-width="1.2" />
+            <circle cx="8" cy="24.8" r="2.4" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+            <circle cx="24" cy="24.8" r="2.4" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          </g>
+        </g>`;
+      }
+
+      const mtnBack = isDuotone ? c.secondary : '#94A3B8';
+      const hillFill = isDuotone ? c.secondary : '#CBD5E1';
+      const carFill = c.primary;
+      const winFill = isDuotone ? c.secondary : c.secondary;
+      const stripeCol = isDuotone ? c.secondary : c.accent;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Alpine Mountain Ridge & Hillside Slope -->
+        <path d="M2.5 24.5 L10.2 8.2 L16.2 15.8 L22.0 6.5 L29.5 14.5 V28.5 H2.5 Z" fill="${mtnBack}" opacity="${isDuotone ? '0.38' : '0.45'}" />
+        <path d="M8.1 12.4 L10.2 8.2 L12.4 11.0 L11.0 11.8 L10.0 10.6 Z" fill="#FFFFFF" opacity="0.85" />
+        <path d="M19.6 10.4 L22.0 6.5 L24.5 9.2 L22.8 10.0 L21.8 9.0 Z" fill="#FFFFFF" opacity="0.85" />
+        <polygon points="2,28.5 30,14.8 30,28.5" fill="${hillFill}" opacity="${isDuotone ? '0.6' : '0.85'}" />
+
+        <!-- Angled Cog Railway Track & Sleepers -->
+        <line x1="2.2" y1="27.8" x2="29.8" y2="14.3" stroke="#475569" stroke-width="2.0" />
+        <path d="M6.4 27.6 L5.2 25.2 M12.2 24.8 L11.0 22.4 M18.0 21.9 L16.8 19.5 M23.8 19.1 L22.6 16.7 M29.0 16.5 L27.8 14.1" stroke="#334155" stroke-width="1.35" />
+
+        <!-- 🚃 Railway Car Base Perched on Slope -->
+        <g transform="${carRot}">
+          <!-- Top Pantograph Electric Link -->
+          <path d="M11 9 L16 4.5 L21 9" stroke="#475569" stroke-width="1.8" fill="none" />
+          <!-- Carriage Body -->
+          <rect x="3" y="9" width="26" height="14" rx="2.5" fill="${carFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="1.2" />
+          <!-- Three Windows Row -->
+          <rect x="6" y="12" width="4.5" height="4.5" rx="0.8" fill="${winFill}" stroke="${c.stroke}" stroke-width="0.6" />
+          <rect x="13.7" y="12" width="4.5" height="4.5" rx="0.8" fill="${winFill}" stroke="${c.stroke}" stroke-width="0.6" />
+          <rect x="21.5" y="12" width="4.5" height="4.5" rx="0.8" fill="${winFill}" stroke="${c.stroke}" stroke-width="0.6" />
+          <!-- Signature Bottom Yellow Accent Stripe -->
+          <line x1="3.4" y1="19.5" x2="28.6" y2="19.5" stroke="${stripeCol}" stroke-width="1.7" />
+          <!-- Steel Track Wheels -->
+          <circle cx="8" cy="24.8" r="2.4" fill="#0F172A" stroke="#94A3B8" stroke-width="0.95" />
+          <circle cx="8" cy="24.8" r="0.85" fill="#CBD5E1" />
+          <circle cx="24" cy="24.8" r="2.4" fill="#0F172A" stroke="#94A3B8" stroke-width="0.95" />
+          <circle cx="24" cy="24.8" r="0.85" fill="#CBD5E1" />
         </g>
       </g>`;
     },
@@ -256,39 +378,116 @@ export const transportTransitIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['suspension railway', 'wuppertal', 'hanging train', 'overhead', 'monorail', 'transit', '🚟'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#0284C7', fillSecondary: '#475569', fillAccent: '#E0F2FE', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#0284C7', fillSecondary: '#475569', fillAccent: '#38BDF8', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Overhead Track & Support -->
-          <line x1="2" y1="5" x2="30" y2="5" />
-          <!-- Suspension Bogie Arms -->
-          <line x1="10" y1="5" x2="10" y2="13" />
-          <line x1="22" y1="5" x2="22" y2="13" />
-          <!-- Suspended Passenger Car -->
-          <rect x="5" y="13" width="22" height="13" rx="2" />
-          <!-- Windows -->
-          <rect x="8" y="16" width="4" height="5" rx="0.5" />
-          <rect x="14" y="16" width="4" height="5" rx="0.5" />
-          <rect x="20" y="16" width="4" height="5" rx="0.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-suspension-clip-${opts.style}`;
+
+      // Overhead steel truss girder, twin articulated bogie hangers, and sleek left-facing suspended coach
+      const carPath = 'M28.2 13.8 H11.2 C8.8 13.8 6.8 15.2 5.0 18.0 L3.5 20.6 C3.0 21.5 2.8 22.4 2.8 23.4 C2.8 24.6 3.7 25.6 5.0 25.6 H27.2 C28.2 25.6 29.0 24.8 29.0 23.8 V14.6 C29.0 14.1 28.7 13.8 28.2 13.8 Z';
+      const trussPath = 'M3.0 7.4 L6.0 5.3 L9.0 7.4 L12.0 5.3 L15.0 7.4 L18.0 5.3 L21.0 7.4 L24.0 5.3 L27.0 7.4 L29.4 5.6';
+      const hangerFront = 'M11.3 8.0 H13.3 L13.8 13.8 H10.8 Z';
+      const hangerRear = 'M21.9 8.0 H23.9 L24.4 13.8 H21.4 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Overhead Steel Rail Girder & Truss Bracing -->
+          <rect x="2.0" y="4.8" width="28.0" height="3.0" rx="0.6" />
+          <path d="${trussPath}" stroke-width="${fine}" />
+          <!-- Twin Bogie Clamps & Hanger Struts -->
+          <rect x="10.7" y="4.2" width="3.2" height="3.8" rx="0.6" stroke-width="${fine}" />
+          <rect x="21.3" y="4.2" width="3.2" height="3.8" rx="0.6" stroke-width="${fine}" />
+          <path d="${hangerFront}" />
+          <path d="${hangerRear}" />
+          <!-- Streamlined Suspended Coach -->
+          <path d="${carPath}" />
+          <!-- Sloped Windshield, Windows, Boarding Door & Beltline -->
+          <path d="M10.8 15.4 L6.4 20.0 H11.6 V15.4 Z" stroke-width="${fine}" />
+          <rect x="13.4" y="15.6" width="4.2" height="4.2" rx="0.6" stroke-width="${fine}" />
+          <rect x="19.2" y="15.4" width="3.8" height="9.0" rx="0.5" stroke-width="${fine}" />
+          <rect x="24.4" y="15.6" width="3.2" height="4.2" rx="0.6" stroke-width="${fine}" />
+          <line x1="3.8" y1="21.6" x2="28.6" y2="21.6" stroke-width="${fine}" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Overhead Steel Rail Beam & Girders -->
-        <rect x="2" y="3.5" width="28" height="3" rx="0.5" fill="${c.secondary}" stroke="#334155" stroke-width="0.8" />
-        <!-- Bogies & Hanger Struts -->
-        <circle cx="10" cy="5" r="1.8" fill="#1E293B" />
-        <circle cx="22" cy="5" r="1.8" fill="#1E293B" />
-        <rect x="9" y="5" width="2" height="9" rx="0.5" fill="${c.secondary}" />
-        <rect x="21" y="5" width="2" height="9" rx="0.5" fill="${c.secondary}" />
-        <!-- Suspended Carriage Body -->
-        <rect x="5" y="13" width="22" height="13" rx="2.5" fill="${c.primary}" stroke="#0369A1" stroke-width="1.2" />
-        <!-- Bottom Trim Stripe -->
-        <rect x="5" y="23" width="22" height="2" fill="#FBBF24" />
-        <!-- Windows -->
-        <rect x="8" y="15.5" width="4.5" height="5.5" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-        <rect x="13.7" y="15.5" width="4.5" height="5.5" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
-        <rect x="19.5" y="15.5" width="4.5" height="5.5" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.6" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="${clipId}">
+              <path d="${carPath}" />
+            </clipPath>
+          </defs>
+          <!-- Overhead Steel Rail Beam -->
+          <rect x="2.0" y="4.8" width="28.0" height="3.0" rx="0.6" fill="${c.primary}" />
+          <!-- Bogie Clamps & Hanger Struts -->
+          <rect x="10.7" y="4.0" width="3.2" height="4.2" rx="0.6" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.6" />
+          <rect x="21.3" y="4.0" width="3.2" height="4.2" rx="0.6" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.6" />
+          <path d="${hangerFront}" fill="${c.primary}" />
+          <path d="${hangerRear}" fill="${c.primary}" />
+          <!-- Streamlined Suspended Carriage & Cutouts -->
+          <path d="${carPath}" fill="${c.primary}" />
+          <g clip-path="url(#${clipId})">
+            <path d="M10.8 15.4 L6.2 20.0 H11.6 V15.4 Z" fill="#FFFFFF" />
+            <rect x="13.4" y="15.6" width="4.2" height="4.2" rx="0.6" fill="#FFFFFF" />
+            <rect x="19.2" y="15.4" width="3.8" height="8.0" rx="0.5" fill="#FFFFFF" />
+            <rect x="24.4" y="15.6" width="3.2" height="4.2" rx="0.6" fill="#FFFFFF" />
+            <line x1="2.8" y1="21.6" x2="29.0" y2="21.6" stroke="#FFFFFF" stroke-width="1.15" />
+          </g>
+        </g>`;
+      }
+
+      const girderCol = isDuotone ? c.secondary : c.secondary;
+      const girderDark = isDuotone ? c.stroke : '#334155';
+      const bodyCol = c.primary;
+      const upperBand = isDuotone ? '#F8FAFC' : '#F8FAFC';
+      const winCol = isDuotone ? c.stroke : c.accent;
+      const stripeCol = isDuotone ? c.secondary : '#FBBF24';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="${clipId}">
+            <path d="${carPath}" />
+          </clipPath>
+        </defs>
+
+        <!-- Overhead Steel Truss Rail Beam -->
+        <rect x="2.0" y="4.8" width="28.0" height="3.0" rx="0.6" fill="${girderCol}" stroke="${girderDark}" stroke-width="0.8" />
+        <path d="${trussPath}" stroke="#CBD5E1" stroke-width="0.85" fill="none" opacity="0.8" />
+
+        <!-- Twin Articulated Bogies & Hanger Struts -->
+        <path d="${hangerFront}" fill="${girderDark}" stroke="#1E293B" stroke-width="0.6" />
+        <path d="${hangerRear}" fill="${girderDark}" stroke="#1E293B" stroke-width="0.6" />
+        <rect x="10.6" y="4.1" width="3.4" height="4.1" rx="0.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.65" />
+        <circle cx="11.5" cy="6.1" r="0.65" fill="#CBD5E1" />
+        <circle cx="13.1" cy="6.1" r="0.65" fill="#CBD5E1" />
+        <rect x="21.2" y="4.1" width="3.4" height="4.1" rx="0.7" fill="#1E293B" stroke="#0F172A" stroke-width="0.65" />
+        <circle cx="22.1" cy="6.1" r="0.65" fill="#CBD5E1" />
+        <circle cx="23.7" cy="6.1" r="0.65" fill="#CBD5E1" />
+
+        <!-- Streamlined Suspended Passenger Car -->
+        <path d="${carPath}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#${clipId})">
+          <!-- Crisp Upper Cabin Band -->
+          <rect x="2.5" y="13.8" width="27.0" height="7.0" fill="${upperBand}" opacity="${isDuotone ? '0.78' : '0.95'}" />
+          <!-- Amber Transit Beltline Stripe -->
+          <rect x="2.5" y="20.7" width="27.0" height="1.65" fill="${stripeCol}" />
+          <!-- Sloped Cab Windshield & Passenger Windows -->
+          <path d="M11.0 15.2 L6.0 20.0 H11.8 V15.2 Z" fill="#0F172A" />
+          <path d="M10.6 16.0 L7.3 19.3 H11.0 V16.0 Z" fill="${winCol}" opacity="0.68" />
+          <rect x="13.4" y="15.6" width="4.2" height="4.2" rx="0.6" fill="${winCol}" stroke="#0284C7" stroke-width="0.5" />
+          <rect x="24.4" y="15.6" width="3.2" height="4.2" rx="0.6" fill="${winCol}" stroke="#0284C7" stroke-width="0.5" />
+          <!-- Full-Height Boarding Door -->
+          <rect x="19.2" y="15.4" width="3.8" height="9.4" rx="0.5" fill="#E2E8F0" stroke="#64748B" stroke-width="0.6" />
+          <rect x="20.0" y="16.2" width="2.2" height="3.6" rx="0.3" fill="${winCol}" />
+          <!-- Front Nose Headlight & Undercarriage Trim -->
+          <ellipse cx="4.5" cy="23.0" rx="1.05" ry="0.7" fill="#FEF08A" />
+          <rect x="2.5" y="24.6" width="27.0" height="1.2" fill="#1E293B" opacity="0.35" />
+        </g>
+        <path d="${carPath}" fill="none" stroke="${c.stroke}" stroke-width="0.95" />
       </g>`;
     },
   },
@@ -686,28 +885,66 @@ export const transportTransitIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['skateboard', 'skate', 'deck', 'board', 'kickflip', 'wheels', 'skater', 'extreme', '🛹'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#1E293B', fillSecondary: '#E2E8F0', fillAccent: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#1E293B',
+        fillSecondary: '#F59E0B',
+        fillAccent: '#EF4444',
+        stroke: '#0F172A',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Curved Wooden Deck -->
-          <path d="M4 14c1-2 4-1 6 1l12 6c2 1 5 1 6-1" />
-          <!-- Wheels & Trucks -->
-          <circle cx="9" cy="22" r="2.5" />
-          <circle cx="23" cy="25" r="2.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <g transform="rotate(24 16 16)">
+            <!-- Contoured Skateboard Deck with Upturned Kicktails -->
+            <path d="M3.2 12.2 C4.6 14.0 6.2 14.6 8.2 14.6 H23.8 C25.8 14.6 27.4 14.0 28.8 12.2 C29.4 13.0 28.8 14.4 27.4 15.4 C26.2 16.2 24.8 16.6 23.4 16.6 H8.6 C7.2 16.6 5.8 16.2 4.6 15.4 C3.2 14.4 2.6 13.0 3.2 12.2 Z" />
+            <!-- Metal Trucks -->
+            <path d="M8.6 16.6 L9.4 19.6 M23.4 16.6 L22.6 19.6" stroke-width="${fine}" />
+            <!-- Wheels -->
+            <circle cx="9.6" cy="20.4" r="2.2" />
+            <circle cx="22.4" cy="20.4" r="2.2" />
+          </g>
         </g>`;
       }
-      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Front & Rear Polyurethane Wheels -->
-        <circle cx="9" cy="22.5" r="2.8" fill="${c.accent}" stroke="#991B1B" stroke-width="0.8" />
-        <circle cx="23" cy="25" r="2.8" fill="${c.accent}" stroke="#991B1B" stroke-width="0.8" />
-        <!-- Metal Trucks -->
-        <rect x="8" y="19" width="3" height="3" fill="#64748B" />
-        <rect x="22" y="21.5" width="3" height="3" fill="#64748B" />
-        <!-- Skateboard Deck with Grip Tape -->
-        <path d="M3.5 13.5c1.2-2.5 4.5-1.5 7 1l11 6c2.5 1.5 5.5 1.2 7-1" stroke="${c.primary}" stroke-width="4.2" fill="none" />
-        <!-- Wooden Core Underside Stripe -->
-        <path d="M3.5 14.5c1.2-2.5 4.5-1.5 7 1l11 6c2.5 1.5 5.5 1.2 7-1" stroke="#F59E0B" stroke-width="1.2" fill="none" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round" transform="rotate(24 16 16)">
+          <path d="M3.2 12.2 C4.6 14.0 6.2 14.6 8.2 14.6 H23.8 C25.8 14.6 27.4 14.0 28.8 12.2 C29.4 13.0 28.8 14.4 27.4 15.4 C26.2 16.2 24.8 16.6 23.4 16.6 H8.6 C7.2 16.6 5.8 16.2 4.6 15.4 C3.2 14.4 2.6 13.0 3.2 12.2 Z" fill="${c.primary}" />
+          <path d="M8.4 16.6 L9.4 19.8 M23.6 16.6 L22.6 19.8" stroke="${c.primary}" stroke-width="1.8" />
+          <circle cx="9.6" cy="20.4" r="2.4" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.6" />
+          <circle cx="9.6" cy="20.4" r="0.8" fill="#FFFFFF" />
+          <circle cx="22.4" cy="20.4" r="2.4" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.6" />
+          <circle cx="22.4" cy="20.4" r="0.8" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const gripFill = isDuotone ? c.stroke : '#1E293B';
+      const plyFill = isDuotone ? c.secondary : '#F59E0B';
+      const deckBottom = isDuotone ? c.primary : '#0EA5E9';
+      const wheelColor = isDuotone ? c.accent : '#EF4444';
+      const farWheelColor = isDuotone ? c.stroke : '#B91C1C';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round" transform="rotate(24 16 16)">
+        <!-- Far Wheels (3/4 depth peek) -->
+        <circle cx="11.2" cy="19.6" r="2.0" fill="${farWheelColor}" />
+        <circle cx="20.8" cy="19.6" r="2.0" fill="${farWheelColor}" />
+        <!-- Brushed Aluminum Trucks -->
+        <path d="M8.0 16.5 H11.2 L10.2 20.0 H9.0 Z" fill="#94A3B8" stroke="#475569" stroke-width="0.55" />
+        <path d="M20.8 16.5 H24.0 L23.0 20.0 H21.8 Z" fill="#94A3B8" stroke="#475569" stroke-width="0.55" />
+        <!-- Near Polyurethane Wheels & Bearings -->
+        <circle cx="9.4" cy="20.4" r="2.4" fill="${wheelColor}" stroke="#991B1B" stroke-width="0.6" />
+        <circle cx="9.4" cy="20.4" r="0.85" fill="#F8FAFC" />
+        <circle cx="22.6" cy="20.4" r="2.4" fill="${wheelColor}" stroke="#991B1B" stroke-width="0.6" />
+        <circle cx="22.6" cy="20.4" r="0.85" fill="#F8FAFC" />
+        <!-- Contoured Maple Deck + Grip Tape + Graphic Bottom -->
+        <path d="M3.2 12.2 C4.6 14.0 6.2 14.6 8.2 14.6 H23.8 C25.8 14.6 27.4 14.0 28.8 12.2 C29.4 13.0 28.8 14.4 27.4 15.4 C26.2 16.2 24.8 16.6 23.4 16.6 H8.6 C7.2 16.6 5.8 16.2 4.6 15.4 C3.2 14.4 2.6 13.0 3.2 12.2 Z" fill="${deckBottom}" stroke="${gripFill}" stroke-width="0.6" />
+        <path d="M3.2 12.2 C4.6 14.0 6.2 14.6 8.2 14.6 H23.8 C25.8 14.6 27.4 14.0 28.8 12.2 C28.5 13.1 26.8 15.2 23.6 15.3 H8.4 C5.2 15.2 3.5 13.1 3.2 12.2 Z" fill="${gripFill}" />
+        <path d="M4.2 14.2 Q6.5 15.8 8.8 15.8 H23.2 Q25.5 15.8 27.8 14.2" fill="none" stroke="${plyFill}" stroke-width="0.95" />
       </g>`;
     },
   },
@@ -719,40 +956,98 @@ export const transportTransitIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['passenger ship', 'cruise', 'cruise ship', 'liner', 'ocean', 'vacation', 'ferry', '🛳'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#1E293B', fillSecondary: '#F8FAFC', fillAccent: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#1E293B',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#EF4444',
+        stroke: '#0F172A',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Naval Hull -->
-          <path d="M3 21l3 4h20l3-4H3z" />
-          <!-- Multi-tier Stateroom Decks -->
-          <rect x="7" y="15" width="18" height="6" />
-          <rect x="10" y="10" width="12" height="5" />
-          <!-- Smokestacks -->
-          <line x1="13" y1="10" x2="13" y2="7" />
-          <line x1="19" y1="10" x2="19" y2="7" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Sleek left-facing modern cruise liner with tiered balcony decks & twin funnels
+      const hullPath = 'M2.4 17.6 L7.8 23.6 H28.0 L29.2 18.6 H8.2 L2.4 17.6 Z';
+      const lowerDeck = 'M8.0 18.6 L9.8 14.6 H27.2 L28.0 18.6 Z';
+      const upperDeck = 'M11.6 14.6 L13.4 11.2 H25.2 L26.0 14.6 Z';
+      const wavePath = 'M2.2 24.4 Q6.0 22.8 10.0 24.2 Q14.0 25.4 18.0 24.2 Q22.0 22.8 26.0 24.2 Q28.2 24.8 30.0 24.0';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Twin Raked Funnels & Mast -->
+          <path d="M16.2 11.2 L17.0 7.6 H19.2 L18.8 11.2" stroke-width="${fine}" />
+          <path d="M21.0 11.2 L21.8 7.6 H24.0 L23.6 11.2" stroke-width="${fine}" />
+          <line x1="14.2" y1="11.2" x2="14.8" y2="8.4" stroke-width="${fine}" />
+          <!-- Multi-Tier Cruise Decks -->
+          <path d="${upperDeck}" />
+          <path d="${lowerDeck}" />
+          <!-- Bridge & Porthole Windows -->
+          <line x1="13.2" y1="12.8" x2="24.8" y2="12.8" stroke-width="${fine}" />
+          <line x1="10.4" y1="16.6" x2="26.4" y2="16.6" stroke-width="${fine}" />
+          <!-- Cruise Hull & Waterline -->
+          <path d="${hullPath}" />
+          <line x1="5.2" y1="20.8" x2="28.6" y2="20.8" stroke-width="${fine}" />
+          <!-- Sea Waves -->
+          <path d="${wavePath}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16.2 11.2 L17.0 7.6 H19.2 L18.8 11.2 Z" fill="${c.primary}" />
+          <path d="M21.0 11.2 L21.8 7.6 H24.0 L23.6 11.2 Z" fill="${c.primary}" />
+          <line x1="14.2" y1="11.2" x2="14.8" y2="8.4" stroke="${c.primary}" stroke-width="1.2" />
+          <path d="${upperDeck}" fill="${c.primary}" />
+          <path d="${lowerDeck}" fill="${c.primary}" />
+          <line x1="13.2" y1="12.8" x2="24.6" y2="12.8" stroke="#FFFFFF" stroke-width="1.2" />
+          <line x1="10.4" y1="16.6" x2="26.2" y2="16.6" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="1.8 1.2" />
+          <path d="${hullPath}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <path d="${wavePath}" stroke="${c.primary}" stroke-width="1.8" fill="none" />
+        </g>`;
+      }
+
+      const hullCol = c.primary;
+      const deckCol = isDuotone ? '#FFFFFF' : c.secondary;
+      const funnelCol = isDuotone ? c.secondary : c.accent;
+      const waterCol = isDuotone ? c.secondary : '#38BDF8';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Ocean Waves -->
-        <path d="M2 26c3-1 6-1 9 0s6 1 9 0 6-1 9 0" stroke="#0284C7" stroke-width="2" fill="none" />
-        <!-- Smokestacks (Red with Black Tip) -->
-        <rect x="12" y="7" width="2.5" height="4" fill="${c.accent}" />
-        <rect x="12" y="7" width="2.5" height="1" fill="#0F172A" />
-        <rect x="17.5" y="7" width="2.5" height="4" fill="${c.accent}" />
-        <rect x="17.5" y="7" width="2.5" height="1" fill="#0F172A" />
-        <!-- Upper Observation Bridge & Decks -->
-        <rect x="9" y="11" width="14" height="4.5" rx="1" fill="${c.secondary}" stroke="#94A3B8" stroke-width="0.8" />
-        <!-- Middle Stateroom Cabin Deck -->
-        <rect x="6.5" y="15.5" width="19" height="5" rx="1" fill="${c.secondary}" stroke="#94A3B8" stroke-width="0.8" />
-        <!-- Porthole Window Rows -->
-        <circle cx="10" cy="18" r="0.8" fill="#0284C7" />
-        <circle cx="13" cy="18" r="0.8" fill="#0284C7" />
-        <circle cx="16" cy="18" r="0.8" fill="#0284C7" />
-        <circle cx="19" cy="18" r="0.8" fill="#0284C7" />
-        <circle cx="22" cy="18" r="0.8" fill="#0284C7" />
-        <!-- Heavy Navy Hull -->
-        <path d="M3 20.5l3.5 5h19l3.5-5H3z" fill="${c.primary}" stroke="#0F172A" stroke-width="1.2" />
+        <defs>
+          <clipPath id="wimoji-passengership-clip-${opts.style}">
+            <path d="${hullPath}" />
+          </clipPath>
+        </defs>
+
+        <!-- Radar Mast & Twin Red/Black Cruise Funnels -->
+        <line x1="14.2" y1="11.2" x2="14.8" y2="8.2" stroke="#64748B" stroke-width="1.1" />
+        <path d="M16.2 11.2 L17.0 7.6 H19.2 L18.8 11.2 Z" fill="${funnelCol}" stroke="#0F172A" stroke-width="0.65" />
+        <path d="M16.8 8.7 H19.1 L19.2 7.6 H17.0 Z" fill="#0F172A" />
+        <path d="M21.0 11.2 L21.8 7.6 H24.0 L23.6 11.2 Z" fill="${funnelCol}" stroke="#0F172A" stroke-width="0.65" />
+        <path d="M21.6 8.7 H23.9 L24.0 7.6 H21.8 Z" fill="#0F172A" />
+
+        <!-- Upper & Lower White Stateroom Decks -->
+        <path d="${upperDeck}" fill="${deckCol}" stroke="#64748B" stroke-width="0.75" />
+        <path d="M12.6 13.4 L13.8 11.9 H16.6 L16.2 13.4 Z" fill="#0F172A" />
+        <line x1="17.8" y1="12.7" x2="24.4" y2="12.7" stroke="#0284C7" stroke-width="1.15" stroke-dasharray="1.6 1.0" />
+
+        <path d="${lowerDeck}" fill="${deckCol}" stroke="#64748B" stroke-width="0.8" />
+        <line x1="10.4" y1="16.4" x2="26.4" y2="16.4" stroke="#0284C7" stroke-width="1.25" stroke-dasharray="1.8 1.1" />
+
+        <!-- Heavy Dark Cruise Hull with Red Waterline Band -->
+        <path d="${hullPath}" fill="${hullCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#wimoji-passengership-clip-${opts.style})">
+          <rect x="2.0" y="21.4" width="27.5" height="2.6" fill="${funnelCol}" />
+          <line x1="4.0" y1="19.6" x2="29.0" y2="19.6" stroke="#FFFFFF" stroke-width="0.65" opacity="0.45" />
+        </g>
+        <path d="${hullPath}" fill="none" stroke="${c.stroke}" stroke-width="0.95" />
+
+        <!-- Ocean Waterline & Waves -->
+        <path d="M2.2 24.8 Q6.0 23.2 10.0 24.4 Q14.0 25.6 18.0 24.4 Q22.0 23.2 26.0 24.4 Q28.2 25.0 30.0 24.2 V28.5 H2.2 Z" fill="${waterCol}" opacity="0.26" />
+        <path d="${wavePath}" stroke="${waterCol}" stroke-width="1.9" fill="none" />
+        <path d="M5.5 27.0 Q11.5 25.8 17.5 27.0 Q23.0 28.0 28.5 26.8" stroke="${isDuotone ? c.primary : '#0284C7'}" stroke-width="1.3" fill="none" opacity="0.75" />
       </g>`;
     },
   },
@@ -769,28 +1064,30 @@ export const transportTransitIcons: WimojiIconDef[] = [
       const isOutline = opts.style === 'outline';
       const isSilhouette = opts.style === 'silhouette';
       const sw = opts.strokeWidth ?? 2;
-      const bodyFill = isOutline ? 'none' : isSilhouette ? c.stroke : c.primary;
+      const bodyFill = isOutline ? 'none' : isSilhouette ? c.primary : c.primary;
       const bodyStroke = isSilhouette ? 'none' : c.stroke;
       const detail = isOutline ? 'none' : isSilhouette ? '#FFFFFF' : c.secondary;
+      const nacelleFill = isOutline ? 'none' : isSilhouette ? c.primary : c.secondary;
       const nacelleStroke = isSilhouette ? 'none' : c.stroke;
-      const runway = isSilhouette ? c.stroke : isOutline ? c.stroke : c.accent;
       const k = 0.66;
       const lw = (isOutline ? Math.min(sw, 1.6) : 1.1) / k;
+      const jetPath = 'M16 2.5 C14.8 2.5 14.3 4.6 14.3 7.6 V11.8 L2.8 18.8 V19.8 L14.3 17.6 V23.6 L9.8 26.8 V27.6 L15.2 26.6 L16 28.8 L16.8 26.6 L22.2 27.6 V26.8 L17.7 23.6 V17.6 L29.2 19.8 V18.8 L17.7 11.8 V7.6 C17.7 4.6 17.2 2.5 16 2.5 Z';
+      const cockpitPath = 'M14.7 6.2 Q16 5.1 17.3 6.2 L16.9 7.2 Q16 6.6 15.1 7.2 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
         <!-- Airport ground: asphalt runway with centreline and edge marks -->
-        <rect x="2" y="23" width="28" height="7" rx="1.8" fill="${isOutline ? 'none' : isSilhouette ? c.stroke : '#475569'}" stroke="${isOutline ? c.stroke : 'none'}" stroke-width="${isOutline ? Math.min(sw, 1.6) : 0}" />
+        <rect x="2" y="23" width="28" height="7" rx="1.8" fill="${isOutline ? 'none' : isSilhouette ? c.primary : '#475569'}" stroke="${isOutline ? c.stroke : 'none'}" stroke-width="${isOutline ? Math.min(sw, 1.6) : 0}" />
         <line x1="5" y1="26.5" x2="27" y2="26.5" stroke="${isOutline ? c.stroke : '#F8FAFC'}" stroke-width="${isOutline ? 1.2 : 1.1}" stroke-dasharray="3 2.6" />
         ${isOutline ? '' : `<path d="M4.5 24.4h2M25.5 24.4h2M4.5 28.6h2M25.5 28.6h2" stroke="${isSilhouette ? '#FFFFFF' : '#FBBF24'}" stroke-width="0.9" fill="none" />`}
         <!-- Jet climbing away from the runway (nose up-right) -->
         <g transform="translate(16 12.5) rotate(62) scale(${k}) translate(-16 -16)">
-          <!-- Rear engine pods -->
-          <rect x="7.6" y="15.8" width="2.8" height="4.4" rx="1.2" fill="${isOutline ? 'none' : detail}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
-          <rect x="21.6" y="15.8" width="2.8" height="4.4" rx="1.2" fill="${isOutline ? 'none' : detail}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
-          <!-- Fuselage and swept wings -->
-          <path d="M16 2.5c-1.5 0-2.5 2-2.5 5.5v7l-10.5 4v2.5l10.5-2.5v5.5l-3 2v1.5l5.5-1 5.5 1V27l-3-2V19l10.5 2.5v-2.5l-10.5-4V8c0-3.5-1-5.5-2.5-5.5z" fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="${lw}" />
+          <!-- Under-wing engine pods -->
+          <rect x="8.3" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${nacelleFill}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
+          <rect x="21.6" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${nacelleFill}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
+          <!-- Fuselage and sleek swept wings -->
+          <path d="${jetPath}" fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="${lw}" />
           <!-- Cockpit windshield -->
-          <ellipse cx="16" cy="6.2" rx="1.8" ry="1.3" fill="${detail}" ${isOutline ? `stroke="${c.stroke}" stroke-width="${lw * 0.6}"` : ''} />
+          <path d="${cockpitPath}" fill="${detail}" ${isOutline ? `stroke="${c.stroke}" stroke-width="${lw * 0.6}"` : ''} />
         </g>
       </g>`;
     },
@@ -808,28 +1105,30 @@ export const transportTransitIcons: WimojiIconDef[] = [
       const isOutline = opts.style === 'outline';
       const isSilhouette = opts.style === 'silhouette';
       const sw = opts.strokeWidth ?? 2;
-      const bodyFill = isOutline ? 'none' : isSilhouette ? c.stroke : c.primary;
+      const bodyFill = isOutline ? 'none' : isSilhouette ? c.primary : c.primary;
       const bodyStroke = isSilhouette ? 'none' : c.stroke;
       const detail = isOutline ? 'none' : isSilhouette ? '#FFFFFF' : c.secondary;
+      const nacelleFill = isOutline ? 'none' : isSilhouette ? c.primary : c.secondary;
       const nacelleStroke = isSilhouette ? 'none' : c.stroke;
-      const runway = isSilhouette ? c.stroke : isOutline ? c.stroke : c.accent;
       const k = 0.66;
       const lw = (isOutline ? Math.min(sw, 1.6) : 1.1) / k;
+      const jetPath = 'M16 2.5 C14.8 2.5 14.3 4.6 14.3 7.6 V11.8 L2.8 18.8 V19.8 L14.3 17.6 V23.6 L9.8 26.8 V27.6 L15.2 26.6 L16 28.8 L16.8 26.6 L22.2 27.6 V26.8 L17.7 23.6 V17.6 L29.2 19.8 V18.8 L17.7 11.8 V7.6 C17.7 4.6 17.2 2.5 16 2.5 Z';
+      const cockpitPath = 'M14.7 6.2 Q16 5.1 17.3 6.2 L16.9 7.2 Q16 6.6 15.1 7.2 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
         <!-- Airport ground: asphalt runway with centreline and edge marks -->
-        <rect x="2" y="23" width="28" height="7" rx="1.8" fill="${isOutline ? 'none' : isSilhouette ? c.stroke : '#475569'}" stroke="${isOutline ? c.stroke : 'none'}" stroke-width="${isOutline ? Math.min(sw, 1.6) : 0}" />
+        <rect x="2" y="23" width="28" height="7" rx="1.8" fill="${isOutline ? 'none' : isSilhouette ? c.primary : '#475569'}" stroke="${isOutline ? c.stroke : 'none'}" stroke-width="${isOutline ? Math.min(sw, 1.6) : 0}" />
         <line x1="5" y1="26.5" x2="27" y2="26.5" stroke="${isOutline ? c.stroke : '#F8FAFC'}" stroke-width="${isOutline ? 1.2 : 1.1}" stroke-dasharray="3 2.6" />
         ${isOutline ? '' : `<path d="M4.5 24.4h2M25.5 24.4h2M4.5 28.6h2M25.5 28.6h2" stroke="${isSilhouette ? '#FFFFFF' : '#FBBF24'}" stroke-width="0.9" fill="none" />`}
         <!-- Jet descending toward the runway (nose down-right) -->
         <g transform="translate(15 12) rotate(118) scale(${k}) translate(-16 -16)">
-          <!-- Rear engine pods -->
-          <rect x="7.6" y="15.8" width="2.8" height="4.4" rx="1.2" fill="${isOutline ? 'none' : detail}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
-          <rect x="21.6" y="15.8" width="2.8" height="4.4" rx="1.2" fill="${isOutline ? 'none' : detail}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
-          <!-- Fuselage and swept wings -->
-          <path d="M16 2.5c-1.5 0-2.5 2-2.5 5.5v7l-10.5 4v2.5l10.5-2.5v5.5l-3 2v1.5l5.5-1 5.5 1V27l-3-2V19l10.5 2.5v-2.5l-10.5-4V8c0-3.5-1-5.5-2.5-5.5z" fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="${lw}" />
+          <!-- Under-wing engine pods -->
+          <rect x="8.3" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${nacelleFill}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
+          <rect x="21.6" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${nacelleFill}" stroke="${nacelleStroke}" stroke-width="${lw * 0.6}" />
+          <!-- Fuselage and sleek swept wings -->
+          <path d="${jetPath}" fill="${bodyFill}" stroke="${bodyStroke}" stroke-width="${lw}" />
           <!-- Cockpit windshield -->
-          <ellipse cx="16" cy="6.2" rx="1.8" ry="1.3" fill="${detail}" ${isOutline ? `stroke="${c.stroke}" stroke-width="${lw * 0.6}"` : ''} />
+          <path d="${cockpitPath}" fill="${detail}" ${isOutline ? `stroke="${c.stroke}" stroke-width="${lw * 0.6}"` : ''} />
         </g>
       </g>`;
     },
@@ -884,26 +1183,95 @@ export const transportTransitIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['motor boat', 'speed', 'speedboat', 'yacht', 'water', 'lake', 'sea', 'ocean', 'cruise', '🛥'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#F8FAFC', fillAccent: '#38BDF8', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#2563EB',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#38BDF8',
+        stroke: '#1E3A8A',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Hull -->
-          <path d="M4 22l3 3h16l5-8H11l-7 5z" />
-          <!-- Windshield & Cabin -->
-          <path d="M12 17l4-5h6v5" />
-          <!-- Water Wake -->
-          <path d="M2 28c3-1 6-1 9 0s6 1 9 0 6-1 9 0" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Sleek left-facing speedboat / yacht
+      const hullPath = 'M2.6 17.8 L11.4 16.5 H28.0 L26.2 22.8 H7.8 C5.0 21.8 3.4 19.8 2.6 17.8 Z';
+      const cabinPath = 'M10.4 16.8 L14.8 11.4 H23.6 L25.0 16.6 Z';
+      const windshieldPath = 'M11.6 16.5 L15.2 12.2 H18.6 L16.8 16.5 Z';
+      const waterWave = 'M2.5 23.6 Q6.2 22.0 10.0 23.4 Q14.0 24.8 18.0 23.4 Q22.0 22.0 26.0 23.4 Q28.0 24.1 29.8 23.4';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Cabin Superstructure & Windshield -->
+          <path d="${cabinPath}" />
+          <path d="${windshieldPath}" stroke-width="${fine}" />
+          <!-- Radar Mast & Bow Rail -->
+          <path d="M19.8 11.4 L21.2 8.8 H23.2" stroke-width="${fine}" />
+          <line x1="4.8" y1="17.2" x2="9.8" y2="15.4" stroke-width="${fine}" />
+          <!-- Sleek Hull & Portholes -->
+          <path d="${hullPath}" />
+          <circle cx="19.8" cy="14.5" r="0.85" stroke-width="${fine}" />
+          <circle cx="22.4" cy="14.5" r="0.85" stroke-width="${fine}" />
+          <path d="M6.2 19.6 H26.8" stroke-width="${fine}" />
+          <!-- Ocean Wake Waves -->
+          <path d="${waterWave}" />
+          <path d="M5.5 26.4 Q11.0 25.0 16.5 26.4 Q22.0 27.6 28.5 26.0" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19.8 11.4 L21.2 8.8 H23.2" fill="none" stroke="${c.primary}" stroke-width="1.3" />
+          <path d="${cabinPath}" fill="${c.primary}" />
+          <path d="${windshieldPath}" fill="#FFFFFF" />
+          <circle cx="19.8" cy="14.5" r="0.9" fill="#FFFFFF" />
+          <circle cx="22.4" cy="14.5" r="0.9" fill="#FFFFFF" />
+          <path d="${hullPath}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <path d="M6.2 19.5 H26.6" stroke="#FFFFFF" stroke-width="1.1" fill="none" />
+          <path d="${waterWave}" stroke="${c.primary}" stroke-width="1.8" fill="none" />
+          <path d="M6.0 26.4 Q11.5 25.2 17.0 26.4 Q22.5 27.4 28.5 26.2" stroke="${c.primary}" stroke-width="1.4" fill="none" opacity="0.7" />
+        </g>`;
+      }
+
+      const hullCol = c.primary;
+      const deckCol = isDuotone ? '#FFFFFF' : c.secondary;
+      const waterCol = isDuotone ? c.secondary : c.accent;
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Frothy White/Blue Wake Spray -->
-        <path d="M2 28c3-1.5 6-1.5 9 0s6 1.5 9 0 6-1.5 9 0" stroke="${c.accent}" stroke-width="2" fill="none" />
-        <!-- White Upper Deck & Tinted Cockpit Screen -->
-        <path d="M11 17.5l4.5-5.5h7.5v5.5H11z" fill="${c.secondary}" stroke="#94A3B8" stroke-width="0.8" />
-        <polygon points="12.5,17 16,13 20,13 18,17" fill="${c.accent}" />
-        <!-- Streamlined Blue V-Hull -->
-        <path d="M4 21.5l3.5 4h15.5l5.5-8.5H11.5l-7.5 4.5z" fill="${c.primary}" stroke="#1E3A8A" stroke-width="1.2" />
+        <defs>
+          <clipPath id="wimoji-motorboat-clip-${opts.style}">
+            <path d="${hullPath}" />
+          </clipPath>
+        </defs>
+
+        <!-- Bow Rail & Flybridge Antenna -->
+        <path d="M4.6 17.4 L9.6 15.4 L11.4 16.4" fill="none" stroke="#94A3B8" stroke-width="0.9" />
+        <path d="M19.8 11.6 L21.4 8.8 H23.4" fill="none" stroke="#64748B" stroke-width="1.1" />
+
+        <!-- Upper Cabin & Angled Tinted Windshield -->
+        <path d="${cabinPath}" fill="${deckCol}" stroke="#64748B" stroke-width="0.9" />
+        <path d="${windshieldPath}" fill="#0F172A" />
+        <path d="M12.6 15.9 L15.2 12.7 H17.0 L14.4 15.9 Z" fill="${waterCol}" opacity="0.55" />
+        <circle cx="19.8" cy="14.5" r="0.9" fill="${waterCol}" stroke="#334155" stroke-width="0.45" />
+        <circle cx="22.4" cy="14.5" r="0.9" fill="${waterCol}" stroke="#334155" stroke-width="0.45" />
+
+        <!-- Streamlined Boat Hull with Racing Stripe -->
+        <path d="${hullPath}" fill="${deckCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#wimoji-motorboat-clip-${opts.style})">
+          <!-- Lower Blue Hull -->
+          <rect x="2" y="19.6" width="27" height="4.5" fill="${hullCol}" />
+          <!-- Accent Trim Line -->
+          <line x1="3.2" y1="18.6" x2="28.0" y2="18.6" stroke="${isDuotone ? c.stroke : '#EF4444'}" stroke-width="0.9" />
+        </g>
+        <path d="${hullPath}" fill="none" stroke="${c.stroke}" stroke-width="0.95" />
+
+        <!-- Sea Waterline & Frothy Stern Wake -->
+        <path d="M2.2 24.4 Q6.0 22.8 10.0 24.0 Q14.0 25.2 18.0 24.0 Q22.0 22.8 26.0 24.0 Q28.2 24.6 30.0 23.8 V28.5 H2.2 Z" fill="${waterCol}" opacity="0.28" />
+        <path d="${waterWave}" stroke="${waterCol}" stroke-width="1.9" fill="none" />
+        <path d="M23.8 22.8 Q26.6 22.2 29.2 23.0" stroke="#FFFFFF" stroke-width="1.0" fill="none" opacity="0.9" />
+        <path d="M6.0 26.5 Q11.5 25.3 17.0 26.5 Q22.5 27.5 28.5 26.3" stroke="${isDuotone ? c.primary : '#0284C7'}" stroke-width="1.35" fill="none" opacity="0.75" />
       </g>`;
     },
   },

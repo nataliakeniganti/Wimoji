@@ -412,37 +412,113 @@ export const celebrationIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['fireworks', 'explosion', 'celebration', 'new year', 'party', 'night', 'sparks', 'festival', '🎆'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', fillSecondary: '#EF4444', fillAccent: '#38BDF8', stroke: '#D97706' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#FACC15',
+        fillSecondary: '#EC4899',
+        fillAccent: '#38BDF8',
+        stroke: '#1E293B',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" fill="none">
-          <circle cx="16" cy="16" r="2.5" />
-          <line x1="16" y1="4" x2="16" y2="10" />
-          <line x1="16" y1="22" x2="16" y2="28" />
-          <line x1="4" y1="16" x2="10" y2="16" />
-          <line x1="22" y1="16" x2="28" y2="16" />
-          <line x1="7.5" y1="7.5" x2="11.5" y2="11.5" />
-          <line x1="20.5" y1="20.5" x2="24.5" y2="24.5" />
-          <line x1="24.5" y1="7.5" x2="20.5" y2="11.5" />
-          <line x1="11.5" y1="20.5" x2="7.5" y2="24.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        const fine = Math.max(0.75, sw * 0.65);
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="4" y="4" width="24" height="24" rx="4" />
+          <!-- Main Burst (Upper Right) -->
+          <circle cx="17.8" cy="12.6" r="1.4" />
+          <path d="M17.8 9.8 V6.6 M20.2 10.6 Q22.4 8.6 24.4 9.0 M20.8 13.0 Q23.4 13.4 25.0 15.4 M19.6 15.2 Q21.2 17.6 21.0 19.8 M15.4 10.6 Q13.2 8.6 11.4 9.2 M14.8 13.2 Q12.4 13.8 11.2 15.6" stroke-width="${fine}" />
+          <!-- Secondary Burst (Lower Left) -->
+          <circle cx="10.2" cy="20.4" r="1.1" />
+          <path d="M10.2 18.0 V15.8 M12.2 19.4 Q14.2 18.8 15.4 20.0 M11.6 22.4 Q12.8 24.2 12.6 25.8 M8.2 19.4 Q6.4 18.8 5.4 20.0 M8.6 22.4 Q7.4 24.2 7.4 25.6" stroke-width="${fine}" />
+          <!-- Launch Streak -->
+          <path d="M15.4 26.8 Q16.6 21.8 17.4 16.0" stroke-width="${fine}" stroke-dasharray="1.2 1.8" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Bursting Sparks Rays -->
-        <line x1="16" y1="3" x2="16" y2="9" stroke="${c.primary}" stroke-width="2" stroke-linecap="round" />
-        <line x1="16" y1="23" x2="16" y2="29" stroke="${c.primary}" stroke-width="2" stroke-linecap="round" />
-        <line x1="3" y1="16" x2="9" y2="16" stroke="${c.secondary}" stroke-width="2" stroke-linecap="round" />
-        <line x1="23" y1="16" x2="29" y2="16" stroke="${c.secondary}" stroke-width="2" stroke-linecap="round" />
-        <line x1="6.8" y1="6.8" x2="11" y2="11" stroke="${c.accent}" stroke-width="2" stroke-linecap="round" />
-        <line x1="21" y1="21" x2="25.2" y2="25.2" stroke="${c.accent}" stroke-width="2" stroke-linecap="round" />
-        <line x1="25.2" y1="6.8" x2="21" y2="11" stroke="#A855F7" stroke-width="2" stroke-linecap="round" />
-        <line x1="11" y1="21" x2="6.8" y2="25.2" stroke="#A855F7" stroke-width="2" stroke-linecap="round" />
-        <!-- Star Dots -->
-        <circle cx="16" cy="16" r="3.2" fill="#FEF08A" />
-        <circle cx="16" cy="2" r="1.2" fill="${c.primary}" />
-        <circle cx="16" cy="30" r="1.2" fill="${c.primary}" />
-        <circle cx="2" cy="16" r="1.2" fill="${c.secondary}" />
-        <circle cx="30" cy="16" r="1.2" fill="${c.secondary}" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="4" width="24" height="24" rx="4" fill="${c.primary}" />
+          <g stroke="#FFFFFF" stroke-width="1.2" fill="none">
+            <path d="M17.8 12.6 V6.5 M17.8 12.6 Q22.0 8.5 24.8 9.2 M17.8 12.6 Q22.8 13.0 25.2 15.8 M17.8 12.6 Q21.0 17.2 21.0 20.2 M17.8 12.6 Q13.6 8.6 11.0 9.4 M17.8 12.6 Q12.6 13.8 11.2 16.0" />
+            <path d="M10.2 20.4 V15.8 M10.2 20.4 Q13.8 18.8 15.6 20.4 M10.2 20.4 Q12.6 23.8 12.4 26.0 M10.2 20.4 Q6.6 18.8 5.2 20.2 M10.2 20.4 Q7.6 23.8 7.4 25.8" />
+          </g>
+          <circle cx="17.8" cy="12.6" r="1.6" fill="#FFFFFF" />
+          <circle cx="10.2" cy="20.4" r="1.2" fill="#FFFFFF" />
+          <circle cx="7.5" cy="8.2" r="0.8" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const burstGold = isDuotone ? c.primary : '#FACC15';
+      const burstPink = isDuotone ? c.secondary : '#EC4899';
+      const burstCyan = isDuotone ? c.accent : '#38BDF8';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-fireworks-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <linearGradient id="wimoji-fireworks-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${isDuotone ? c.stroke : '#090D24'}" />
+            <stop offset="100%" stop-color="${isDuotone ? c.stroke : '#1E1B4B'}" />
+          </linearGradient>
+        </defs>
+
+        <g clip-path="url(#wimoji-fireworks-clip)">
+          <!-- Midnight Sky -->
+          <rect x="4" y="4" width="24" height="24" fill="url(#wimoji-fireworks-sky)" fill-opacity="${isDuotone ? '0.85' : '1'}" />
+
+          <!-- Distant Night Stars -->
+          <circle cx="7.5" cy="8.2" r="0.65" fill="#E2E8F0" opacity="0.7" />
+          <circle cx="24.5" cy="22.8" r="0.6" fill="#E2E8F0" opacity="0.6" />
+          <circle cx="24.8" cy="6.8" r="0.55" fill="#FDE68A" opacity="0.7" />
+
+          <!-- Subtle Ascending Shell Trail -->
+          <path d="M14.8 28.0 Q16.6 21.0 17.6 13.6" stroke="${burstGold}" stroke-width="0.9" stroke-dasharray="1.3 1.8" fill="none" opacity="0.55" />
+
+          <!-- Main Multi-Color Firework Burst -->
+          <circle cx="17.8" cy="12.6" r="5.4" fill="${burstPink}" opacity="0.14" />
+          <g fill="none" stroke-width="1.25">
+            <path d="M17.8 12.6 Q17.9 8.8 17.8 6.4" stroke="${burstGold}" />
+            <path d="M17.8 12.6 Q21.5 9.2 24.4 9.0" stroke="${burstPink}" />
+            <path d="M17.8 12.6 Q22.4 12.6 25.0 15.2" stroke="${burstGold}" />
+            <path d="M17.8 12.6 Q21.2 16.4 21.4 19.6" stroke="${burstPink}" />
+            <path d="M17.8 12.6 Q16.4 16.4 15.4 19.0" stroke="${burstGold}" />
+            <path d="M17.8 12.6 Q14.0 9.0 11.2 9.2" stroke="${burstPink}" />
+            <path d="M17.8 12.6 Q13.4 12.6 11.0 15.2" stroke="${burstGold}" />
+          </g>
+          <!-- Inner Shorter Rays -->
+          <g fill="none" stroke="#FEF08A" stroke-width="0.95" opacity="0.9">
+            <path d="M17.8 12.6 L19.8 9.2 M17.8 12.6 L21.4 11.6 M17.8 12.6 L20.6 15.4 M17.8 12.6 L15.0 15.2 M17.8 12.6 L14.4 11.2 M17.8 12.6 L15.8 9.2" />
+          </g>
+          <circle cx="17.8" cy="12.6" r="1.4" fill="#FFFFFF" />
+          <!-- Glowing Tips -->
+          <circle cx="17.8" cy="6.2" r="0.85" fill="#FEF08A" />
+          <circle cx="24.6" cy="9.0" r="0.85" fill="#F9A8D4" />
+          <circle cx="25.2" cy="15.3" r="0.85" fill="#FEF08A" />
+          <circle cx="21.4" cy="19.8" r="0.8" fill="#F9A8D4" />
+          <circle cx="11.0" cy="9.2" r="0.85" fill="#F9A8D4" />
+          <circle cx="10.8" cy="15.3" r="0.8" fill="#FEF08A" />
+
+          <!-- Secondary Electric-Cyan Firework Burst -->
+          <circle cx="10.2" cy="20.4" r="4.0" fill="${burstCyan}" opacity="0.16" />
+          <g fill="none" stroke="${burstCyan}" stroke-width="1.15">
+            <path d="M10.2 20.4 Q10.2 17.6 10.2 15.8" />
+            <path d="M10.2 20.4 Q13.2 18.8 15.2 19.8" />
+            <path d="M10.2 20.4 Q12.6 22.8 12.6 25.4" />
+            <path d="M10.2 20.4 Q7.2 18.8 5.4 19.8" />
+            <path d="M10.2 20.4 Q7.6 22.8 7.4 25.4" />
+          </g>
+          <circle cx="10.2" cy="20.4" r="1.15" fill="#FFFFFF" />
+          <circle cx="10.2" cy="15.6" r="0.7" fill="#BAE6FD" />
+          <circle cx="15.4" cy="19.8" r="0.7" fill="#BAE6FD" />
+          <circle cx="12.6" cy="25.6" r="0.7" fill="#BAE6FD" />
+          <circle cx="5.2" cy="19.8" r="0.7" fill="#BAE6FD" />
+          <circle cx="7.4" cy="25.6" r="0.7" fill="#BAE6FD" />
+        </g>
       </g>`;
     },
   },
@@ -454,35 +530,135 @@ export const celebrationIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['sparkler', 'celebration', 'firework', 'sparks', 'party', 'night', 'new year', 'glitter', '🎇'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#FBBF24', fillSecondary: '#94A3B8', stroke: '#D97706' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#FACC15',
+        fillSecondary: '#94A3B8',
+        fillAccent: '#EC4899',
+        stroke: '#1E293B',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" fill="none">
-          <line x1="8" y1="24" x2="16" y2="16" />
-          <circle cx="16" cy="16" r="2" />
-          <line x1="16" y1="6" x2="16" y2="12" />
-          <line x1="20" y1="8" x2="18" y2="13" />
-          <line x1="26" y1="16" x2="20" y2="16" />
-          <line x1="24" y1="20" x2="19" y2="18" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        const fine = Math.max(0.75, sw * 0.65);
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <clipPath id="wimoji-sparkler-outline-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <g clip-path="url(#wimoji-sparkler-outline-clip)">
+            <line x1="5.2" y1="26.8" x2="17.0" y2="15.0" />
+            <circle cx="17.4" cy="14.6" r="2.0" />
+            <path d="M17.4 6.6 V11.0 M17.4 18.2 V22.4 M9.6 14.6 H13.8 M21.0 14.6 H25.4 M12.2 9.4 L15.0 12.2 M19.8 17.0 L23.0 20.2 M23.0 9.0 L19.8 12.2" stroke-width="${fine}" />
+            <circle cx="17.4" cy="5.4" r="0.6" fill="${c.stroke}" stroke="none" />
+            <circle cx="26.4" cy="14.6" r="0.6" fill="${c.stroke}" stroke="none" />
+            <circle cx="24.2" cy="7.8" r="0.6" fill="${c.stroke}" stroke="none" />
+          </g>
+          <rect x="4" y="4" width="24" height="24" rx="4" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Wire Handle extending from bottom-left -->
-        <line x1="5" y1="27" x2="16" y2="16" stroke="${c.secondary}" stroke-width="2.2" stroke-linecap="round" />
-        <!-- Incandescent Spark Core -->
-        <circle cx="16" cy="16" r="2.5" fill="#FFFFFF" />
-        <circle cx="16" cy="16" r="4" fill="${c.primary}" opacity="0.4" />
-        <!-- Shooting Golden Spark Rays -->
-        <line x1="16" y1="5" x2="16" y2="11" stroke="${c.primary}" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="27" y1="16" x2="21" y2="16" stroke="${c.primary}" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="24" y1="8" x2="19" y2="13" stroke="${c.primary}" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="25" y1="23" x2="20" y2="19" stroke="${c.primary}" stroke-width="1.8" stroke-linecap="round" />
-        <line x1="11" y1="6" x2="14" y2="12" stroke="${c.primary}" stroke-width="1.8" stroke-linecap="round" />
-        <!-- Glowing Spark Points -->
-        <circle cx="16" cy="4" r="1" fill="#FEF08A" />
-        <circle cx="28" cy="16" r="1" fill="#FEF08A" />
-        <circle cx="25" cy="7" r="1" fill="#FEF08A" />
-        <circle cx="26" cy="24" r="1" fill="#FEF08A" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <clipPath id="wimoji-sparkler-sil-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <rect x="4" y="4" width="24" height="24" rx="4" fill="${c.primary}" />
+          <g clip-path="url(#wimoji-sparkler-sil-clip)">
+            <line x1="4.8" y1="27.2" x2="17.0" y2="15.0" stroke="#FFFFFF" stroke-width="2.0" />
+            <g stroke="#FFFFFF" stroke-width="1.35">
+              <line x1="17.4" y1="6.4" x2="17.4" y2="22.8" />
+              <line x1="9.2" y1="14.6" x2="25.6" y2="14.6" />
+              <line x1="12.0" y1="9.2" x2="22.8" y2="20.0" />
+              <line x1="23.2" y1="8.8" x2="19.0" y2="13.0" />
+            </g>
+            <circle cx="17.4" cy="14.6" r="2.6" fill="#FFFFFF" />
+            <circle cx="17.4" cy="5.2" r="0.7" fill="#FFFFFF" />
+            <circle cx="26.6" cy="14.6" r="0.7" fill="#FFFFFF" />
+            <circle cx="24.4" cy="7.6" r="0.7" fill="#FFFFFF" />
+          </g>
+        </g>`;
+      }
+
+      const emberOrange = isDuotone ? c.accent : '#F97316';
+      const sparkGold = isDuotone ? c.primary : '#FACC15';
+      const accentSpark = isDuotone ? c.accent : '#F472B6';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-sparkler-clip">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <linearGradient id="wimoji-sparkler-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${isDuotone ? c.stroke : '#090D24'}" />
+            <stop offset="100%" stop-color="${isDuotone ? c.stroke : '#1E1B4B'}" />
+          </linearGradient>
+          <radialGradient id="wimoji-sparkler-glow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="40%" stop-color="${sparkGold}" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="${emberOrange}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g clip-path="url(#wimoji-sparkler-clip)">
+          <!-- Midnight Sky Background -->
+          <rect x="4" y="4" width="24" height="24" fill="url(#wimoji-sparkler-sky)" fill-opacity="${isDuotone ? '0.88' : '1'}" />
+
+          <!-- Subtle Distant Night Stars -->
+          <circle cx="7.6" cy="8.2" r="0.6" fill="#E2E8F0" opacity="0.65" />
+          <circle cx="24.6" cy="24.0" r="0.55" fill="#E2E8F0" opacity="0.55" />
+          <circle cx="25.0" cy="6.4" r="0.5" fill="#FDE68A" opacity="0.65" />
+
+          <!-- Metallic Sparkler Wire Stick & Burn Coating -->
+          <line x1="4.6" y1="27.4" x2="17.2" y2="14.8" stroke="${isDuotone ? c.secondary : '#94A3B8'}" stroke-width="1.9" />
+          <line x1="11.6" y1="20.4" x2="17.2" y2="14.8" stroke="${isDuotone ? c.secondary : '#CBD5E1'}" stroke-width="2.7" />
+
+          <!-- Warm Luminous Corona -->
+          <circle cx="17.4" cy="14.6" r="7.8" fill="url(#wimoji-sparkler-glow)" />
+
+          <!-- Outer Long Glowing Ember Rays -->
+          <g stroke="${emberOrange}" stroke-width="1.35" fill="none">
+            <line x1="17.4" y1="6.4" x2="17.4" y2="11.2" />
+            <line x1="17.4" y1="18.0" x2="17.4" y2="22.8" />
+            <line x1="9.2" y1="14.6" x2="14.0" y2="14.6" />
+            <line x1="20.8" y1="14.6" x2="25.6" y2="14.6" />
+            <line x1="11.8" y1="9.0" x2="15.0" y2="12.2" />
+            <line x1="19.8" y1="17.0" x2="23.2" y2="20.4" />
+            <line x1="23.4" y1="8.6" x2="19.8" y2="12.2" />
+            <line x1="14.6" y1="7.2" x2="16.2" y2="11.4" />
+            <line x1="20.2" y1="7.2" x2="18.6" y2="11.4" />
+            <line x1="24.8" y1="11.8" x2="20.6" y2="13.4" />
+            <line x1="24.8" y1="17.4" x2="20.6" y2="15.8" />
+            <line x1="10.0" y1="11.8" x2="14.2" y2="13.4" />
+          </g>
+
+          <!-- Bright Golden Inner Rays -->
+          <g stroke="${sparkGold}" stroke-width="1.05" fill="none">
+            <line x1="17.4" y1="8.0" x2="17.4" y2="12.6" />
+            <line x1="17.4" y1="16.6" x2="17.4" y2="21.2" />
+            <line x1="10.8" y1="14.6" x2="15.4" y2="14.6" />
+            <line x1="19.4" y1="14.6" x2="24.0" y2="14.6" />
+            <line x1="12.8" y1="10.0" x2="15.8" y2="13.0" />
+            <line x1="19.0" y1="16.2" x2="22.0" y2="19.2" />
+            <line x1="22.2" y1="9.8" x2="19.0" y2="13.0" />
+          </g>
+
+          <!-- 4-Point Incandescent White-Gold Star Core -->
+          <path d="M17.4 11.2 L18.4 13.6 L20.8 14.6 L18.4 15.6 L17.4 18.0 L16.4 15.6 L14.0 14.6 L16.4 13.6 Z" fill="#FEF08A" />
+          <circle cx="17.4" cy="14.6" r="1.7" fill="#FFFFFF" />
+
+          <!-- Flying Detached Sparks & Hot Embers -->
+          <circle cx="17.4" cy="5.2" r="0.75" fill="#FEF08A" />
+          <circle cx="26.5" cy="14.6" r="0.75" fill="#FEF08A" />
+          <circle cx="24.4" cy="7.6" r="0.8" fill="${accentSpark}" />
+          <circle cx="24.2" cy="21.4" r="0.75" fill="${accentSpark}" />
+          <circle cx="10.6" cy="7.8" r="0.7" fill="${sparkGold}" />
+          <circle cx="8.0" cy="14.6" r="0.7" fill="${accentSpark}" />
+          <circle cx="25.6" cy="11.2" r="0.65" fill="#FDE047" />
+          <circle cx="14.0" cy="6.0" r="0.65" fill="#FDE047" />
+        </g>
       </g>`;
     },
   },
@@ -719,31 +895,177 @@ export const celebrationIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['japanese dolls', 'hinamatsuri', 'dolls', 'girls day', 'emperor', 'empress', 'japan', 'tradition', '🎎'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#38BDF8', fillSecondary: '#EC4899', fillAccent: '#FED7AA', stroke: '#0284C7' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#2563EB',
+        fillSecondary: '#EF4444',
+        fillAccent: '#FCD34D',
+        stroke: '#E65100',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Emperor doll (left) -->
-          <circle cx="11" cy="11" r="3.5" />
-          <path d="M6 25c0-5 2-8 5-8s5 3 5 8H6z" />
-          <!-- Empress doll (right) -->
-          <circle cx="21" cy="11" r="3.5" />
-          <path d="M16 25c0-5 2-8 5-8s5 3 5 8h-10z" />
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Shared geometry paths
+      const emperorRobe = 'M6.6 15.2 C5.1 17.6 3.7 20.5 3.6 23.5 L15.0 23.5 C14.9 20.5 13.5 17.6 12.0 15.2 Z';
+      const emperorHead = 'M6.2 11.8 A3.1 3.3 0 1 0 12.4 11.8 A3.1 3.3 0 1 0 6.2 11.8 Z';
+      const emperorHair = 'M6.2 11.5 C6.0 8.9 7.5 7.9 9.3 7.9 C11.1 7.9 12.6 8.9 12.4 11.5 C11.7 10.1 10.6 9.5 9.3 9.3 C8.0 9.5 6.9 10.1 6.2 11.5 Z';
+      const emperorCrownBase = 'M8.0 8.2 L8.0 6.7 C8.0 6.1 10.6 6.1 10.6 6.7 L10.6 8.2 Z';
+      const emperorEi = 'M9.3 6.5 L9.8 1.7 L11.2 2.0 L10.3 6.5 Z';
+      const emperorShaku = 'M7.4 15.7 L8.5 15.7 L8.3 20.2 L7.6 20.2 Z';
+
+      const empressHairBack = 'M18.2 12.6 C18.0 8.9 20.1 7.2 22.7 7.2 C25.3 7.2 27.4 8.9 27.2 12.6 C26.7 14.3 25.5 14.9 24.5 14.6 L20.9 14.6 C19.9 14.9 18.7 14.3 18.2 12.6 Z';
+      const empressRobe = 'M20.0 15.2 C18.5 17.6 17.1 20.5 17.0 23.5 L28.4 23.5 C28.3 20.5 26.9 17.6 25.4 15.2 Z';
+      const empressHead = 'M19.6 12.0 A3.1 3.3 0 1 0 25.8 12.0 A3.1 3.3 0 1 0 19.6 12.0 Z';
+      const empressHairFront = 'M19.7 11.4 C20.2 9.1 21.4 8.7 22.7 8.7 C24.0 8.7 25.2 9.1 25.7 11.4 C24.8 10.1 23.6 9.6 22.7 9.4 C21.8 9.6 20.6 10.1 19.7 11.4 Z';
+      const empressCrown = 'M20.8 7.5 L21.2 5.4 L22.1 6.7 L22.7 4.9 L23.3 6.7 L24.2 5.4 L24.6 7.5 Z';
+      const empressFan = 'M19.0 18.6 Q22.7 15.9 26.4 18.6 L22.7 20.9 Z';
+
+      if (isOutline) {
+        const sw = Math.max(0.95, opts.strokeWidth * 0.55);
+        const fine = Math.max(0.7, sw * 0.72);
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Dais & Tatami Mats -->
+          <rect x="2.0" y="24.5" width="28.0" height="3.0" rx="0.7" />
+          <rect x="1.6" y="27.5" width="28.8" height="2.2" rx="0.7" />
+          <rect x="3.8" y="23.4" width="11.0" height="1.6" rx="0.5" />
+          <rect x="17.2" y="23.4" width="11.0" height="1.6" rx="0.5" />
+          <!-- Emperor (Left) -->
+          <path d="${emperorRobe}" />
+          <path d="M7.5 15.2 L9.3 17.8 L11.1 15.2" stroke-width="${fine}" />
+          <path d="${emperorShaku}" stroke-width="${fine}" />
+          <circle cx="8.5" cy="19.3" r="0.95" stroke-width="${fine}" />
+          <circle cx="10.1" cy="19.3" r="0.95" stroke-width="${fine}" />
+          <path d="${emperorHead}" />
+          <path d="${emperorHair}" stroke-width="${fine}" />
+          <path d="${emperorCrownBase}" stroke-width="${fine}" />
+          <line x1="7.3" y1="7.4" x2="11.3" y2="7.4" stroke-width="${fine}" />
+          <path d="${emperorEi}" stroke-width="${fine}" />
+          <circle cx="8.1" cy="12.0" r="0.5" fill="${c.stroke}" stroke="none" />
+          <circle cx="10.5" cy="12.0" r="0.5" fill="${c.stroke}" stroke="none" />
+          <path d="M8.5 13.3 C9.0 13.8 9.6 13.8 10.1 13.3" stroke-width="${fine}" />
+          <!-- Empress (Right) -->
+          <path d="${empressRobe}" />
+          <path d="M20.9 15.2 L22.7 17.4 L24.5 15.2" stroke-width="${fine}" />
+          <path d="${empressFan}" stroke-width="${fine}" />
+          <path d="M22.7 20.6 L21.2 17.7 M22.7 20.6 L22.7 17.3 M22.7 20.6 L24.2 17.7" stroke-width="${fine * 0.75}" />
+          <circle cx="21.8" cy="20.5" r="0.9" stroke-width="${fine}" />
+          <circle cx="23.6" cy="20.5" r="0.9" stroke-width="${fine}" />
+          <path d="${empressHairBack}" />
+          <path d="${empressHead}" />
+          <path d="${empressHairFront}" stroke-width="${fine}" />
+          <path d="${empressCrown}" stroke-width="${fine}" />
+          <circle cx="21.5" cy="12.2" r="0.5" fill="${c.stroke}" stroke="none" />
+          <circle cx="23.9" cy="12.2" r="0.5" fill="${c.stroke}" stroke="none" />
+          <path d="M21.9 13.5 C22.4 14.0 23.0 14.0 23.5 13.5" stroke-width="${fine}" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Left Doll: Emperor (Blue Kimono) -->
-        <path d="M5.5 25c0-6 2.5-9 5.5-9s5.5 3 5.5 9h-11z" fill="${c.primary}" stroke="#0369A1" stroke-width="1" />
-        <!-- Emperor Head & Crown -->
-        <circle cx="11" cy="11.5" r="3.8" fill="${c.accent}" />
-        <path d="M7.5 11c0-2.5 1.5-4 3.5-4s3.5 1.5 3.5 4z" fill="#0F172A" />
-        <rect x="10.2" y="5" width="1.6" height="3" fill="#0F172A" />
-        <!-- Right Doll: Empress (Pink/Red Kimono) -->
-        <path d="M15.5 25c0-6 2.5-9 5.5-9s5.5 3 5.5 9h-11z" fill="${c.secondary}" stroke="#BE185D" stroke-width="1" />
-        <!-- Empress Head & Golden Headdress Tiara -->
-        <circle cx="21" cy="11.5" r="3.8" fill="${c.accent}" />
-        <path d="M17.5 11.5c0-2.5 1.5-4 3.5-4s3.5 1.5 3.5 4z" fill="#0F172A" />
-        <polygon points="21,5 23,8 19,8" fill="#FBBF24" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <!-- Red Platform & Lacquer Base -->
+          <rect x="1.8" y="24.6" width="28.4" height="4.8" rx="0.8" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <line x1="2.2" y1="27.2" x2="29.8" y2="27.2" stroke="#FFFFFF" stroke-width="0.9" />
+          <!-- Emperor -->
+          <path d="${emperorEi}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <path d="${emperorCrownBase}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <path d="${emperorRobe}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.1" />
+          <path d="${emperorHead}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.0" />
+          <path d="${emperorShaku}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <circle cx="8.1" cy="12.0" r="0.55" fill="#FFFFFF" />
+          <circle cx="10.5" cy="12.0" r="0.55" fill="#FFFFFF" />
+          <path d="M8.5 13.3 C9.0 13.8 9.6 13.8 10.1 13.3" fill="none" stroke="#FFFFFF" stroke-width="0.75" />
+          <!-- Empress -->
+          <path d="${empressCrown}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <path d="${empressHairBack}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.0" />
+          <path d="${empressRobe}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.1" />
+          <path d="${empressHead}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.0" />
+          <path d="${empressFan}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <circle cx="21.5" cy="12.2" r="0.55" fill="#FFFFFF" />
+          <circle cx="23.9" cy="12.2" r="0.55" fill="#FFFFFF" />
+          <path d="M21.9 13.5 C22.4 14.0 23.0 14.0 23.5 13.5" fill="none" stroke="#FFFFFF" stroke-width="0.75" />
+        </g>`;
+      }
+
+      // Color and Duotone palettes
+      const ink = '#37474F';
+      const outline = isDuotone ? c.stroke : '#E65100';
+      const baseBorder = isDuotone ? c.stroke : '#78350F';
+      const ribStroke = isDuotone ? c.stroke : '#D97706';
+
+      const carpetFill = isDuotone ? c.secondary : '#EF4444';
+      const lacquerFill = isDuotone ? c.primary : '#451A03';
+      const tatamiFill = isDuotone ? '#FFFFFF' : '#ECFDF5';
+      const goldTrim = isDuotone ? c.accent : '#FBBF24';
+
+      const empRobeFill = c.primary;
+      const empRobeTrim = isDuotone ? c.secondary : '#FB8C00';
+      const empSashFill = isDuotone ? c.accent : '#7C3AED';
+      const empressRobeFill = c.secondary;
+      const empressRobeTrim = isDuotone ? c.accent : '#FB923C';
+
+      const skinFill = '#FFFFFF';
+      const hairFill = isDuotone ? c.primary : '#1E293B';
+      const collarFill = isDuotone ? c.accent : '#FEF3C7';
+      const shakuFill = isDuotone ? c.accent : '#FDE68A';
+      const fanFill = isDuotone ? '#FFFFFF' : '#FFFBEB';
+      const fanPine = isDuotone ? c.primary : '#16A34A';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Red Dais Carpet & Lacquer Base (Hinadan) -->
+        <rect x="2.0" y="24.5" width="28.0" height="3.0" rx="0.7" fill="${carpetFill}" stroke="${outline}" stroke-width="0.95" />
+        <rect x="1.6" y="27.4" width="28.8" height="2.3" rx="0.7" fill="${lacquerFill}" stroke="${baseBorder}" stroke-width="0.9" />
+        <!-- Lacquer Gold Floral Medallions -->
+        <circle cx="6.5" cy="28.55" r="0.6" fill="${goldTrim}" />
+        <circle cx="16.0" cy="28.55" r="0.7" fill="${goldTrim}" />
+        <circle cx="25.5" cy="28.55" r="0.6" fill="${goldTrim}" />
+
+        <!-- Tatami Pedestal Mats under Dolls -->
+        <rect x="3.8" y="23.4" width="11.0" height="1.6" rx="0.45" fill="${tatamiFill}" stroke="${outline}" stroke-width="0.85" />
+        <rect x="17.2" y="23.4" width="11.0" height="1.6" rx="0.45" fill="${tatamiFill}" stroke="${outline}" stroke-width="0.85" />
+
+        <!-- LEFT DOLL: Emperor (Odairi-sama) -->
+        <path d="${emperorRobe}" fill="${empRobeFill}" stroke="${outline}" stroke-width="1.05" />
+        <!-- Layered Sleeve Border & Gold/Purple Court Sash -->
+        <path d="M5.7 18.0 L4.5 22.8 M12.9 18.0 L14.1 22.8" fill="none" stroke="${empRobeTrim}" stroke-width="0.95" />
+        <path d="M8.4 19.6 L10.2 19.6 L10.5 23.1 L8.1 23.1 Z" fill="${empSashFill}" stroke="${outline}" stroke-width="0.7" />
+        <path d="M7.4 15.1 L9.3 18.0 L11.2 15.1 Z" fill="${collarFill}" stroke="${outline}" stroke-width="0.8" />
+        <!-- Emperor Wooden Shaku Scepter & Hands -->
+        <path d="${emperorShaku}" fill="${shakuFill}" stroke="${outline}" stroke-width="0.85" />
+        <circle cx="8.4" cy="19.3" r="1.05" fill="${skinFill}" stroke="${outline}" stroke-width="0.9" />
+        <circle cx="10.2" cy="19.3" r="1.05" fill="${skinFill}" stroke="${outline}" stroke-width="0.9" />
+        <!-- Emperor Head, Hair & Kanmuri Crown -->
+        <path d="${emperorHead}" fill="${skinFill}" stroke="${outline}" stroke-width="1.05" />
+        <path d="${emperorHair}" fill="${hairFill}" stroke="${outline}" stroke-width="0.95" />
+        <path d="${emperorEi}" fill="${hairFill}" stroke="${outline}" stroke-width="0.85" />
+        <path d="${emperorCrownBase}" fill="${hairFill}" stroke="${outline}" stroke-width="0.85" />
+        <line x1="7.2" y1="7.4" x2="11.4" y2="7.4" stroke="${goldTrim}" stroke-width="0.85" />
+        <!-- Emperor Face (person-standing style) -->
+        <circle cx="8.1" cy="12.0" r="0.6" fill="${ink}" />
+        <circle cx="10.5" cy="12.0" r="0.6" fill="${ink}" />
+        <path d="M8.5 13.3 C9.0 13.85 9.6 13.85 10.1 13.3" fill="none" stroke="${ink}" stroke-width="0.75" />
+
+        <!-- RIGHT DOLL: Empress (Ohina-sama) -->
+        <path d="${empressRobe}" fill="${empressRobeFill}" stroke="${outline}" stroke-width="1.05" />
+        <!-- Layered Junihitoe Sleeve Trim & Flowing Orange Cords -->
+        <path d="M19.1 17.8 L17.9 22.8 M26.3 17.8 L27.5 22.8" fill="none" stroke="${empressRobeTrim}" stroke-width="0.95" />
+        <path d="M21.9 21.0 L21.7 23.2 M23.5 21.0 L23.7 23.2" fill="none" stroke="${goldTrim}" stroke-width="0.85" />
+        <path d="M20.8 15.1 L22.7 17.6 L24.6 15.1 Z" fill="${collarFill}" stroke="${outline}" stroke-width="0.8" />
+        <!-- Empress Open Folding Fan (Hiogi) & Hands -->
+        <path d="${empressFan}" fill="${fanFill}" stroke="${outline}" stroke-width="0.85" />
+        <path d="M22.7 20.4 L20.9 18.0 M22.7 20.4 L22.7 17.2 M22.7 20.4 L24.5 18.0" fill="none" stroke="${ribStroke}" stroke-width="0.5" />
+        <circle cx="22.7" cy="18.2" r="0.65" fill="${fanPine}" />
+        <circle cx="21.7" cy="20.5" r="0.95" fill="${skinFill}" stroke="${outline}" stroke-width="0.9" />
+        <circle cx="23.7" cy="20.5" r="0.95" fill="${skinFill}" stroke="${outline}" stroke-width="0.9" />
+        <!-- Empress Osuberakashi Hair Halo, Face & Golden Crown -->
+        <path d="${empressHairBack}" fill="${hairFill}" stroke="${outline}" stroke-width="1.0" />
+        <path d="${empressHead}" fill="${skinFill}" stroke="${outline}" stroke-width="1.05" />
+        <path d="${empressHairFront}" fill="${hairFill}" stroke="${outline}" stroke-width="0.9" />
+        <path d="${empressCrown}" fill="${goldTrim}" stroke="${outline}" stroke-width="0.85" />
+        <!-- Empress Face (person-standing style) -->
+        <circle cx="21.5" cy="12.2" r="0.6" fill="${ink}" />
+        <circle cx="23.9" cy="12.2" r="0.6" fill="${ink}" />
+        <path d="M21.9 13.5 C22.4 14.05 23.0 14.05 23.5 13.5" fill="none" stroke="${ink}" stroke-width="0.75" />
       </g>`;
     },
   },
@@ -822,34 +1144,250 @@ export const celebrationIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['moon viewing', 'tsukimi', 'harvest moon', 'dango', 'susuki', 'autumn', 'japanese', 'tradition', '🎑'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#1E293B', fillSecondary: '#FDE047', fillAccent: '#FFFFFF', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#0F172A',
+        fillSecondary: '#FDE047',
+        fillAccent: '#D97706',
+        stroke: '#0F172A',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="3" />
-          <circle cx="21" cy="11" r="5" />
-          <polygon points="7,27 19,27 17,21 9,21" />
-          <circle cx="11" cy="19" r="1.8" />
-          <circle cx="15" cy="19" r="1.8" />
-          <circle cx="13" cy="16" r="1.8" />
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const styleId = opts.style;
+
+      const horizonPath = 'M3.5 23.4 Q14.5 21.8 28.5 23.8 V28.5 H3.5 Z';
+      const sanboTopPath = 'M6.2 21.0 H16.2 L15.7 22.8 H6.7 Z';
+      const sanboBasePath = 'M8.0 22.8 H14.4 L15.1 27.6 H7.3 Z';
+      const sanboNotchPath = 'M10.1 27.0 V24.7 A1.1 1.1 0 0 1 12.3 24.7 V27.0 Z';
+      const plume1Path = 'M23.2 14.2 C23.6 11.7 21.9 9.4 18.0 8.2 C18.8 10.7 20.7 12.9 23.2 14.2 Z';
+      const plume2Path = 'M24.5 17.4 C24.7 15.2 22.8 13.7 19.4 13.6 C20.6 15.6 22.5 16.9 24.5 17.4 Z';
+      const leafLeftPath = 'M24.2 28.2 Q22.0 24.0 18.8 21.4 Q22.2 23.4 24.8 28.2 Z';
+      const leafMidPath = 'M24.8 28.2 Q23.2 24.8 20.6 23.4 Q23.4 24.5 25.2 28.2 Z';
+      const leafRightPath = 'M25.8 28.2 Q26.4 24.2 27.6 21.8 Q26.7 24.4 26.3 28.2 Z';
+
+      if (isOutline) {
+        const sw = opts.strokeWidth;
+        const fine = Math.max(0.7, sw * 0.55);
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <defs>
+            <clipPath id="wimoji-moonview-clip-outline">
+              <rect x="4" y="4" width="24" height="24" rx="4" />
+            </clipPath>
+            <mask id="wimoji-moonview-moon-mask-outline" maskUnits="userSpaceOnUse" x="4" y="4" width="24" height="24">
+              <rect x="4" y="4" width="24" height="24" fill="#FFFFFF" />
+              <path d="${plume1Path}" fill="#000000" stroke="#000000" stroke-width="${sw}" />
+              <path d="${plume2Path}" fill="#000000" stroke="#000000" stroke-width="${sw}" />
+            </mask>
+            <mask id="wimoji-moonview-dango-bot-mask" maskUnits="userSpaceOnUse" x="4" y="4" width="24" height="24">
+              <rect x="4" y="4" width="24" height="24" fill="#FFFFFF" />
+              <circle cx="9.8" cy="17.5" r="1.4" fill="#000000" stroke="#000000" stroke-width="${sw * 0.5}" />
+              <circle cx="12.6" cy="17.5" r="1.4" fill="#000000" stroke="#000000" stroke-width="${sw * 0.5}" />
+            </mask>
+            <mask id="wimoji-moonview-dango-mid-mask" maskUnits="userSpaceOnUse" x="4" y="4" width="24" height="24">
+              <rect x="4" y="4" width="24" height="24" fill="#FFFFFF" />
+              <circle cx="11.2" cy="15.35" r="1.4" fill="#000000" stroke="#000000" stroke-width="${sw * 0.5}" />
+            </mask>
+            <mask id="wimoji-moonview-horizon-mask" maskUnits="userSpaceOnUse" x="4" y="4" width="24" height="24">
+              <rect x="4" y="4" width="24" height="24" fill="#FFFFFF" />
+              <path d="${sanboBasePath}" fill="#000000" />
+              <path d="${leafLeftPath}" fill="#000000" />
+              <path d="${leafMidPath}" fill="#000000" />
+              <path d="${leafRightPath}" fill="#000000" />
+            </mask>
+          </defs>
+          <g clip-path="url(#wimoji-moonview-clip-outline)">
+            <!-- Twinkling Night Stars -->
+            <path d="M7.5 6.8 V8.4 M6.7 7.6 H8.3" stroke-width="${fine}" />
+            <circle cx="11.8" cy="6.4" r="0.5" fill="${c.stroke}" stroke="none" />
+            <circle cx="6.3" cy="11.4" r="0.45" fill="${c.stroke}" stroke="none" />
+            <circle cx="14.0" cy="8.6" r="0.45" fill="${c.stroke}" stroke="none" />
+
+            <!-- Harvest Full Moon (masked behind susuki plumes) -->
+            <g mask="url(#wimoji-moonview-moon-mask-outline)">
+              <circle cx="20.4" cy="10.2" r="4.5" />
+            </g>
+
+            <!-- Night Ground Horizon -->
+            <g mask="url(#wimoji-moonview-horizon-mask)">
+              <path d="M4.0 23.4 Q14.5 21.8 28.0 23.8" stroke-width="${fine}" />
+            </g>
+
+            <!-- Susuki Pampas Grass Stalks, Leaves & Plumes -->
+            <path d="M24.6 28.0 Q24.9 20.5 23.2 14.2" stroke-width="${fine}" />
+            <path d="M25.6 28.0 Q25.8 22.0 24.5 17.4" stroke-width="${fine}" />
+            <path d="${leafLeftPath}" stroke-width="${fine}" />
+            <path d="${leafMidPath}" stroke-width="${fine}" />
+            <path d="${leafRightPath}" stroke-width="${fine}" />
+            <path d="${plume1Path}" stroke-width="${fine}" />
+            <path d="M23.2 14.2 Q21.1 10.8 18.0 8.2" stroke-width="${fine}" />
+            <path d="${plume2Path}" stroke-width="${fine}" />
+            <path d="M24.5 17.4 Q22.3 15.0 19.4 13.6" stroke-width="${fine}" />
+
+            <!-- Wooden Sanbo Stand -->
+            <path d="${sanboTopPath}" />
+            <path d="${sanboBasePath}" />
+            <path d="${sanboNotchPath}" stroke-width="${fine}" />
+
+            <!-- Tsukimi Dango 3+2+1 Pyramid -->
+            <g mask="url(#wimoji-moonview-dango-bot-mask)" stroke-width="${Math.max(0.75, sw * 0.72)}">
+              <circle cx="8.4" cy="19.65" r="1.4" />
+              <circle cx="11.2" cy="19.65" r="1.4" />
+              <circle cx="14.0" cy="19.65" r="1.4" />
+            </g>
+            <g mask="url(#wimoji-moonview-dango-mid-mask)" stroke-width="${Math.max(0.75, sw * 0.72)}">
+              <circle cx="9.8" cy="17.5" r="1.4" />
+              <circle cx="12.6" cy="17.5" r="1.4" />
+            </g>
+            <circle cx="11.2" cy="15.35" r="1.4" stroke-width="${Math.max(0.75, sw * 0.72)}" />
+          </g>
+          <rect x="4" y="4" width="24" height="24" rx="4" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Night Sky Background Window Frame -->
-        <rect x="4" y="4" width="24" height="24" rx="3" fill="${c.primary}" stroke="#0F172A" stroke-width="1.2" />
-        <!-- Radiant Harvest Full Moon (Top Right) -->
-        <circle cx="21" cy="11" r="5.5" fill="${c.secondary}" />
-        <circle cx="20" cy="10" r="4.5" fill="#FEF08A" />
-        <!-- Japanese Pampas Grass (Susuki) reeds waving -->
-        <path d="M22 28c1-4 3-8 5-11" stroke="#A78BFA" stroke-width="1.2" stroke-linecap="round" />
-        <path d="M20 28c2-3 4-7 6-9" stroke="#A78BFA" stroke-width="1" stroke-linecap="round" />
-        <!-- Wooden Offering Stand (Sanbo) -->
-        <polygon points="7,27 19,27 17.5,21 8.5,21" fill="#D97706" stroke="#92400E" stroke-width="0.8" />
-        <rect x="11.5" y="23" width="3" height="3" rx="0.5" fill="#78350F" />
-        <!-- Pyramid of Tsukimi Dango Dumplings -->
-        <circle cx="10" cy="19" r="2.2" fill="${c.accent}" />
-        <circle cx="16" cy="19" r="2.2" fill="${c.accent}" />
-        <circle cx="13" cy="15.5" r="2.2" fill="${c.accent}" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="wimoji-moonview-clip-silhouette">
+              <rect x="4" y="4" width="24" height="24" rx="4" />
+            </clipPath>
+          </defs>
+          <rect x="4" y="4" width="24" height="24" rx="4" fill="${c.primary}" />
+          <g clip-path="url(#wimoji-moonview-clip-silhouette)">
+            <!-- Stars -->
+            <path d="M7.5 6.5 L7.8 7.3 L8.6 7.6 L7.8 7.9 L7.5 8.7 L7.2 7.9 L6.4 7.6 L7.2 7.3 Z" fill="#FFFFFF" />
+            <circle cx="11.8" cy="6.4" r="0.55" fill="#FFFFFF" />
+            <circle cx="6.3" cy="11.4" r="0.45" fill="#FFFFFF" />
+            <circle cx="14.0" cy="8.6" r="0.5" fill="#FFFFFF" />
+
+            <!-- Harvest Full Moon -->
+            <circle cx="20.4" cy="10.2" r="4.5" fill="#FFFFFF" />
+
+            <!-- Ground Horizon Accent -->
+            <path d="M4.0 23.4 Q14.5 21.8 28.0 23.8" fill="none" stroke="#FFFFFF" stroke-width="0.65" opacity="0.6" />
+
+            <!-- Susuki Pampas Grass Cutout -->
+            <path d="M24.6 28.0 Q24.9 20.5 23.2 14.2" fill="none" stroke="#FFFFFF" stroke-width="0.9" />
+            <path d="M25.6 28.0 Q25.8 22.0 24.5 17.4" fill="none" stroke="#FFFFFF" stroke-width="0.85" />
+            <path d="${leafLeftPath}" fill="#FFFFFF" />
+            <path d="${leafMidPath}" fill="#FFFFFF" />
+            <path d="${leafRightPath}" fill="#FFFFFF" />
+            <path d="${plume1Path}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.65" />
+            <path d="M23.2 14.2 Q21.1 10.8 18.0 8.2" fill="none" stroke="${c.primary}" stroke-width="0.55" />
+            <path d="${plume2Path}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.6" />
+            <path d="M24.5 17.4 Q22.3 15.0 19.4 13.6" fill="none" stroke="${c.primary}" stroke-width="0.5" />
+
+            <!-- Sanbo Stand -->
+            <path d="${sanboTopPath}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.55" />
+            <path d="${sanboBasePath}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.55" />
+            <path d="${sanboNotchPath}" fill="${c.primary}" />
+
+            <!-- Tsukimi Dango 3+2+1 Pyramid -->
+            <g fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.55">
+              <circle cx="8.4" cy="19.65" r="1.4" />
+              <circle cx="11.2" cy="19.65" r="1.4" />
+              <circle cx="14.0" cy="19.65" r="1.4" />
+              <circle cx="9.8" cy="17.5" r="1.4" />
+              <circle cx="12.6" cy="17.5" r="1.4" />
+              <circle cx="11.2" cy="15.35" r="1.4" />
+            </g>
+          </g>
+        </g>`;
+      }
+
+      const skyTop = isDuotone ? c.primary : '#090E1F';
+      const skyMid = isDuotone ? c.primary : '#1E1B4B';
+      const skyBot = isDuotone ? c.accent : '#1E3A8A';
+      const hillColor = isDuotone ? c.stroke : '#0F172A';
+      const hillRim = isDuotone ? c.accent : '#1E293B';
+      const moonFill = c.secondary;
+      const moonCrater = isDuotone ? c.accent : '#F59E0B';
+      const dangoFill = isDuotone ? '#FFFFFF' : '#FFFFFF';
+      const dangoShadow = isDuotone ? c.secondary : '#CBD5E1';
+      const dangoStroke = isDuotone ? c.stroke : '#64748B';
+      const sanboTopFill = isDuotone ? c.accent : '#F59E0B';
+      const sanboBaseFill = isDuotone ? c.primary : '#D97706';
+      const sanboStroke = isDuotone ? c.stroke : '#78350F';
+      const sanboNotchFill = isDuotone ? c.stroke : '#451A03';
+      const stalkColor = isDuotone ? c.stroke : '#65A30D';
+      const leafColor = isDuotone ? c.accent : '#22C55E';
+      const leafDark = isDuotone ? c.stroke : '#15803D';
+      const plumeFill = isDuotone ? c.secondary : '#FEF3C7';
+      const plumeEdge = isDuotone ? c.accent : '#D97706';
+
+      const renderDangoBall = (cx: number, cy: number) => `
+        <g>
+          <circle cx="${cx}" cy="${cy}" r="1.4" fill="${dangoFill}" />
+          <path d="M${cx - 0.9} ${cy + 0.95} A1.25 1.25 0 0 0 ${cx + 1.15} ${cy - 0.55} A1.4 1.4 0 0 1 ${cx - 0.9} ${cy + 0.95} Z" fill="${dangoShadow}" opacity="${isDuotone ? '0.45' : '0.85'}" />
+          <circle cx="${cx}" cy="${cy}" r="1.4" fill="none" stroke="${dangoStroke}" stroke-width="0.4" />
+        </g>`;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-moonview-clip-${styleId}">
+            <rect x="4" y="4" width="24" height="24" rx="4" />
+          </clipPath>
+          <linearGradient id="wimoji-moonview-sky-${styleId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${skyTop}" />
+            <stop offset="55%" stop-color="${skyMid}" />
+            <stop offset="100%" stop-color="${skyBot}" />
+          </linearGradient>
+        </defs>
+
+        <g clip-path="url(#wimoji-moonview-clip-${styleId})">
+          <!-- Midnight Harvest Sky -->
+          <rect x="4" y="4" width="24" height="24" fill="url(#wimoji-moonview-sky-${styleId})" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+
+          <!-- Subtle Night Stars -->
+          <path d="M7.5 6.5 L7.8 7.3 L8.6 7.6 L7.8 7.9 L7.5 8.7 L7.2 7.9 L6.4 7.6 L7.2 7.3 Z" fill="${moonFill}" opacity="0.9" />
+          <circle cx="11.8" cy="6.4" r="0.55" fill="${moonFill}" opacity="0.8" />
+          <circle cx="6.3" cy="11.4" r="0.45" fill="#FFFFFF" opacity="0.7" />
+          <circle cx="14.0" cy="8.6" r="0.45" fill="${moonFill}" opacity="0.75" />
+
+          <!-- Harvest Full Moon Halo & Disc -->
+          <circle cx="20.4" cy="10.2" r="6.5" fill="${moonFill}" opacity="${isDuotone ? '0.16' : '0.2'}" />
+          <circle cx="20.4" cy="10.2" r="4.5" fill="${moonFill}" />
+          <circle cx="18.7" cy="9.1" r="0.85" fill="${moonCrater}" opacity="${isDuotone ? '0.2' : '0.24'}" />
+          <circle cx="21.8" cy="11.5" r="1.05" fill="${moonCrater}" opacity="${isDuotone ? '0.18' : '0.22'}" />
+          <circle cx="20.7" cy="8.0" r="0.55" fill="${moonCrater}" opacity="${isDuotone ? '0.18' : '0.22'}" />
+
+          <!-- Foreground Dark Hillside -->
+          <path d="${horizonPath}" fill="${hillColor}" fill-opacity="${isDuotone ? '0.75' : '1'}" />
+          <path d="M3.5 23.4 Q14.5 21.8 28.5 23.8" fill="none" stroke="${hillRim}" stroke-width="0.6" opacity="0.65" />
+
+          <!-- Susuki (Japanese Pampas Grass) -->
+          <path d="M24.6 28.2 Q24.9 20.5 23.2 14.2" fill="none" stroke="${stalkColor}" stroke-width="0.95" />
+          <path d="M25.6 28.2 Q25.8 22.0 24.5 17.4" fill="none" stroke="${stalkColor}" stroke-width="0.85" />
+          <path d="${leafLeftPath}" fill="${leafColor}" />
+          <path d="${leafMidPath}" fill="${leafDark}" />
+          <path d="${leafRightPath}" fill="${leafColor}" />
+
+          <!-- Feathery Pampas Plumes -->
+          <g>
+            <path d="${plume1Path}" fill="${plumeFill}" stroke="${plumeEdge}" stroke-width="0.45" />
+            <path d="M23.2 14.2 Q21.1 10.8 18.0 8.2" fill="none" stroke="${plumeEdge}" stroke-width="0.55" />
+            <path d="M22.2 12.9 L21.1 10.6 M21.2 11.7 L19.8 9.6 M20.0 10.4 L18.9 8.9 M21.8 13.0 L20.0 11.9 M20.6 11.8 L19.1 10.8" fill="none" stroke="${plumeEdge}" stroke-width="0.4" opacity="0.85" />
+          </g>
+          <g>
+            <path d="${plume2Path}" fill="${plumeFill}" stroke="${plumeEdge}" stroke-width="0.42" />
+            <path d="M24.5 17.4 Q22.3 15.0 19.4 13.6" fill="none" stroke="${plumeEdge}" stroke-width="0.5" />
+            <path d="M23.5 16.4 L22.0 14.6 M22.3 15.4 L20.8 14.0 M23.0 16.7 L21.3 15.8 M21.7 15.7 L20.3 14.9" fill="none" stroke="${plumeEdge}" stroke-width="0.38" opacity="0.85" />
+          </g>
+
+          <!-- Wooden Sanbo Offering Stand -->
+          <path d="${sanboBasePath}" fill="${sanboBaseFill}" stroke="${sanboStroke}" stroke-width="0.55" />
+          <path d="${sanboNotchPath}" fill="${sanboNotchFill}" />
+          <path d="${sanboTopPath}" fill="${sanboTopFill}" stroke="${sanboStroke}" stroke-width="0.55" />
+          <line x1="6.7" y1="21.45" x2="15.7" y2="21.45" stroke="#FEF3C7" stroke-width="0.45" opacity="0.65" />
+
+          <!-- Tsukimi Dango 3+2+1 Pyramid -->
+          ${renderDangoBall(8.4, 19.65)}
+          ${renderDangoBall(11.2, 19.65)}
+          ${renderDangoBall(14.0, 19.65)}
+          ${renderDangoBall(9.8, 17.5)}
+          ${renderDangoBall(12.6, 17.5)}
+          ${renderDangoBall(11.2, 15.35)}
+        </g>
       </g>`;
     },
   },

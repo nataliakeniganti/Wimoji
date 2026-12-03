@@ -643,33 +643,122 @@ export const sportsRacingIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['racing car', 'racecar', 'f1', 'formula 1', 'grand prix', 'speed', 'motorsport', 'fast', 'auto', '🏎'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#0F172A', stroke: '#B91C1C' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#EF4444',
+        fillSecondary: '#0F172A',
+        fillAccent: '#FACC15',
+        stroke: '#991B1B',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Wheels -->
-          <circle cx="8" cy="21" r="4" />
-          <circle cx="24" cy="21" r="4" />
-          <!-- Car Silhouette -->
-          <path d="M3 21h2l2-4 9-2 5 2 4 4h3" />
-          <!-- Rear wing spoiler -->
-          <rect x="2" y="13" width="5" height="2" />
-          <line x1="4" y1="15" x2="4" y2="21" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Left-facing Formula-1 open-wheel racing car
+      const chassisPath =
+        'M3.2 19.8 C5.0 18.2 8.2 16.8 12.6 15.8 L16.6 15.8 L17.3 12.1 C17.5 11.6 18.1 11.4 18.9 11.4 H20.4 C21.0 11.4 21.5 11.9 22.0 12.7 L24.6 16.0 L27.4 16.9 V20.9 H4.2 C3.4 20.9 2.9 20.3 3.2 19.8 Z';
+      const frontWingPath =
+        'M2.2 20.5 C2.2 19.6 3.0 19.0 4.4 18.9 H6.8 V21.2 H2.8 C2.4 21.2 2.2 20.9 2.2 20.5 Z';
+      const rearWingPath = 'M24.6 11.4 L29.5 10.6 L28.9 13.7 L24.8 13.5 Z';
+      const rearPylonPath = 'M25.6 16.4 L26.5 13.5 H27.8 L27.0 16.8 Z';
+      const stripePath = 'M11.6 18.4 H20.2 L19.4 19.5 H11.0 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <mask id="wimoji-racecar-outline-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+            <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+            <circle cx="8.4" cy="20.6" r="3.4" fill="#000000" />
+            <circle cx="23.6" cy="20.4" r="3.6" fill="#000000" />
+          </mask>
+          <g mask="url(#wimoji-racecar-outline-mask)">
+            <path d="${chassisPath}" />
+            <path d="${frontWingPath}" stroke-width="${fine}" />
+          </g>
+          <!-- Rear Wing & Pylon -->
+          <path d="${rearWingPath}" />
+          <line x1="26.6" y1="13.6" x2="26.2" y2="16.4" stroke-width="${fine}" />
+          <!-- Driver Helmet -->
+          <circle cx="14.7" cy="14.0" r="1.9" stroke-width="${fine}" />
+          <!-- Sidepod Stripe -->
+          <line x1="12.2" y1="18.5" x2="19.2" y2="18.5" stroke-width="${fine}" />
+          <!-- Front & Rear Open Wheels -->
+          <circle cx="8.4" cy="20.6" r="3.3" />
+          <circle cx="8.4" cy="20.6" r="1.3" stroke-width="${fine}" />
+          <circle cx="23.6" cy="20.4" r="3.5" />
+          <circle cx="23.6" cy="20.4" r="1.4" stroke-width="${fine}" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Front & Rear Racing Tires (Black slick rubber) -->
-        <circle cx="7.5" cy="21.5" r="4.5" fill="${c.secondary}" stroke="#334155" stroke-width="1.2" />
-        <circle cx="7.5" cy="21.5" r="2" fill="#FBBF24" />
-        <circle cx="24.5" cy="21.5" r="4.5" fill="${c.secondary}" stroke="#334155" stroke-width="1.2" />
-        <circle cx="24.5" cy="21.5" r="2" fill="#FBBF24" />
-        <!-- Aerodynamic Cockpit & Body Chassis (Red) -->
-        <path d="M3 21.5h3l2-4.5h8l5 2 4.5 2.5h3.5v2H3v-2z" fill="${c.primary}" stroke="#991B1B" stroke-width="1" />
-        <!-- Driver Helmet in Cockpit -->
-        <circle cx="15.5" cy="15" r="2.2" fill="#FEF08A" stroke="#D97706" stroke-width="0.6" />
-        <!-- Rear Wing Downforce Spoiler -->
-        <rect x="2" y="12" width="6" height="2.5" rx="0.5" fill="${c.primary}" stroke="#991B1B" stroke-width="0.8" />
-        <line x1="4.5" y1="14.5" x2="4.5" y2="21.5" stroke="#0F172A" stroke-width="1.5" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${rearPylonPath}" fill="${c.primary}" />
+          <path d="${rearWingPath}" fill="${c.primary}" />
+          <path d="${chassisPath}" fill="${c.primary}" />
+          <path d="${frontWingPath}" fill="${c.primary}" />
+          <!-- Driver Helmet Cutout -->
+          <circle cx="14.7" cy="14.0" r="2.0" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <path d="M12.9 13.7 Q13.8 13.4 14.5 14.0 L14.2 14.7 Q13.3 14.7 12.8 14.2 Z" fill="#FFFFFF" />
+          <!-- Sidepod Accent Cutout -->
+          <path d="${stripePath}" fill="#FFFFFF" opacity="0.85" />
+          <!-- Open-Wheel Slick Tires -->
+          <circle cx="8.4" cy="20.6" r="3.3" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.0" />
+          <circle cx="8.4" cy="20.6" r="1.35" fill="#FFFFFF" />
+          <circle cx="23.6" cy="20.4" r="3.5" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.0" />
+          <circle cx="23.6" cy="20.4" r="1.45" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const bodyCol = c.primary;
+      const darkTrim = isDuotone ? c.secondary : '#1E293B';
+      const helmetCol = isDuotone ? c.secondary : c.accent;
+      const deepStroke = isDuotone ? c.stroke : '#991B1B';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="wimoji-racecar-clip-${opts.style}">
+            <path d="${chassisPath}" />
+          </clipPath>
+        </defs>
+
+        <!-- Rear Wing Pylon & Downforce Spoiler -->
+        <path d="${rearPylonPath}" fill="${darkTrim}" stroke="#0F172A" stroke-width="0.6" />
+        <path d="${rearWingPath}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${deepStroke}" stroke-width="0.85" />
+        <path d="M26.8 11.1 L29.5 10.6 L28.9 13.7 L26.5 13.6 Z" fill="${darkTrim}" opacity="0.9" />
+
+        <!-- Driver Racing Helmet & Visor -->
+        <circle cx="14.7" cy="14.0" r="2.0" fill="${helmetCol}" stroke="#0F172A" stroke-width="0.7" />
+        <path d="M12.9 13.6 Q13.8 13.3 14.6 13.9 L14.3 14.7 Q13.3 14.7 12.8 14.2 Z" fill="#0F172A" />
+
+        <!-- Aerodynamic F1 Chassis & Sidepod -->
+        <path d="${chassisPath}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#wimoji-racecar-clip-${opts.style})">
+          <!-- Carbon-Fiber Undertray Floor -->
+          <rect x="3.0" y="19.9" width="24.5" height="1.4" fill="${darkTrim}" />
+          <!-- Top Nose & Airbox Highlight -->
+          <path d="M4.2 19.2 C6.8 17.5 10.0 16.4 13.0 16.0" stroke="#FCA5A5" stroke-width="0.85" fill="none" opacity="0.7" />
+          <!-- Airbox Intake Scoop -->
+          <path d="M17.2 12.1 L18.4 12.0 L18.2 13.5 L17.0 13.5 Z" fill="#0F172A" />
+          <!-- Racing Stripe -->
+          <path d="${stripePath}" fill="#FFFFFF" opacity="0.92" />
+        </g>
+        <path d="${chassisPath}" fill="none" stroke="${deepStroke}" stroke-width="0.9" />
+
+        <!-- Front Aerodynamic Nose Wing -->
+        <path d="${frontWingPath}" fill="${darkTrim}" stroke="#0F172A" stroke-width="0.7" />
+        <path d="M3.2 19.1 H6.6 V19.9 H2.8 Z" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+
+        <!-- Front & Rear Open-Wheel Slick Racing Tires -->
+        <circle cx="8.4" cy="20.6" r="3.3" fill="#1E293B" stroke="#0F172A" stroke-width="0.75" />
+        <circle cx="8.4" cy="20.6" r="2.2" fill="none" stroke="#334155" stroke-width="0.55" />
+        <circle cx="8.4" cy="20.6" r="1.45" fill="#E2E8F0" />
+        <circle cx="8.4" cy="20.6" r="0.6" fill="#475569" />
+
+        <circle cx="23.6" cy="20.4" r="3.5" fill="#1E293B" stroke="#0F172A" stroke-width="0.75" />
+        <circle cx="23.6" cy="20.4" r="2.35" fill="none" stroke="#334155" stroke-width="0.55" />
+        <circle cx="23.6" cy="20.4" r="1.55" fill="#E2E8F0" />
+        <circle cx="23.6" cy="20.4" r="0.65" fill="#475569" />
       </g>`;
     },
   },

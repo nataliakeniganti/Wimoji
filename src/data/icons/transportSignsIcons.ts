@@ -213,35 +213,23 @@ export const transportSignsIcons: WimojiIconDef[] = [
     category: 'warnings',
     tags: ['litter in bin', 'trash', 'recycle', 'garbage', 'waste', 'clean', 'tidy', 'public', '🚮'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1E293B' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <!-- Person Disposing Trash -->
-          <circle cx="11" cy="9" r="2" />
-          <path d="M11 11v6l3 6" />
-          <path d="M11 17l-3 6" />
-          <path d="M11 13l4-1 3 3" />
-          <!-- Trash Bits -->
-          <circle cx="19" cy="17" r="0.8" />
-          <!-- Bin Receptacle -->
-          <path d="M17 19h7l-1 7h-5z" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <!-- Blue Square Badge -->
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- White Stick Figure Person & Bin -->
-        <g stroke="${c.secondary}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="11" cy="9" r="2" fill="${c.secondary}" stroke="none" />
-          <path d="M11 11.5v5.5l3 6" />
-          <path d="M11 17l-3 6" />
-          <path d="M11 13.5l4-1 3.5 3" />
-          <!-- Trash Can Bin -->
-          <path d="M17.5 19h6l-1 7.5h-4z" fill="${c.secondary}" stroke="none" />
-          <circle cx="19" cy="17" r="1" fill="${c.secondary}" stroke="none" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <circle cx="11" cy="8.6" r="${o ? 1.6 : 1.9}" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 1.9}" fill="none">
+          <path d="M11 12.4v5.1l2.8 6.8" />
+          <path d="M11 17.5l-2.8 6.8" />
+          <path d="M11 13.7l3.6-0.9 2.6 1.7" />
         </g>
+        <rect x="19.9" y="15.4" width="2" height="2" rx="0.35" transform="rotate(25 20.9 16.4)" fill="${ink}" stroke="none" />
+        ${o
+          ? `<path d="M18.1 19.6h5.8l-0.8 4.8h-4.2z" fill="none" stroke="${ink}" stroke-width="${sw}" />`
+          : `<path d="M17.9 19.3h6.2l-1 6h-4.2z" fill="${ink}" stroke="none" />`}
       </g>`;
     },
   },
@@ -293,30 +281,21 @@ export const transportSignsIcons: WimojiIconDef[] = [
     category: 'warnings',
     tags: ['potable water', 'drinking water', 'tap', 'faucet', 'fresh', 'glass', 'drink', '🚰'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', fillAccent: '#38BDF8', stroke: '#1E293B' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', fillAccent: '#BAE6FD', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const drop = 'M19 16.4c0 0-1.3 1.8-1.3 2.7a1.3 1.3 0 0 0 2.6 0c0-.9-1.3-2.7-1.3-2.7z';
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <!-- Faucet -->
-          <path d="M8 11h8a3 3 0 0 1 3 3v1.5" />
-          <path d="M10 7.5h5M12.5 7.5V11" />
-          <!-- Droplet -->
-          <path d="${drop}" />
-          <!-- Drinking glass -->
-          <polygon points="15,22 23,22 21.8,26.8 16.2,26.8" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      const waterCol = o ? 'none' : (opts.style === 'silhouette' ? '#FFFFFF' : c.accent);
+      const drop = 'M19.5 15.5c0 0-1.4 1.8-1.4 2.7a1.4 1.4 0 0 0 2.8 0c0-.9-1.4-2.7-1.4-2.7z';
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- Faucet -->
-        <path d="M8 11h8a3 3 0 0 1 3 3v1.5M10 7.5h5M12.5 7.5V11" stroke="${c.secondary}" stroke-width="2" fill="none" />
-        <!-- Droplet -->
-        <path d="${drop}" fill="${c.accent}" />
-        <!-- Drinking glass with water -->
-        <polygon points="16,24.2 22,24.2 21.5,26.2 16.5,26.2" fill="${c.accent}" stroke="none" />
-        <polygon points="15,22 23,22 21.8,26.8 16.2,26.8" fill="none" stroke="${c.secondary}" stroke-width="1.6" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M7.5 10.2h9a3 3 0 0 1 3 3M10 6.9h5M12.5 6.9v3.3" stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none" />
+        <path d="${drop}" fill="${waterCol}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.min(sw, 1.4) : 0}" />
+        ${o
+          ? `<line x1="15.8" y1="23.9" x2="23.2" y2="23.9" stroke="${ink}" stroke-width="${Math.min(sw, 1.4)}" />`
+          : `<polygon points="15.6,23.9 23.4,23.9 22.8,26.4 16.2,26.4" fill="${waterCol}" stroke="none" />`}
+        <polygon points="15,21.4 24,21.4 22.8,26.4 16.2,26.4" fill="none" stroke="${ink}" stroke-width="${o ? sw : 1.7}" />
       </g>`;
     },
   },
@@ -478,19 +457,18 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <circle cx="16" cy="9" r="2.2" />
-          <path d="M12 13h8v6h-2v6h-4v-6h-2z" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <!-- Blue Square Badge -->
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- White Male Stick Figure Silhouette -->
-        <circle cx="16" cy="8.5" r="2.5" fill="${c.secondary}" />
-        <path d="M12.5 12.5h7c0.8 0 1.5 0.7 1.5 1.5v4.5c0 0.6-0.4 1-1 1h-1v5.5c0 0.6-0.4 1-1 1h-2c-0.6 0-1-0.4-1-1V19.5h-1c-0.6 0-1-0.4-1-1V14c0-0.8 0.7-1.5 1.5-1.5z" fill="${c.secondary}" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <circle cx="16" cy="9" r="2.2" />
+              <path d="M12 13h8v6h-2v6h-4v-6h-2z" />
+            </g>`
+          : `<circle cx="16" cy="8.5" r="2.5" fill="${ink}" />
+            <path d="M12.5 12.5h7c0.8 0 1.5 0.7 1.5 1.5v4.5c0 0.6-0.4 1-1 1h-1v5.5c0 0.6-0.4 1-1 1h-2c-0.6 0-1-0.4-1-1V19.5h-1c-0.6 0-1-0.4-1-1V14c0-0.8 0.7-1.5 1.5-1.5z" fill="${ink}" />`}
       </g>`;
     },
   },
@@ -504,23 +482,22 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#DB2777', fillSecondary: '#F8FAFC', stroke: '#9D174D' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <circle cx="16" cy="9" r="2.2" />
-          <polygon points="14,13 18,13 21,21 11,21" />
-          <line x1="14" y1="21" x2="14" y2="26" />
-          <line x1="18" y1="21" x2="18" y2="26" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <!-- Pink/Purple Square Badge -->
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- White Female Dress Silhouette -->
-        <circle cx="16" cy="8.5" r="2.5" fill="${c.secondary}" />
-        <path d="M14 12.5h4c0.8 0 1.4 0.5 1.6 1.2l2.2 7c0.2 0.8-0.4 1.5-1.2 1.5H11.4c-0.8 0-1.4-0.7-1.2-1.5l2.2-7c0.2-0.7 0.8-1.2 1.6-1.2z" fill="${c.secondary}" />
-        <rect x="13.2" y="22.2" width="2" height="4" rx="0.5" fill="${c.secondary}" />
-        <rect x="16.8" y="22.2" width="2" height="4" rx="0.5" fill="${c.secondary}" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <circle cx="16" cy="9" r="2.2" />
+              <polygon points="14,13 18,13 21,21 11,21" />
+              <line x1="14" y1="21" x2="14" y2="26" />
+              <line x1="18" y1="21" x2="18" y2="26" />
+            </g>`
+          : `<circle cx="16" cy="8.5" r="2.5" fill="${ink}" />
+            <path d="M14 12.5h4c0.8 0 1.4 0.5 1.6 1.2l2.2 7c0.2 0.8-0.4 1.5-1.2 1.5H11.4c-0.8 0-1.4-0.7-1.2-1.5l2.2-7c0.2-0.7 0.8-1.2 1.6-1.2z" fill="${ink}" />
+            <rect x="13.2" y="22.2" width="2" height="4" rx="0.5" fill="${ink}" />
+            <rect x="16.8" y="22.2" width="2" height="4" rx="0.5" fill="${ink}" />`}
       </g>`;
     },
   },
@@ -534,33 +511,28 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <!-- Male Figure -->
-          <circle cx="10" cy="8" r="1.8" />
-          <path d="M7 12h6v5h-1.5v6h-3v-6H7z" />
-          <!-- Divider -->
-          <line x1="16" y1="6" x2="16" y2="26" />
-          <!-- Female Figure -->
-          <circle cx="22" cy="8" r="1.8" />
-          <polygon points="20.5,12 23.5,12 25.5,19 18.5,19" />
-          <line x1="20.5" y1="19" x2="20.5" y2="23" />
-          <line x1="23.5" y1="19" x2="23.5" y2="23" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- Divider Line -->
-        <line x1="16" y1="6" x2="16" y2="26" stroke="${c.secondary}" stroke-width="1" stroke-linecap="round" opacity="0.6" />
-        <!-- Male Figure on Left -->
-        <circle cx="10" cy="8.5" r="1.8" fill="${c.secondary}" />
-        <path d="M7.5 12h5c0.5 0 1 0.5 1 1v4h-1v5.5h-1.8V17h-1.4v5.5H7.5V13c0-0.5 0.5-1 1-1z" fill="${c.secondary}" />
-        <!-- Female Figure on Right -->
-        <circle cx="22" cy="8.5" r="1.8" fill="${c.secondary}" />
-        <polygon points="20.5,12 23.5,12 25.5,19 18.5,19" fill="${c.secondary}" />
-        <rect x="19.8" y="19" width="1.5" height="3.5" rx="0.3" fill="${c.secondary}" />
-        <rect x="22.7" y="19" width="1.5" height="3.5" rx="0.3" fill="${c.secondary}" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <circle cx="10" cy="8" r="1.8" />
+              <path d="M7 12h6v5h-1.5v6h-3v-6H7z" />
+              <line x1="16" y1="6" x2="16" y2="26" />
+              <circle cx="22" cy="8" r="1.8" />
+              <polygon points="20.5,12 23.5,12 25.5,19 18.5,19" />
+              <line x1="20.5" y1="19" x2="20.5" y2="23" />
+              <line x1="23.5" y1="19" x2="23.5" y2="23" />
+            </g>`
+          : `<line x1="16" y1="6" x2="16" y2="26" stroke="${ink}" stroke-width="1" opacity="0.6" />
+            <circle cx="10" cy="8.5" r="1.8" fill="${ink}" />
+            <path d="M7.5 12h5c0.5 0 1 0.5 1 1v4h-1v5.5h-1.8V17h-1.4v5.5H7.5V13c0-0.5 0.5-1 1-1z" fill="${ink}" />
+            <circle cx="22" cy="8.5" r="1.8" fill="${ink}" />
+            <polygon points="20.5,12 23.5,12 25.5,19 18.5,19" fill="${ink}" />
+            <rect x="19.8" y="19" width="1.5" height="3.5" rx="0.3" fill="${ink}" />
+            <rect x="22.7" y="19" width="1.5" height="3.5" rx="0.3" fill="${ink}" />`}
       </g>`;
     },
   },
@@ -574,23 +546,23 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <circle cx="12" cy="11" r="2.5" />
-          <path d="M14 13l4 3 4-2" />
-          <path d="M18 16v5l-3 3" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- Crawling Infant Silhouette -->
-        <g stroke="${c.secondary}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="11.5" cy="11" r="2.8" fill="${c.secondary}" stroke="none" />
-          <path d="M13.5 13.5l4 3.5 4-2" />
-          <path d="M17.5 17v4.5l-3.5 2.5" />
-          <path d="M14 15l2 3" />
-        </g>
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <circle cx="12" cy="11" r="2.5" />
+              <path d="M14 13l4 3 4-2" />
+              <path d="M18 16v5l-3 3" />
+            </g>`
+          : `<g stroke="${ink}" stroke-width="2.2" fill="none">
+              <circle cx="11.5" cy="11" r="2.8" fill="${ink}" stroke="none" />
+              <path d="M13.5 13.5l4 3.5 4-2" />
+              <path d="M17.5 17v4.5l-3.5 2.5" />
+              <path d="M14 15l2 3" />
+            </g>`}
       </g>`;
     },
   },
@@ -640,9 +612,12 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${opts.style === 'outline' ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 0}" />
-        <text x="16" y="20.5" text-anchor="middle" fill="${opts.style === 'outline' ? c.stroke : '#FFFFFF'}" font-family="sans-serif" font-weight="bold" font-size="11.5">WC</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="20.5" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="11.5">WC</text>
       </g>`;
     },
   },
@@ -768,11 +743,14 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       const glyph = 'M16.8 25C16.8 24.9 18.6 22.9 20.7 20.4L24.5 16L24.5 20.4L24.5 24.7L24.4 24.9L24.2 25.1L20.5 25.1C17.4 25.1 16.8 25.1 16.8 25ZM15.4 21.5L15.4 18.6L11.9 18.5L8.4 18.5L8.1 18.3C7.3 17.7 7.4 16.7 8.2 16.1L8.4 16L15.5 16L22.6 16L22.4 16.2C22.3 16.3 20.7 18.1 18.9 20.3C17.1 22.4 15.6 24.2 15.5 24.3C15.4 24.4 15.4 24 15.4 21.5ZM19 15.1C17.5 14.6 16.5 13.1 16.7 11.7L16.8 11.3L20 11.3L23.2 11.3L23.2 11.7C23.5 13.9 21.1 15.9 19 15.1ZM7.7 14.4L7.6 14.2L7.6 11.3L7.6 8.4L7.7 8.3C8 8 12.3 8 12.6 8.3C12.7 8.5 12.7 8.5 12.7 11.4L12.7 14.2L12.5 14.4L12.4 14.6L10.1 14.6L7.9 14.6L7.7 14.4ZM10.8 11.8C11.3 11.6 11.5 10.9 11.4 10.4C11.1 9.4 9.9 9.1 9.2 9.8C8.2 10.8 9.5 12.5 10.8 11.8ZM14.2 10.6C13.8 10.3 14.2 10 15.5 9.4L16.7 8.9L16.7 8.1C16.7 6.9 16.8 6.8 18.8 7.3C20.9 7.8 22.5 8.1 23.7 8.1C24.5 8.1 24.5 8.2 24.5 9.4C24.5 10.3 24.5 10.3 24.3 10.5L24.1 10.7L19.2 10.7C15.5 10.7 14.2 10.7 14.2 10.6Z';
-      if (opts.style === 'outline') {
-        return `${badge}<rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" /><path d="${glyph}" fill="${c.stroke}" fill-rule="evenodd" />`;
-      }
-      return `${badge}<rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" /><path d="${glyph}" fill="${c.secondary}" fill-rule="evenodd" />`;
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="${glyph}" fill="${ink}" fill-rule="evenodd" />
+      </g>`;
     },
   },
   {
@@ -785,18 +763,14 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       const glyph = 'M47.00 230.88C38.84 227.63 36.00 221.74 36.00 208.05L36.00 197.00L27.75 196.94C11.27 196.82 6.28 194.87 2.25 186.98C-1.17 180.29 -1.28 106.27 2.12 99.25C5.90 91.44 10.24 89.50 23.92 89.50L35.50 89.50L35.76 143.25L36.02 197.00L89.61 197.00L143.21 197.00L142.85 208.75C142.43 222.62 140.75 226.49 133.65 229.93C129.53 231.92 127.85 232.00 89.43 231.94C65.48 231.90 48.50 231.48 47.00 230.88ZM161.00 214.50L161.00 197.00L205.50 197.00L250.00 197.00L250.00 214.50L250.00 232.00L205.50 232.00L161.00 232.00L161.00 214.50ZM172.00 178.41C172.00 178.09 187.99 157.84 207.54 133.41C242.07 90.27 243.18 89.00 246.54 89.00L250.00 89.00L250.00 134.00L250.00 179.00L211.00 179.00C189.55 179.00 172.00 178.74 172.00 178.41ZM97.30 173.04C92.62 170.19 90.61 166.54 90.69 161.05C90.79 154.44 91.02 154.10 115.35 124.51C136.59 98.68 141.36 93.93 149.00 90.96C153.08 89.37 221.47 88.21 220.86 89.74C220.66 90.23 207.22 106.98 191.00 126.98L161.50 163.34L161.00 137.10L160.50 110.85L139.50 137.67C127.95 152.42 116.96 166.20 115.08 168.31C108.95 175.15 103.25 176.67 97.30 173.04ZM194.51 68.98C184.00 63.60 178.60 54.56 179.17 43.30L179.54 36.00L170.27 36.00C165.17 36.00 161.00 35.78 161.00 35.51C161.00 35.24 163.74 31.17 167.08 26.47L173.16 17.92L168.33 10.94C165.67 7.10 162.88 3.07 162.13 1.98C160.77 0.02 161.09 -0.00 196.38 -0.00L232.00 0.00L231.99 24.25C231.99 50.75 231.53 53.84 226.68 60.20C219.20 70.00 204.39 74.04 194.51 68.98Z';
       const place = 'translate(7 7.65) scale(0.0723)';
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" />
-          <path transform="${place}" d="${glyph}" fill="${c.stroke}" fill-rule="evenodd" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- White customs symbol: officer with cap at a counter -->
-        <path transform="${place}" d="${glyph}" fill="${c.secondary}" fill-rule="evenodd" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path transform="${place}" d="${glyph}" fill="${ink}" fill-rule="evenodd" />
       </g>`;
     },
   },
@@ -810,30 +784,26 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <!-- Suitcase -->
-          <rect x="8" y="11" width="16" height="12" rx="2" />
-          <path d="M13 11V8h6v3" />
-          <line x1="8" y1="17" x2="24" y2="17" />
-          <!-- Conveyor Rollers -->
-          <circle cx="11" cy="25.5" r="1" />
-          <circle cx="16" cy="25.5" r="1" />
-          <circle cx="21" cy="25.5" r="1" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- Suitcase Handle -->
-        <path d="M13 11V8c0-0.6 0.5-1 1-1h4c0.6 0 1 0.4 1 1v3" stroke="${c.secondary}" stroke-width="1.8" fill="none" />
-        <!-- Suitcase Body -->
-        <rect x="8" y="11" width="16" height="11.5" rx="2.5" fill="${c.secondary}" />
-        <line x1="8" y1="16.5" x2="24" y2="16.5" stroke="#94A3B8" stroke-width="1" />
-        <!-- Conveyor Carousel Rollers -->
-        <circle cx="10.5" cy="25" r="1.3" fill="${c.secondary}" />
-        <circle cx="16" cy="25" r="1.3" fill="${c.secondary}" />
-        <circle cx="21.5" cy="25" r="1.3" fill="${c.secondary}" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <rect x="8" y="11" width="16" height="12" rx="2" />
+              <path d="M13 11V8h6v3" />
+              <line x1="8" y1="17" x2="24" y2="17" />
+              <circle cx="11" cy="25.5" r="1" />
+              <circle cx="16" cy="25.5" r="1" />
+              <circle cx="21" cy="25.5" r="1" />
+            </g>`
+          : `<path d="M13 11V8c0-0.6 0.5-1 1-1h4c0.6 0 1 0.4 1 1v3" stroke="${ink}" stroke-width="1.8" fill="none" />
+            <rect x="8" y="11" width="16" height="11.5" rx="2.5" fill="${ink}" />
+            <line x1="8" y1="16.5" x2="24" y2="16.5" stroke="${c.primary}" stroke-width="1.2" />
+            <circle cx="10.5" cy="25" r="1.3" fill="${ink}" />
+            <circle cx="16" cy="25" r="1.3" fill="${ink}" />
+            <circle cx="21.5" cy="25" r="1.3" fill="${ink}" />`}
       </g>`;
     },
   },
@@ -847,33 +817,31 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#F8FAFC', fillAccent: '#FBBF24', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <!-- Suitcase -->
-          <rect x="7" y="14" width="13" height="10" rx="1.5" />
-          <path d="M11 14v-2h5v2" />
-          <!-- Key Symbol -->
-          <circle cx="22" cy="11" r="2.5" />
-          <line x1="22" y1="13.5" x2="22" y2="21" />
-          <line x1="22" y1="17" x2="24" y2="17" />
-          <line x1="22" y1="20" x2="24" y2="20" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- Suitcase on Left -->
-        <path d="M10.5 14v-2c0-0.5 0.5-1 1-1h4c0.5 0 1 0.5 1 1v2" stroke="${c.secondary}" stroke-width="1.5" fill="none" />
-        <rect x="6.5" y="14" width="13.5" height="10.5" rx="2" fill="${c.secondary}" />
-        <line x1="6.5" y1="19" x2="20" y2="19" stroke="#94A3B8" stroke-width="1" />
-        <!-- Locker Storage Key on Right -->
-        <g stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="22" cy="11" r="2.5" fill="${c.accent}" stroke="none" />
-          <circle cx="22" cy="11" r="1.2" fill="${c.primary}" stroke="none" />
-          <line x1="22" y1="13.5" x2="22" y2="21.5" />
-          <line x1="22" y1="17.5" x2="24.5" y2="17.5" />
-          <line x1="22" y1="20.5" x2="24.5" y2="20.5" />
-        </g>
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      const keyCol = o ? ink : (opts.style === 'silhouette' ? '#FFFFFF' : c.accent);
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <rect x="7" y="14" width="13" height="10" rx="1.5" />
+              <path d="M11 14v-2h5v2" />
+              <circle cx="22" cy="11" r="2.5" />
+              <line x1="22" y1="13.5" x2="22" y2="21" />
+              <line x1="22" y1="17" x2="24" y2="17" />
+              <line x1="22" y1="20" x2="24" y2="20" />
+            </g>`
+          : `<path d="M10.5 14v-2c0-0.5 0.5-1 1-1h4c0.5 0 1 0.5 1 1v2" stroke="${ink}" stroke-width="1.5" fill="none" />
+            <rect x="6.5" y="14" width="13.5" height="10.5" rx="2" fill="${ink}" />
+            <line x1="6.5" y1="19" x2="20" y2="19" stroke="${c.primary}" stroke-width="1.2" />
+            <g stroke="${keyCol}" stroke-width="1.8" fill="none">
+              <circle cx="22" cy="11" r="2.5" fill="${keyCol}" stroke="none" />
+              <circle cx="22" cy="11" r="1.2" fill="${c.primary}" stroke="none" />
+              <line x1="22" y1="13.5" x2="22" y2="21.5" />
+              <line x1="22" y1="17.5" x2="24.5" y2="17.5" />
+              <line x1="22" y1="20.5" x2="24.5" y2="20.5" />
+            </g>`}
       </g>`;
     },
   },
@@ -961,38 +929,101 @@ export const transportSignsIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['motorway', 'highway', 'freeway', 'road', 'interstate', 'drive', 'asphalt', 'navigation', '🛣'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#334155', fillSecondary: '#10B981', fillAccent: '#FBBF24', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#334155', fillSecondary: '#15803D', fillAccent: '#FACC15', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Road Perspective -->
-          <polygon points="13,8 19,8 28,29 4,29" />
-          <!-- Dashed Center Line -->
-          <line x1="16" y1="9" x2="16" y2="13" />
-          <line x1="16" y1="16" x2="16" y2="21" />
-          <line x1="16" y1="24" x2="16" y2="29" />
-          <!-- Overhead Gantry Sign -->
-          <rect x="7" y="3" width="18" height="5" rx="0.5" />
-          <line x1="9" y1="8" x2="9" y2="11" />
-          <line x1="23" y1="8" x2="23" y2="11" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-motorway-clip-${opts.style}`;
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <defs>
+            <clipPath id="${clipId}">
+              <rect x="3" y="3" width="26" height="26" rx="4.5" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#${clipId})">
+            <!-- Horizon & Rolling Hills -->
+            <path d="M3 15.2 Q10 12.2 16 13.8 Q22 12.0 29 14.8" stroke-width="${fine}" />
+            <!-- Perspective Highway -->
+            <polygon points="12.8,13.5 19.2,13.5 28.5,29 3.5,29" />
+            <!-- Overhead Gantry Sign -->
+            <line x1="8.8" y1="8.8" x2="8.8" y2="17.5" stroke-width="${fine}" />
+            <line x1="23.2" y1="8.8" x2="23.2" y2="17.5" stroke-width="${fine}" />
+            <rect x="7" y="4.2" width="18" height="4.8" rx="0.9" />
+            <path d="M9.5 6.6 H15.2 M18.0 6.6 H22.5" stroke-width="${fine}" />
+            <!-- Dashed Center Line -->
+            <line x1="16" y1="14.8" x2="16" y2="17.4" stroke-width="${fine}" />
+            <line x1="16" y1="20.0" x2="16" y2="23.4" stroke-width="${fine}" />
+            <line x1="16" y1="25.8" x2="16" y2="29" stroke-width="${fine}" />
+          </g>
+          <rect x="3" y="3" width="26" height="26" rx="4.5" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Green Verge Grass Background -->
-        <rect x="2" y="7" width="28" height="23" fill="#D1FAE5" />
-        <!-- Asphalt Road Surface in Perspective -->
-        <polygon points="12,8 20,8 29,29 3,29" fill="${c.primary}" stroke="#1E293B" stroke-width="1" />
-        <!-- Dashed Yellow/White Center Divider -->
-        <g stroke="${c.accent}" stroke-width="1.8" stroke-linecap="round">
-          <line x1="16" y1="9" x2="16" y2="12" />
-          <line x1="16" y1="15" x2="16" y2="20" stroke-width="2.2" />
-          <line x1="16" y1="23.5" x2="16" y2="29" stroke-width="2.6" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="${clipId}">
+              <rect x="3" y="3" width="26" height="26" rx="4.5" />
+            </clipPath>
+          </defs>
+          <rect x="3" y="3" width="26" height="26" rx="4.5" fill="${c.primary}" />
+          <g clip-path="url(#${clipId})">
+            <path d="M3 13.5 H29 V3 H3 Z" fill="#FFFFFF" opacity="0.22" />
+            <polygon points="12.8,13.5 19.2,13.5 28.5,29 3.5,29" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.0" />
+            <g stroke="#FFFFFF" stroke-linecap="round">
+              <line x1="16" y1="15.0" x2="16" y2="17.6" stroke-width="1.0" />
+              <line x1="16" y1="20.2" x2="16" y2="23.5" stroke-width="1.4" />
+              <line x1="16" y1="25.8" x2="16" y2="29.0" stroke-width="1.8" />
+            </g>
+            <line x1="8.8" y1="8.8" x2="8.8" y2="17.5" stroke="#FFFFFF" stroke-width="1.2" />
+            <line x1="23.2" y1="8.8" x2="23.2" y2="17.5" stroke="#FFFFFF" stroke-width="1.2" />
+            <rect x="7" y="4.2" width="18" height="4.8" rx="0.9" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+            <path d="M9.5 6.6 H15.2 M18.0 6.6 H22.5" stroke="#FFFFFF" stroke-width="1.1" />
+          </g>
+        </g>`;
+      }
+
+      const skyFill = isDuotone ? c.secondary : '#BAE6FD';
+      const hillBack = isDuotone ? c.secondary : '#4ADE80';
+      const hillFront = isDuotone ? c.primary : '#22C55E';
+      const roadFill = isDuotone ? c.primary : c.primary;
+      const signFill = isDuotone ? c.stroke : c.secondary;
+      const dividerCol = isDuotone ? '#F8FAFC' : c.accent;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="${clipId}">
+            <rect x="3" y="3" width="26" height="26" rx="4.5" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#${clipId})">
+          <!-- Sky & Countryside Hills -->
+          <rect x="3" y="3" width="26" height="26" fill="${skyFill}" fill-opacity="${isDuotone ? '0.35' : '1'}" />
+          <path d="M3 14.5 Q9.5 11.2 16 13.5 Q22.5 11.4 29 14.2 V29 H3 Z" fill="${hillBack}" fill-opacity="${isDuotone ? '0.45' : '1'}" />
+          <path d="M3 16.0 Q9 14.2 14.5 15.2 L17.5 15.2 Q23 14.0 29 15.8 V29 H3 Z" fill="${hillFront}" fill-opacity="${isDuotone ? '0.6' : '1'}" />
+          <!-- Asphalt Motorway Surface -->
+          <polygon points="12.8,13.5 19.2,13.5 28.5,29 3.5,29" fill="${roadFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+          <!-- White Road Shoulder Edge Stripes & Guardrails -->
+          <line x1="13.2" y1="13.8" x2="5.0" y2="29" stroke="#F8FAFC" stroke-width="0.95" />
+          <line x1="18.8" y1="13.8" x2="27.0" y2="29" stroke="#F8FAFC" stroke-width="0.95" />
+          <line x1="12.3" y1="14.5" x2="3.2" y2="27.8" stroke="#94A3B8" stroke-width="0.85" />
+          <line x1="19.7" y1="14.5" x2="28.8" y2="27.8" stroke="#94A3B8" stroke-width="0.85" />
+          <!-- Perspective Dashed Center Divider -->
+          <line x1="16" y1="14.8" x2="16" y2="17.4" stroke="${dividerCol}" stroke-width="1.0" />
+          <line x1="16" y1="20.0" x2="16" y2="23.4" stroke="${dividerCol}" stroke-width="1.4" />
+          <line x1="16" y1="25.8" x2="16" y2="29.0" stroke="${dividerCol}" stroke-width="1.9" />
+          <!-- Steel Overhead Gantry Posts & Green Highway Sign -->
+          <line x1="8.8" y1="8.8" x2="8.8" y2="18.2" stroke="#64748B" stroke-width="1.35" />
+          <line x1="23.2" y1="8.8" x2="23.2" y2="18.2" stroke="#64748B" stroke-width="1.35" />
+          <rect x="7" y="4.2" width="18" height="4.8" rx="0.9" fill="${signFill}" stroke="#064E3B" stroke-width="0.65" />
+          <path d="M9.5 6.6 H15.2 M18.0 6.6 H22.5" stroke="#FFFFFF" stroke-width="1.15" />
         </g>
-        <!-- Overhead Green Highway Sign Gantry -->
-        <line x1="8" y1="7" x2="8" y2="11.5" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" />
-        <line x1="24" y1="7" x2="24" y2="11.5" stroke="#64748B" stroke-width="1.5" stroke-linecap="round" />
-        <rect x="6.5" y="3" width="19" height="5.5" rx="1" fill="${c.secondary}" stroke="#065F46" stroke-width="0.8" />
-        <rect x="8" y="4.5" width="16" height="2.5" fill="#34D399" opacity="0.4" />
+        <rect x="3" y="3" width="26" height="26" rx="4.5" fill="none" stroke="${c.stroke}" stroke-width="0.75" opacity="0.35" />
       </g>`;
     },
   },
@@ -1004,35 +1035,107 @@ export const transportSignsIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['railway track', 'train tracks', 'rails', 'sleepers', 'ties', 'railroad', 'transit', '🛤'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#64748B', fillSecondary: '#78350F', stroke: '#1E293B' });
+      const c = resolveColors(opts, { fillPrimary: '#64748B', fillSecondary: '#78350F', fillAccent: '#22C55E', stroke: '#1E293B' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Steel Rails -->
-          <line x1="12" y1="4" x2="4" y2="28" />
-          <line x1="20" y1="4" x2="28" y2="28" />
-          <!-- Cross Ties (Sleepers) -->
-          <line x1="11" y1="6" x2="21" y2="6" />
-          <line x1="10" y1="11" x2="22" y2="11" />
-          <line x1="9" y1="16" x2="23" y2="16" />
-          <line x1="7" y1="21" x2="25" y2="21" />
-          <line x1="5" y1="26" x2="27" y2="26" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-railway-clip-${opts.style}`;
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <defs>
+            <clipPath id="${clipId}">
+              <rect x="3" y="3" width="26" height="26" rx="4.5" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#${clipId})">
+            <!-- Countryside Horizon & Ballast Edges -->
+            <path d="M3 10.2 Q9.5 8.4 16 9.8 Q22.5 8.2 29 10.0" stroke-width="${fine}" />
+            <line x1="12.5" y1="9.6" x2="3.5" y2="29" stroke-width="${fine}" />
+            <line x1="19.5" y1="9.6" x2="28.5" y2="29" stroke-width="${fine}" />
+            <!-- Perspective Wooden Cross Ties (Sleepers) -->
+            <g stroke-width="${fine}">
+              <line x1="12.6" y1="11.2" x2="19.4" y2="11.2" />
+              <line x1="11.4" y1="14.0" x2="20.6" y2="14.0" />
+              <line x1="10.0" y1="17.2" x2="22.0" y2="17.2" />
+              <line x1="8.4" y1="20.8" x2="23.6" y2="20.8" />
+              <line x1="6.8" y1="24.6" x2="25.2" y2="24.6" />
+              <line x1="5.0" y1="28.2" x2="27.0" y2="28.2" />
+            </g>
+            <!-- Converging Steel Rails -->
+            <line x1="13.8" y1="9.6" x2="7.2" y2="29" />
+            <line x1="18.2" y1="9.6" x2="24.8" y2="29" />
+          </g>
+          <rect x="3" y="3" width="26" height="26" rx="4.5" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="${clipId}">
+              <rect x="3" y="3" width="26" height="26" rx="4.5" />
+            </clipPath>
+          </defs>
+          <rect x="3" y="3" width="26" height="26" rx="4.5" fill="${c.primary}" />
+          <g clip-path="url(#${clipId})">
+            <rect x="3" y="3" width="26" height="6.8" fill="#FFFFFF" opacity="0.22" />
+            <polygon points="12.5,9.6 19.5,9.6 28.5,29 3.5,29" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+            <g stroke="#FFFFFF" stroke-linecap="round">
+              <line x1="12.6" y1="11.2" x2="19.4" y2="11.2" stroke-width="1.0" />
+              <line x1="11.4" y1="14.0" x2="20.6" y2="14.0" stroke-width="1.2" />
+              <line x1="10.0" y1="17.2" x2="22.0" y2="17.2" stroke-width="1.4" />
+              <line x1="8.4" y1="20.8" x2="23.6" y2="20.8" stroke-width="1.6" />
+              <line x1="6.8" y1="24.6" x2="25.2" y2="24.6" stroke-width="1.8" />
+              <line x1="5.0" y1="28.2" x2="27.0" y2="28.2" stroke-width="2.0" />
+            </g>
+            <line x1="13.8" y1="9.6" x2="7.2" y2="29" stroke="#FFFFFF" stroke-width="2.4" />
+            <line x1="18.2" y1="9.6" x2="24.8" y2="29" stroke="#FFFFFF" stroke-width="2.4" />
+            <line x1="13.8" y1="9.6" x2="7.2" y2="29" stroke="${c.primary}" stroke-width="1.1" />
+            <line x1="18.2" y1="9.6" x2="24.8" y2="29" stroke="${c.primary}" stroke-width="1.1" />
+          </g>
+        </g>`;
+      }
+
+      const skyFill = isDuotone ? c.secondary : '#BAE6FD';
+      const meadowFill = isDuotone ? c.accent : '#4ADE80';
+      const meadowDeep = isDuotone ? c.primary : '#16A34A';
+      const ballastFill = isDuotone ? c.secondary : '#E2E8F0';
+      const sleeperCol = isDuotone ? c.stroke : c.secondary;
+      const railCol = c.primary;
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Ballast Ground Fill -->
-        <polygon points="11,3 21,3 29,29 3,29" fill="#E2E8F0" />
-        <!-- Wooden Cross Ties (Sleepers) in Perspective -->
-        <g stroke="${c.secondary}" stroke-width="2.5">
-          <line x1="11" y1="6" x2="21" y2="6" stroke-width="1.8" />
-          <line x1="10" y1="11" x2="22" y2="11" stroke-width="2.2" />
-          <line x1="8.5" y1="16" x2="23.5" y2="16" stroke-width="2.6" />
-          <line x1="7" y1="21.5" x2="25" y2="21.5" stroke-width="3" />
-          <line x1="5" y1="27" x2="27" y2="27" stroke-width="3.4" />
+        <defs>
+          <clipPath id="${clipId}">
+            <rect x="3" y="3" width="26" height="26" rx="4.5" />
+          </clipPath>
+        </defs>
+        <g clip-path="url(#${clipId})">
+          <!-- Sky & Lush Countryside Embankment -->
+          <rect x="3" y="3" width="26" height="26" fill="${skyFill}" fill-opacity="${isDuotone ? '0.35' : '1'}" />
+          <path d="M3 9.5 Q9.5 7.4 16 9.2 Q22.5 7.6 29 9.5 V29 H3 Z" fill="${meadowFill}" fill-opacity="${isDuotone ? '0.45' : '1'}" />
+          <path d="M3 13.5 Q9 12.0 13.5 13.2 L18.5 13.2 Q23 12.0 29 13.5 V29 H3 Z" fill="${meadowDeep}" fill-opacity="${isDuotone ? '0.55' : '0.85'}" />
+          <!-- Gravel Ballast Track Bed -->
+          <polygon points="12.2,9.4 19.8,9.4 28.5,29 3.5,29" fill="${ballastFill}" stroke="#94A3B8" stroke-width="0.6" />
+          <!-- Perspective Wooden Cross Ties (Sleepers) -->
+          <g stroke="${sleeperCol}">
+            <line x1="12.6" y1="11.2" x2="19.4" y2="11.2" stroke-width="1.2" />
+            <line x1="11.4" y1="14.0" x2="20.6" y2="14.0" stroke-width="1.5" />
+            <line x1="10.0" y1="17.2" x2="22.0" y2="17.2" stroke-width="1.8" />
+            <line x1="8.4" y1="20.8" x2="23.6" y2="20.8" stroke-width="2.1" />
+            <line x1="6.8" y1="24.6" x2="25.2" y2="24.6" stroke-width="2.4" />
+            <line x1="5.0" y1="28.2" x2="27.0" y2="28.2" stroke-width="2.7" />
+          </g>
+          <!-- Twin Converging Steel Rails with Bright Top Edge -->
+          <line x1="13.8" y1="9.6" x2="7.2" y2="29" stroke="${railCol}" stroke-width="2.2" />
+          <line x1="18.2" y1="9.6" x2="24.8" y2="29" stroke="${railCol}" stroke-width="2.2" />
+          <line x1="13.8" y1="9.6" x2="7.2" y2="29" stroke="#F1F5F9" stroke-width="0.7" opacity="0.8" />
+          <line x1="18.2" y1="9.6" x2="24.8" y2="29" stroke="#F1F5F9" stroke-width="0.7" opacity="0.8" />
         </g>
-        <!-- Twin Steel Rails Converging to Horizon -->
-        <line x1="12.5" y1="4" x2="4.5" y2="28.5" stroke="${c.primary}" stroke-width="2.2" />
-        <line x1="19.5" y1="4" x2="27.5" y2="28.5" stroke="${c.primary}" stroke-width="2.2" />
+        <rect x="3" y="3" width="26" height="26" rx="4.5" fill="none" stroke="${c.stroke}" stroke-width="0.75" opacity="0.35" />
       </g>`;
     },
   },
@@ -1250,33 +1353,30 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#0284C7', fillSecondary: '#F8FAFC', stroke: '#0369A1' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="5" />
-          <polygon points="12,5.5 9,9 15,9" />
-          <polygon points="20,9 17,5.5 23,5.5" />
-          <circle cx="10" cy="12.5" r="1.4" />
-          <path d="M7.8 15h4.4v4h-1v5h-2.4v-5h-1z" />
-          <circle cx="22" cy="12.5" r="1.4" />
-          <polygon points="20.5,15 23.5,15 25.5,21 18.5,21" />
-          <line x1="20.5" y1="21.5" x2="20.5" y2="24.5" />
-          <line x1="23.5" y1="21.5" x2="23.5" y2="24.5" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <!-- Blue Elevator Badge -->
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0" />
-        <!-- Direction Arrows (Up & Down) -->
-        <polygon points="12,5.5 8.5,9 15.5,9" fill="${c.secondary}" />
-        <polygon points="20,9 16.5,5.5 23.5,5.5" fill="${c.secondary}" />
-        <!-- Boy Stick Figure Silhouette Base -->
-        <circle cx="10" cy="12.5" r="1.6" fill="${c.secondary}" />
-        <path d="M7.8 15h4.4c.5 0 .9.4.9.9v2.8c0 .4-.3.6-.6.6h-.6v4.2c0 .4-.3.6-.6.6h-1.3c-.4 0-.6-.3-.6-.6V19.3h-.6c-.4 0-.6-.3-.6-.6v-2.8c0-.5.4-.9.9-.9z" fill="${c.secondary}" />
-        <!-- Girl Dress Silhouette Base -->
-        <circle cx="22" cy="12.5" r="1.6" fill="${c.secondary}" />
-        <path d="M20.7 15h2.6c.5 0 .9.3 1 .8l1.4 4.5c.1.5-.3 1-.8 1h-4.8c-.5 0-.9-.5-.8-1l1.4-4.5c.1-.5.5-.8 1-.8z" fill="${c.secondary}" />
-        <rect x="20.2" y="21.3" width="1.3" height="2.8" rx="0.3" fill="${c.secondary}" />
-        <rect x="22.5" y="21.3" width="1.3" height="2.8" rx="0.3" fill="${c.secondary}" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        ${o
+          ? `<g stroke="${ink}" stroke-width="${sw}" fill="none">
+              <polygon points="12,5.5 9,9 15,9" />
+              <polygon points="20,9 17,5.5 23,5.5" />
+              <circle cx="10" cy="12.5" r="1.4" />
+              <path d="M7.8 15h4.4v4h-1v5h-2.4v-5h-1z" />
+              <circle cx="22" cy="12.5" r="1.4" />
+              <polygon points="20.5,15 23.5,15 25.5,21 18.5,21" />
+              <line x1="20.5" y1="21.5" x2="20.5" y2="24.5" />
+              <line x1="23.5" y1="21.5" x2="23.5" y2="24.5" />
+            </g>`
+          : `<polygon points="12,5.5 8.5,9 15.5,9" fill="${ink}" />
+            <polygon points="20,9 16.5,5.5 23.5,5.5" fill="${ink}" />
+            <circle cx="10" cy="12.5" r="1.6" fill="${ink}" />
+            <path d="M7.8 15h4.4c.5 0 .9.4.9.9v2.8c0 .4-.3.6-.6.6h-.6v4.2c0 .4-.3.6-.6.6h-1.3c-.4 0-.6-.3-.6-.6V19.3h-.6c-.4 0-.6-.3-.6-.6v-2.8c0-.5.4-.9.9-.9z" fill="${ink}" />
+            <circle cx="22" cy="12.5" r="1.6" fill="${ink}" />
+            <path d="M20.7 15h2.6c.5 0 .9.3 1 .8l1.4 4.5c.1.5-.3 1-.8 1h-4.8c-.5 0-.9-.5-.8-1l1.4-4.5c.1-.5.5-.8 1-.8z" fill="${ink}" />
+            <rect x="20.2" y="21.3" width="1.3" height="2.8" rx="0.3" fill="${ink}" />
+            <rect x="22.5" y="21.3" width="1.3" height="2.8" rx="0.3" fill="${ink}" />`}
       </g>`;
     },
   },
@@ -1388,17 +1488,21 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const strokeW = opts.style === 'outline' ? opts.strokeWidth : 2.5;
-      const color = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${color}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- Base Dot -->
-        <circle cx="16" cy="25" r="1.5" fill="${color}" stroke="none" />
-        <!-- Inner Signal Wave -->
-        <path d="M11.5 20.5a6.5 6.5 0 0 1 9 0" />
-        <!-- Middle Signal Wave -->
-        <path d="M7 15a13 13 0 0 1 18 0" />
-        <!-- Outer Signal Wave -->
-        <path d="M3 9.5a19 19 0 0 1 26 0" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2.1}" fill="none">
+          <!-- Base Dot -->
+          <circle cx="16" cy="22.5" r="1.4" fill="${ink}" stroke="none" />
+          <!-- Inner Signal Wave -->
+          <path d="M12.5 18.8a5 5 0 0 1 7 0" />
+          <!-- Middle Signal Wave -->
+          <path d="M9.5 15.2a9.5 9.5 0 0 1 13 0" />
+          <!-- Outer Signal Wave -->
+          <path d="M6.5 11.6a14 14 0 0 1 19 0" />
+        </g>
       </g>`;
     },
   },
@@ -1511,19 +1615,49 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#0284C7', fillSecondary: '#F8FAFC', stroke: '#0369A1' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M16 2.5c-1.5 0-2.5 2-2.5 5.5v7l-10.5 4v2.5l10.5-2.5v5.5l-3 2v1.5l5.5-1 5.5 1V27l-3-2V19l10.5 2.5v-2.5l-10.5-4V8c0-3.5-1-5.5-2.5-5.5z" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.6);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const jetPath = 'M16 2.5 C14.8 2.5 14.3 4.6 14.3 7.6 V11.8 L2.8 18.8 V19.8 L14.3 17.6 V23.6 L9.8 26.8 V27.6 L15.2 26.6 L16 28.8 L16.8 26.6 L22.2 27.6 V26.8 L17.7 23.6 V17.6 L29.2 19.8 V18.8 L17.7 11.8 V7.6 C17.7 4.6 17.2 2.5 16 2.5 Z';
+      const cockpitPath = 'M14.7 6.2 Q16 5.1 17.3 6.2 L16.9 7.2 Q16 6.6 15.1 7.2 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${jetPath}" />
+          <path d="${cockpitPath}" stroke-width="${fine}" />
+          <path d="M8.5 15.2 V13.6 H10.4 V14.2 M21.6 14.2 V13.6 H23.5 V15.2" stroke-width="${fine}" />
+          <line x1="16" y1="24.0" x2="16" y2="28.4" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8.3" y="13.4" width="2.1" height="3.2" rx="0.9" fill="${c.primary}" />
+          <rect x="21.6" y="13.4" width="2.1" height="3.2" rx="0.9" fill="${c.primary}" />
+          <path d="${jetPath}" fill="${c.primary}" />
+          <path d="${cockpitPath}" fill="#FFFFFF" />
+          <line x1="16" y1="23.8" x2="16" y2="28.4" stroke="#FFFFFF" stroke-width="0.8" />
+        </g>`;
+      }
+
+      const bodyFill = isDuotone ? c.primary : c.secondary;
+      const accentFill = isDuotone ? c.secondary : c.primary;
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Commercial Passenger Jet Fuselage & Swept Wings -->
-        <path d="M16 2.5c-1.5 0-2.5 2-2.5 5.5v7l-10.5 4v2.5l10.5-2.5v5.5l-3 2v1.5l5.5-1 5.5 1V27l-3-2V19l10.5 2.5v-2.5l-10.5-4V8c0-3.5-1-5.5-2.5-5.5z" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="1" />
-        <!-- Cockpit Windshield -->
-        <ellipse cx="16" cy="6" rx="1.8" ry="1.2" fill="${c.primary}" />
-        <!-- Wing Jet Turbines -->
-        <rect x="8" y="16.5" width="2" height="3" rx="0.8" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.6" />
-        <rect x="22" y="16.5" width="2" height="3" rx="0.8" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.6" />
+        <!-- Under-Wing Turbofan Engines -->
+        <rect x="8.3" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${accentFill}" stroke="${c.stroke}" stroke-width="0.65" />
+        <rect x="21.6" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${accentFill}" stroke="${c.stroke}" stroke-width="0.65" />
+        <!-- Streamlined Jet Fuselage & Swept Wings -->
+        <path d="${jetPath}" fill="${bodyFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <!-- Subtle Swept Wing Shading & Tail Fin -->
+        <path d="M3.2 19.3 L14.1 17.2 L14.1 16.3 L3.4 18.7 Z" fill="#CBD5E1" opacity="0.55" />
+        <path d="M28.8 19.3 L17.9 17.2 L17.9 16.3 L28.6 18.7 Z" fill="#CBD5E1" opacity="0.55" />
+        <line x1="16" y1="23.6" x2="16" y2="28.5" stroke="${accentFill}" stroke-width="1.15" />
+        <!-- Wrap-around Cockpit Windshield -->
+        <path d="${cockpitPath}" fill="${accentFill}" />
       </g>`;
     },
   },
@@ -1537,37 +1671,79 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#E11D48', fillSecondary: '#F8FAFC', stroke: '#9F1239' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Front Propeller Blades & Spinner -->
-          <line x1="10" y1="3.5" x2="22" y2="3.5" />
-          <circle cx="16" cy="3.5" r="1.5" />
-          <!-- Airframe Body -->
-          <path d="M16 4.5c-.8 0-1.5 1-1.5 3v3.5H3v3h11.5v10H8v2h16v-2h-6.5V14H29v-3H17.5V7.5c0-2-.7-3-1.5-3z" />
-          <!-- Cockpit Glass -->
-          <rect x="14.8" y="8" width="2.4" height="3" rx="0.8" />
-          <!-- Wing Tip Accents -->
-          <rect x="3" y="11" width="2.5" height="3" />
-          <rect x="26.5" y="11" width="2.5" height="3" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const fuselagePath = 'M16 5.2 C14.9 5.2 14.3 6.3 14.3 7.8 L14.4 12.2 L14.9 23.8 L15.5 27.6 H16.5 L17.1 23.8 L17.6 12.2 L17.7 7.8 C17.7 6.3 17.1 5.2 16 5.2 Z';
+      const wingPath = 'M3.0 11.8 C3.0 11.1 3.6 10.6 4.4 10.6 L14.4 10.2 H17.6 L27.6 10.6 C28.4 10.6 29.0 11.1 29.0 11.8 V13.2 C29.0 13.8 28.4 14.2 27.6 14.3 L17.5 14.9 H14.5 L4.4 14.3 C3.6 14.2 3.0 13.8 3.0 13.2 Z';
+      const tailPath = 'M10.4 24.4 L15.0 23.3 H17.0 L21.6 24.4 V25.7 L16.8 25.4 H15.2 L10.4 25.7 Z';
+      const glassPath = 'M14.6 8.2 Q16 7.4 17.4 8.2 L17.2 10.4 H14.8 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Propeller Blades & Spinner -->
+          <line x1="10.2" y1="3.8" x2="21.8" y2="3.8" />
+          <path d="M15.1 5.2 C15.1 4.1 15.5 3.3 16 3.3 C16.5 3.3 16.9 4.1 16.9 5.2" stroke-width="${fine}" />
+          <!-- Tapered Fuselage, Monoplane Wing & Tailplane -->
+          <path d="${fuselagePath}" />
+          <path d="${wingPath}" />
+          <path d="${tailPath}" />
+          <!-- Cockpit Glass & Wing Texture Accents -->
+          <path d="${glassPath}" stroke-width="${fine}" />
+          <path d="M5.4 10.6 V14.2 M26.6 10.6 V14.2" stroke-width="${fine}" />
+          <line x1="16" y1="23.2" x2="16" y2="27.2" stroke-width="${fine}" />
         </g>`;
       }
-      const propStroke = opts.style === 'color' ? '#64748B' : (opts.style === 'duotone' ? c.stroke : c.primary);
-      const spinnerFill = opts.style === 'color' ? '#0F172A' : c.primary;
-      const glassFill = opts.style === 'color' ? '#38BDF8' : (opts.style === 'duotone' ? c.secondary : c.primary);
-      const wingTipFill = opts.style === 'color' ? '#F8FAFC' : (opts.style === 'duotone' ? c.secondary : c.primary);
-      const strokeWidth = opts.style === 'silhouette' ? 0 : 1;
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <line x1="10.2" y1="3.8" x2="21.8" y2="3.8" stroke="${c.primary}" stroke-width="1.6" />
+          <ellipse cx="16" cy="4.4" rx="1.1" ry="1.2" fill="${c.primary}" />
+          <path d="${tailPath}" fill="${c.primary}" />
+          <path d="${fuselagePath}" fill="${c.primary}" />
+          <path d="${wingPath}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.65" />
+          <path d="${glassPath}" fill="#FFFFFF" />
+          <path d="M5.4 10.8 V14.1 M26.6 10.8 V14.1" stroke="#FFFFFF" stroke-width="0.85" />
+          <line x1="16" y1="23.2" x2="16" y2="27.2" stroke="#FFFFFF" stroke-width="0.8" />
+        </g>`;
+      }
+
+      const bodyFill = isDuotone ? c.primary : c.secondary;
+      const accentFill = isDuotone ? c.secondary : c.primary;
+      const borderStroke = isDuotone ? c.stroke : '#94A3B8';
+      const propStroke = isDuotone ? c.stroke : '#475569';
+      const glassFill = isDuotone ? c.stroke : '#38BDF8';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Front Propeller Blades & Spinner -->
-        <line x1="10" y1="3.5" x2="22" y2="3.5" stroke="${propStroke}" stroke-width="1.8" stroke-linecap="round" />
-        <circle cx="16" cy="3.5" r="1.5" fill="${spinnerFill}" />
-        <!-- Airframe Body -->
-        <path d="M16 4.5c-.8 0-1.5 1-1.5 3v3.5H3v3h11.5v10H8v2h16v-2h-6.5V14H29v-3H17.5V7.5c0-2-.7-3-1.5-3z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${strokeWidth}" />
-        <!-- Cockpit Glass -->
-        <rect x="14.8" y="8" width="2.4" height="3" rx="0.8" fill="${glassFill}" />
-        <!-- Wing Tip Accents -->
-        <rect x="3" y="11" width="2.5" height="3" fill="${wingTipFill}" />
-        <rect x="26.5" y="11" width="2.5" height="3" fill="${wingTipFill}" />
+        <!-- Spinning Propeller Disc & Blades -->
+        <ellipse cx="16" cy="3.8" rx="6.2" ry="0.9" fill="#CBD5E1" opacity="0.35" />
+        <line x1="10.0" y1="3.8" x2="22.0" y2="3.8" stroke="${propStroke}" stroke-width="1.6" />
+        <path d="M15.0 5.3 C15.0 4.0 15.5 3.2 16 3.2 C16.5 3.2 17.0 4.0 17.0 5.3 Z" fill="${accentFill}" />
+
+        <!-- Tail Stabilizer -->
+        <path d="${tailPath}" fill="${bodyFill}" stroke="${borderStroke}" stroke-width="0.75" />
+        <path d="M10.4 24.4 L12.0 24.0 V25.6 L10.4 25.7 Z M21.6 24.4 L20.0 24.0 V25.6 L21.6 25.7 Z" fill="${accentFill}" />
+
+        <!-- Sleek Fuselage Body -->
+        <path d="${fuselagePath}" fill="${bodyFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${borderStroke}" stroke-width="0.8" />
+        <!-- Red Nose Cowling & Fuselage Racing Stripe -->
+        <path d="M14.4 7.4 C14.5 5.9 15.0 5.2 16 5.2 C17.0 5.2 17.5 5.9 17.6 7.4 H14.4 Z" fill="${accentFill}" />
+        <line x1="16" y1="15.0" x2="16" y2="23.2" stroke="${accentFill}" stroke-width="0.9" opacity="0.85" />
+
+        <!-- High Monoplane Tapered Wing with Livery Texture -->
+        <path d="${wingPath}" fill="${bodyFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${borderStroke}" stroke-width="0.8" />
+        <path d="M3.2 13.3 L14.5 14.1 H17.5 L28.8 13.3 V13.8 L17.5 14.8 H14.5 L3.2 13.8 Z" fill="#CBD5E1" opacity="0.55" />
+        <!-- Painted Red Wingtip & Rib Stripes -->
+        <path d="M3.0 11.8 C3.0 11.1 3.6 10.6 4.4 10.6 L5.4 10.55 V14.35 L4.4 14.3 C3.6 14.2 3.0 13.8 3.0 13.2 Z" fill="${accentFill}" />
+        <path d="M29.0 11.8 C29.0 11.1 28.4 10.6 27.6 10.6 L26.6 10.55 V14.35 L27.6 14.3 C28.4 14.2 29.0 13.8 29.0 13.2 Z" fill="${accentFill}" />
+        <path d="M7.2 12.2 H13.8 M18.2 12.2 H24.8" stroke="${accentFill}" stroke-width="0.8" opacity="0.7" />
+
+        <!-- Wrap-Around Cockpit Glass & Vertical Tail Fin -->
+        <path d="${glassPath}" fill="${glassFill}" />
+        <line x1="16" y1="23.2" x2="16" y2="27.4" stroke="${accentFill}" stroke-width="1.1" />
       </g>`;
     },
   },
@@ -1581,18 +1757,47 @@ export const transportSignsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#0284C7', fillSecondary: '#F8FAFC', stroke: '#0369A1' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <g transform="rotate(45 16 16)">
-            <path d="M16 2.5c-1.5 0-2.5 2-2.5 5.5v7l-10.5 4v2.5l10.5-2.5v5.5l-3 2v1.5l5.5-1 5.5 1V27l-3-2V19l10.5 2.5v-2.5l-10.5-4V8c0-3.5-1-5.5-2.5-5.5z" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.6);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const jetPath = 'M16 2.5 C14.8 2.5 14.3 4.6 14.3 7.6 V11.8 L2.8 18.8 V19.8 L14.3 17.6 V23.6 L9.8 26.8 V27.6 L15.2 26.6 L16 28.8 L16.8 26.6 L22.2 27.6 V26.8 L17.7 23.6 V17.6 L29.2 19.8 V18.8 L17.7 11.8 V7.6 C17.7 4.6 17.2 2.5 16 2.5 Z';
+      const cockpitPath = 'M14.7 6.2 Q16 5.1 17.3 6.2 L16.9 7.2 Q16 6.6 15.1 7.2 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <g transform="rotate(-45 16 16)">
+            <path d="${jetPath}" />
+            <path d="${cockpitPath}" stroke-width="${fine}" />
+            <path d="M8.5 15.2 V13.6 H10.4 V14.2 M21.6 14.2 V13.6 H23.5 V15.2" stroke-width="${fine}" />
+            <line x1="16" y1="24.0" x2="16" y2="28.4" stroke-width="${fine}" />
           </g>
         </g>`;
       }
-      return `${badge}<g stroke-linecap="round" stroke-linejoin="round" transform="rotate(45 16 16)">
-        <path d="M16 2.5c-1.5 0-2.5 2-2.5 5.5v7l-10.5 4v2.5l10.5-2.5v5.5l-3 2v1.5l5.5-1 5.5 1V27l-3-2V19l10.5 2.5v-2.5l-10.5-4V8c0-3.5-1-5.5-2.5-5.5z" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="1" />
-        <ellipse cx="16" cy="6" rx="1.8" ry="1.2" fill="${c.primary}" />
-        <rect x="8" y="16.5" width="2" height="3" rx="0.8" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.6" />
-        <rect x="22" y="16.5" width="2" height="3" rx="0.8" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.6" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round" transform="rotate(-45 16 16)">
+          <rect x="8.3" y="13.4" width="2.1" height="3.2" rx="0.9" fill="${c.primary}" />
+          <rect x="21.6" y="13.4" width="2.1" height="3.2" rx="0.9" fill="${c.primary}" />
+          <path d="${jetPath}" fill="${c.primary}" />
+          <path d="${cockpitPath}" fill="#FFFFFF" />
+          <line x1="16" y1="23.8" x2="16" y2="28.4" stroke="#FFFFFF" stroke-width="0.8" />
+        </g>`;
+      }
+
+      const bodyFill = isDuotone ? c.primary : c.secondary;
+      const accentFill = isDuotone ? c.secondary : c.primary;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round" transform="rotate(-45 16 16)">
+        <rect x="8.3" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${accentFill}" stroke="${c.stroke}" stroke-width="0.65" />
+        <rect x="21.6" y="13.4" width="2.1" height="3.6" rx="1.0" fill="${accentFill}" stroke="${c.stroke}" stroke-width="0.65" />
+        <path d="${jetPath}" fill="${bodyFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M3.2 19.3 L14.1 17.2 L14.1 16.3 L3.4 18.7 Z" fill="#CBD5E1" opacity="0.55" />
+        <path d="M28.8 19.3 L17.9 17.2 L17.9 16.3 L28.6 18.7 Z" fill="#CBD5E1" opacity="0.55" />
+        <line x1="16" y1="23.6" x2="16" y2="28.5" stroke="${accentFill}" stroke-width="1.15" />
+        <path d="${cockpitPath}" fill="${accentFill}" />
       </g>`;
     },
   },
@@ -1604,33 +1809,81 @@ export const transportSignsIcons: WimojiIconDef[] = [
     category: 'transport-maps',
     tags: ['auto rickshaw', 'tuk tuk', 'rickshaw', 'three wheeler', 'tuktuk', 'taxi', 'transport', 'vehicle', '🛺'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#FBBF24', fillSecondary: '#15803D', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#FACC15', fillSecondary: '#16A34A', fillAccent: '#38BDF8', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="7" cy="24" r="3" />
-          <circle cx="23" cy="24" r="3" />
-          <path d="M7 21l3-10h7l6 5v5h-3" />
-          <path d="M13 21h7v-7h-7z" />
-          <path d="M10 11l-4 7h4" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Canopy Roof & Frame -->
+          <path d="M10.5 7.2 C10.5 6.0 12.2 5.4 15.2 5.4 H22.8 C25.2 5.4 26.8 7.0 27.2 9.4 L27.6 16.5 V22.4 H25.6" />
+          <path d="M10.5 7.2 L6.5 14.8 L4.6 16.8 V21.2 H6.0" />
+          <path d="M10.4 22.4 H19.6" />
+          <!-- Windshield & Open Passenger Cutout -->
+          <path d="M12.2 7.2 V22.4 M19.2 9.6 V17.4 H14.0" stroke-width="${fine}" />
+          <!-- Front Mudguard & Headlight -->
+          <path d="M4.2 21.2 C4.6 18.8 7.6 18.5 9.8 20.5" stroke-width="${fine}" />
+          <circle cx="4.8" cy="17.2" r="1.0" stroke-width="${fine}" />
+          <!-- Wheels -->
+          <circle cx="7.4" cy="23.6" r="3.1" />
+          <circle cx="22.8" cy="23.6" r="3.1" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <!-- Auto Rickshaw Profile -->
+          <path d="M10.5 7.2 C10.5 6.0 12.2 5.4 15.2 5.4 H22.8 C25.2 5.4 26.8 7.0 27.2 9.4 L27.6 22.4 H4.6 V16.8 L6.5 14.8 Z" fill="${c.primary}" />
+          <!-- Open Passenger Cutout -->
+          <path d="M13.6 9.8 H19.8 V17.4 H13.6 Z" fill="#FFFFFF" />
+          <!-- Front Windshield Cutout -->
+          <polygon points="10.8,8.6 8.0,14.2 11.4,14.2 11.4,8.6" fill="#FFFFFF" />
+          <!-- Wheels -->
+          <circle cx="7.4" cy="23.6" r="3.2" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <circle cx="22.8" cy="23.6" r="3.2" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <circle cx="7.4" cy="23.6" r="1.1" fill="#FFFFFF" />
+          <circle cx="22.8" cy="23.6" r="1.1" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const upperYellow = c.primary;
+      const lowerGreen = c.secondary;
+      const canopyDark = isDuotone ? c.stroke : '#14532D';
+      const seatFill = isDuotone ? c.secondary : '#D97706';
+      const glassFill = isDuotone ? c.secondary : c.accent;
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Wheels -->
-        <circle cx="7.5" cy="23.5" r="3.2" fill="#1E293B" stroke="${c.stroke}" stroke-width="1" />
-        <circle cx="7.5" cy="23.5" r="1.3" fill="#94A3B8" />
-        <circle cx="23.5" cy="23.5" r="3.2" fill="#1E293B" stroke="${c.stroke}" stroke-width="1" />
-        <circle cx="23.5" cy="23.5" r="1.3" fill="#94A3B8" />
-        <!-- Rickshaw Lower Body (Green) -->
-        <path d="M6 21l3-2h17v4.5h-2.5v-1.5h-5.5v1.5H9.5V22H6z" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <!-- Upper Body / Cabin (Yellow) -->
-        <path d="M9 13.5l1.5-4h9.5c2 0 4 1.5 5 4v5.5H18v-4h-5v4H9z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <!-- Canvas Canopy Top (Dark Green) -->
-        <path d="M9.5 9.5c0-.8 1-1.5 2-1.5h9c1.5 0 3 .8 3.5 2z" fill="#14532D" />
-        <!-- Front Windshield -->
-        <polygon points="10.5,10 8.5,15 12,15 12,10" fill="#38BDF8" stroke="${c.stroke}" stroke-width="0.6" />
-        <!-- Headlight -->
-        <circle cx="5" cy="18" r="1.2" fill="#FEF08A" stroke="${c.stroke}" stroke-width="0.6" />
+        <!-- Rear Interior Bay & Cushioned Passenger Seat -->
+        <path d="M12.2 9.2 H22.4 V18.6 H12.2 Z" fill="#334155" />
+        <path d="M14.2 15.8 H19.2 V18.2 H14.2 Z" fill="${seatFill}" />
+        <path d="M18.2 12.6 H19.8 V16.8 H18.2 Z" fill="${seatFill}" />
+
+        <!-- Yellow Upper Body Shell & Pillar Frame -->
+        <path d="M10.4 7.4 L6.4 14.8 L4.6 16.8 V19.8 H12.2 V7.4 Z" fill="${upperYellow}" stroke="${c.stroke}" stroke-width="0.75" />
+        <path d="M19.8 9.2 H26.8 L27.6 18.8 H19.8 Z" fill="${upperYellow}" stroke="${c.stroke}" stroke-width="0.75" />
+        <rect x="11.8" y="8.8" width="1.6" height="9.4" fill="${upperYellow}" stroke="${c.stroke}" stroke-width="0.6" />
+
+        <!-- Green Lower Body Panel & Wheel Arches -->
+        <path d="M4.6 18.6 H27.6 V22.4 H25.6 C25.2 20.6 24.2 19.6 22.8 19.6 C21.4 19.6 20.4 20.6 20.0 22.4 H10.4 C10.0 20.6 9.0 19.6 7.4 19.6 C5.8 19.6 5.0 20.6 4.6 22.4 Z" fill="${lowerGreen}" fill-opacity="${isDuotone ? '0.85' : '1'}" stroke="${c.stroke}" stroke-width="0.75" />
+        <!-- Front Mudguard -->
+        <path d="M4.2 20.6 C4.8 18.6 8.2 18.6 9.8 20.6" fill="none" stroke="${lowerGreen}" stroke-width="1.6" />
+
+        <!-- Dark-Green Curved Canvas Canopy Top -->
+        <path d="M9.6 7.8 C9.8 6.0 11.8 5.2 15.2 5.2 H23.0 C25.6 5.2 27.2 6.8 27.4 9.6 H10.2 Z" fill="${canopyDark}" stroke="${c.stroke}" stroke-width="0.75" />
+
+        <!-- Sky-Blue Front Windshield & Bright Headlight -->
+        <polygon points="10.8,8.8 7.8,14.2 11.4,14.2 11.4,8.8" fill="${glassFill}" stroke="${c.stroke}" stroke-width="0.6" />
+        <circle cx="4.8" cy="17.2" r="1.2" fill="#FEF08A" stroke="${c.stroke}" stroke-width="0.6" />
+
+        <!-- Front & Rear Tires with Alloy Rims -->
+        <circle cx="7.4" cy="23.6" r="3.1" fill="#1E293B" stroke="${c.stroke}" stroke-width="0.8" />
+        <circle cx="7.4" cy="23.6" r="1.3" fill="#CBD5E1" />
+        <circle cx="22.8" cy="23.6" r="3.1" fill="#1E293B" stroke="${c.stroke}" stroke-width="0.8" />
+        <circle cx="22.8" cy="23.6" r="1.3" fill="#CBD5E1" />
       </g>`;
     },
   },
@@ -1642,29 +1895,84 @@ export const transportSignsIcons: WimojiIconDef[] = [
     category: 'transport-maps',
     tags: ['pickup truck', 'pickup', 'truck', 'vehicle', 'ute', 'cargo', 'flatbed', 'transport', 'automobile', '🛻'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#94A3B8', stroke: '#1E293B' });
+      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#94A3B8', fillAccent: '#38BDF8', stroke: '#1E3A8A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="8" cy="23" r="3" />
-          <circle cx="23" cy="23" r="3" />
-          <path d="M3 18h2l3-6h7l2 6h11v5h-2m-6 0H11m-6 0H3z" />
-          <path d="M9 13.5h5v4.5H7.5z" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-pickup-clip-${opts.style}`;
+
+      // Side-profile pickup truck facing left with sloped hood, cab, and lower open cargo bed
+      const bodyPath = 'M2.8 16.4 C2.8 14.8 3.6 13.8 5.2 13.5 L8.6 12.9 L11.2 8.4 C11.7 7.6 12.5 7.2 13.5 7.2 H18.2 C19.0 7.2 19.6 7.8 19.6 8.6 V13.2 H28.0 C28.7 13.2 29.2 13.7 29.2 14.4 V20.8 C29.2 21.4 28.8 21.8 28.0 21.8 H26.2 A3.3 3.3 0 0 0 19.8 21.8 H11.4 A3.3 3.3 0 0 0 5.0 21.8 H3.5 C3.0 21.8 2.8 21.4 2.8 20.8 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${bodyPath}" />
+          <!-- Cab Window -->
+          <path d="M10.4 13.0 L12.4 9.0 H17.6 V13.0 Z" stroke-width="${fine}" />
+          <!-- Door Seam & Cargo Bed Rail -->
+          <line x1="18.2" y1="13.2" x2="18.2" y2="21.4" stroke-width="${fine}" />
+          <line x1="19.6" y1="14.6" x2="29.0" y2="14.6" stroke-width="${fine}" />
+          <!-- Wheels -->
+          <circle cx="8.2" cy="22.0" r="3.1" />
+          <circle cx="8.2" cy="22.0" r="1.2" stroke-width="${fine}" />
+          <circle cx="23.0" cy="22.0" r="3.1" />
+          <circle cx="23.0" cy="22.0" r="1.2" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${bodyPath}" fill="${c.primary}" />
+          <path d="M10.4 13.0 L12.4 9.0 H17.6 V13.0 Z" fill="#FFFFFF" />
+          <line x1="19.6" y1="14.5" x2="28.8" y2="14.5" stroke="#FFFFFF" stroke-width="0.9" />
+          <circle cx="8.2" cy="22.0" r="3.1" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.85" />
+          <circle cx="8.2" cy="22.0" r="1.2" fill="#FFFFFF" />
+          <circle cx="23.0" cy="22.0" r="3.1" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.85" />
+          <circle cx="23.0" cy="22.0" r="1.2" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const truckFill = c.primary;
+      const bedTrim = isDuotone ? c.secondary : '#1E40AF';
+      const glassFill = isDuotone ? c.secondary : c.accent;
+      const metalTrim = isDuotone ? c.secondary : c.secondary;
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Heavy Duty Wheels -->
-        <circle cx="8.5" cy="23" r="3.5" fill="#0F172A" stroke="${c.stroke}" stroke-width="1" />
-        <circle cx="8.5" cy="23" r="1.6" fill="${c.secondary}" />
-        <circle cx="23.5" cy="23" r="3.5" fill="#0F172A" stroke="${c.stroke}" stroke-width="1" />
-        <circle cx="23.5" cy="23" r="1.6" fill="${c.secondary}" />
-        <!-- Truck Cab & Open Bed Body -->
-        <path d="M2.5 18h2.5l2.8-6.5c.3-.8 1-1.5 2-1.5h6.7c.8 0 1.5.5 1.8 1.2l1.7 6.8h8c.6 0 1 .4 1 1v4h-2.2c-.3-1.8-1.8-3.2-3.8-3.2s-3.5 1.4-3.8 3.2h-6.4c-.3-1.8-1.8-3.2-3.8-3.2S5.5 21.2 5.2 23H2.5z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.9" />
-        <!-- Driver Windshield & Window -->
-        <polygon points="9.5,11.5 15.5,11.5 14.5,17 7.5,17" fill="#38BDF8" stroke="${c.stroke}" stroke-width="0.6" />
-        <!-- Headlight & Taillight -->
-        <rect x="2.5" y="18.5" width="1.5" height="2" rx="0.5" fill="#FEF08A" />
-        <rect x="27.5" y="18.5" width="1.5" height="2" rx="0.5" fill="#EF4444" />
+        <defs>
+          <clipPath id="${clipId}">
+            <path d="${bodyPath}" />
+          </clipPath>
+        </defs>
+
+        <!-- Pickup Body Shell -->
+        <path d="${bodyPath}" fill="${truckFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#${clipId})">
+          <!-- Lower Body Shadow & Cargo Bed Rail -->
+          <rect x="2.5" y="19.2" width="27" height="3.2" fill="${bedTrim}" opacity="0.32" />
+          <rect x="19.4" y="13.0" width="10.0" height="1.5" fill="#1E293B" opacity="0.55" />
+          <!-- Door Seam & Handle -->
+          <line x1="18.2" y1="13.2" x2="18.2" y2="21.4" stroke="${c.stroke}" stroke-width="0.7" opacity="0.55" />
+          <line x1="15.4" y1="15.0" x2="17.0" y2="15.0" stroke="#0F172A" stroke-width="0.9" />
+          <!-- Front Chrome Bumper & Rear Bumper -->
+          <rect x="2.6" y="19.4" width="2.8" height="2.2" rx="0.5" fill="${metalTrim}" />
+          <rect x="26.4" y="19.4" width="3.0" height="2.2" rx="0.5" fill="${metalTrim}" />
+          <!-- Headlight & Taillight -->
+          <rect x="2.8" y="15.0" width="1.8" height="2.2" rx="0.5" fill="#FEF08A" />
+          <rect x="27.8" y="15.2" width="1.4" height="2.4" rx="0.4" fill="#EF4444" />
+        </g>
+        <path d="${bodyPath}" fill="none" stroke="${c.stroke}" stroke-width="0.95" />
+
+        <!-- Tinted Cab Window -->
+        <path d="M10.4 13.0 L12.4 9.0 H17.6 V13.0 Z" fill="${glassFill}" stroke="${c.stroke}" stroke-width="0.6" />
+
+        <!-- Off-Road Tires & Alloy Hubs -->
+        <circle cx="8.2" cy="22.0" r="3.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.75" />
+        <circle cx="8.2" cy="22.0" r="1.35" fill="#CBD5E1" />
+        <circle cx="23.0" cy="22.0" r="3.1" fill="#1E293B" stroke="#0F172A" stroke-width="0.75" />
+        <circle cx="23.0" cy="22.0" r="1.35" fill="#CBD5E1" />
       </g>`;
     },
   },

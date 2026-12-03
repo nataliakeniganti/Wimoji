@@ -5,32 +5,13 @@ function getZodiacButton(
   opts: WimojiStyleOptions,
   c: { primary: string; secondary: string; stroke: string }
 ): { buttonMarkup: string; strokeCol: string } {
-  const isOutline = opts.style === 'outline';
-  const isDuotone = opts.style === 'duotone';
-  const isSilhouette = opts.style === 'silhouette';
+  const sw = opts.strokeWidth ?? 2;
+  const o = opts.style === 'outline';
+  const strokeCol = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
-  if (isOutline) {
-    return {
-      buttonMarkup: `<rect x="4" y="4" width="24" height="24" rx="6" fill="none" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" />`,
-      strokeCol: c.stroke,
-    };
-  }
-  if (isDuotone) {
-    return {
-      buttonMarkup: `<rect x="4" y="4" width="24" height="24" rx="6" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" />`,
-      strokeCol: c.primary,
-    };
-  }
-  if (isSilhouette) {
-    return {
-      buttonMarkup: `<rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" />`,
-      strokeCol: '#FFFFFF',
-    };
-  }
-  // vibrant color mode
   return {
-    buttonMarkup: `<rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" />`,
-    strokeCol: '#FFFFFF',
+    buttonMarkup: `<rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />`,
+    strokeCol,
   };
 }
 
@@ -43,7 +24,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['aries', 'ram', 'zodiac', 'horoscope', 'astrology', 'fire sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#FEE2E2', stroke: '#DC2626' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -58,7 +39,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['taurus', 'bull', 'zodiac', 'horoscope', 'astrology', 'earth sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', fillSecondary: '#D1FAE5', stroke: '#059669' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -76,7 +57,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['gemini', 'twins', 'zodiac', 'horoscope', 'astrology', 'air sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', fillSecondary: '#FEF3C7', stroke: '#D97706' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -96,7 +77,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['cancer', 'crab', 'zodiac', 'horoscope', 'astrology', 'water sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#06B6D4', fillSecondary: '#CFFAFE', stroke: '#0891B2' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -116,7 +97,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['leo', 'lion', 'zodiac', 'horoscope', 'astrology', 'fire sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F97316', fillSecondary: '#FFEDD5', stroke: '#EA580C' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -134,7 +115,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['virgo', 'maiden', 'zodiac', 'horoscope', 'astrology', 'earth sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#84CC16', fillSecondary: '#ECFCCB', stroke: '#65A30D' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -154,7 +135,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['libra', 'scales', 'balance', 'zodiac', 'horoscope', 'astrology', 'air sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#DBEAFE', stroke: '#2563EB' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -172,7 +153,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['scorpio', 'scorpion', 'zodiac', 'horoscope', 'astrology', 'water sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', fillSecondary: '#EDE9FE', stroke: '#7C3AED' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -192,7 +173,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['sagittarius', 'archer', 'arrow', 'zodiac', 'horoscope', 'astrology', 'fire sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EC4899', fillSecondary: '#FCE7F3', stroke: '#DB2777' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -211,7 +192,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['capricorn', 'goat', 'zodiac', 'horoscope', 'astrology', 'earth sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#78716C', fillSecondary: '#F5F5F4', stroke: '#57534E' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -229,7 +210,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['aquarius', 'water bearer', 'waves', 'zodiac', 'horoscope', 'astrology', 'air sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#0284C7', fillSecondary: '#E0F2FE', stroke: '#0369A1' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -247,7 +228,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['pisces', 'fishes', 'zodiac', 'horoscope', 'astrology', 'water sign'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#14B8A6', fillSecondary: '#CCFBF1', stroke: '#0D9488' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 
@@ -266,7 +247,7 @@ export const zodiacIcons: WimojiIconDef[] = [
     category: 'zodiac',
     tags: ['ophiuchus', 'serpent bearer', '13th zodiac', 'constellation', 'astrology'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#9333EA', fillSecondary: '#F3E8FF', stroke: '#7E22CE' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#EDE9FE', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const { buttonMarkup, strokeCol } = getZodiacButton(opts, c);
 

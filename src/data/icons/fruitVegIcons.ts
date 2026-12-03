@@ -581,34 +581,56 @@ export const fruitVegIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['beans', 'kidney beans', 'legume', 'food', 'protein', 'chili', 'mexican', '🫘'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#991B1B', fillSecondary: '#DC2626', fillAccent: '#FEF08A', stroke: '#450A0A' });
+      const c = resolveColors(opts, { fillPrimary: '#991B1B', fillSecondary: '#B91C1C', fillAccent: '#FEF3C7', stroke: '#450A0A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Left Kidney Bean -->
-          <path d="M10 8c-3 3-4 8-1 12 2 3 6 3 7 1 2-2 1-5 0-7-1-3 0-5 2-6 1-2-1-3-4-2-2 0-3 1-4 2z" />
-          <circle cx="12" cy="14" r="0.8" />
-          <!-- Right Kidney Bean -->
-          <path d="M22 10c3 3 4 8 1 12-2 3-6 3-7 1-2-2-1-5 0-7 1-3 0-5-2-6-1-2 1-3 4-2 2 0 3 1 4 2z" />
-          <circle cx="20" cy="16" r="0.8" />
-          <!-- Bottom Center Kidney Bean -->
-          <path d="M12 24c3-2 8-2 11 1 2 2 2 5-1 6-3 1-5 0-7 0-3-1-5 0-6-1-2-1-1-3 0-4 1-1 2-2 3-2z" />
-          <circle cx="17" cy="27" r="0.8" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const beanShape = 'M1.2 -5.2 C-2.8 -6.2 -5.2 -2.6 -5.0 0.8 C-4.8 4.4 -2.2 6.4 1.4 5.4 C3.4 4.8 3.6 2.8 2.2 1.8 C1.2 1.0 1.2 -1.0 2.2 -1.8 C3.6 -2.8 3.4 -4.8 1.2 -5.2 Z';
+      const placements = [
+        { tx: 9.5, ty: 10.5, rot: -25, fill: c.primary },
+        { tx: 22.2, ty: 11.5, rot: 22, fill: isDuotone ? c.secondary : '#B91C1C' },
+        { tx: 15.5, ty: 22.8, rot: 78, fill: isDuotone ? c.primary : '#7F1D1D' },
+      ];
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          ${placements
+            .map(
+              (p) => `<g transform="translate(${p.tx} ${p.ty}) rotate(${p.rot})">
+            <path d="${beanShape}" />
+            <path d="M1.7 -1.2 V1.2" stroke-width="${Math.max(1, sw * 0.75)}" />
+          </g>`
+            )
+            .join('')}
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Left Kidney Bean -->
-        <path d="M10 8c-3 3-4 8-1 12 2 3 6 3 7 1 2-2 1-5 0-7-1-3 0-5 2-6 1-2-1-3-4-2-2 0-3 1-4 2z" fill="${c.primary}" stroke="#450A0A" stroke-width="1" />
-        <ellipse cx="8.5" cy="14" rx="1.2" ry="3" transform="rotate(-20 8.5 14)" fill="#FFFFFF" opacity="0.25" />
-        <ellipse cx="12.5" cy="14" rx="0.8" ry="1.2" transform="rotate(15 12.5 14)" fill="${c.accent}" />
-        <!-- Right Kidney Bean -->
-        <path d="M22 10c3 3 4 8 1 12-2 3-6 3-7 1-2-2-1-5 0-7 1-3 0-5-2-6-1-2 1-3 4-2 2 0 3 1 4 2z" fill="${c.primary}" stroke="#450A0A" stroke-width="1" />
-        <ellipse cx="23.5" cy="16" rx="1.2" ry="3" transform="rotate(20 23.5 16)" fill="#FFFFFF" opacity="0.25" />
-        <ellipse cx="19.5" cy="16" rx="0.8" ry="1.2" transform="rotate(-15 19.5 16)" fill="${c.accent}" />
-        <!-- Bottom Center Bean -->
-        <path d="M12 24c3-2 8-2 11 1 2 2 2 5-1 6-3 1-5 0-7 0-3-1-5 0-6-1-2-1-1-3 0-4 1-1 2-2 3-2z" fill="${c.secondary}" stroke="#450A0A" stroke-width="1" />
-        <ellipse cx="17" cy="28.5" rx="2.5" ry="1" fill="#FFFFFF" opacity="0.25" />
-        <ellipse cx="17" cy="26" rx="1.2" ry="0.8" fill="${c.accent}" />
+
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}">
+          ${placements
+            .map(
+              (p) => `<g transform="translate(${p.tx} ${p.ty}) rotate(${p.rot})">
+            <path d="${beanShape}" />
+            <ellipse cx="1.8" cy="0" rx="0.7" ry="1.6" fill="#FFFFFF" />
+          </g>`
+            )
+            .join('')}
+        </g>`;
+      }
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        ${placements
+          .map(
+            (p) => `<g transform="translate(${p.tx} ${p.ty}) rotate(${p.rot})">
+          <path d="${beanShape}" fill="${p.fill}" stroke="${c.stroke}" stroke-width="1.1" />
+          <path d="M-2.8 -3.0 C-3.6 -1.2 -3.6 1.4 -2.5 3.2" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity="0.28" />
+          <ellipse cx="1.8" cy="0" rx="0.75" ry="1.7" fill="${isDuotone ? c.stroke : c.accent}" />
+        </g>`
+          )
+          .join('')}
       </g>`;
     },
   },

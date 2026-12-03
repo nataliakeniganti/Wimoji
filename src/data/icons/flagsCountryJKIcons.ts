@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
 } from './flagsCountryAIcons';
 
 export const flagsCountryJKIcons: WimojiIconDef[] = [
@@ -459,6 +460,7 @@ export const flagsCountryJKIcons: WimojiIconDef[] = [
       const s = opts.style === 'silhouette';
 
       const starYs = [13.2, 15.05, 16.95, 18.8];
+      const kmCrescent = crescentPath(6.2, 16.0, 3.3, 2.68, 0.92, 0);
 
       if (o) {
         const thin = Math.max(0.8, sw * 0.42);
@@ -468,7 +470,7 @@ export const flagsCountryJKIcons: WimojiIconDef[] = [
           <line x1="8.6" y1="11" x2="30" y2="11" stroke-width="${thin}" />
           <line x1="15.2" y1="16" x2="30" y2="16" stroke-width="${thin}" />
           <line x1="8.6" y1="21" x2="30" y2="21" stroke-width="${thin}" />
-          <path d="M7.8 12.6 A3.4 3.4 0 1 0 7.8 19.4 A2.6 2.6 0 1 1 7.8 12.6 Z" stroke-width="${thin}" />
+          <path d="${kmCrescent}" stroke-width="${thin}" />
         </g>`;
       }
 
@@ -480,8 +482,8 @@ export const flagsCountryJKIcons: WimojiIconDef[] = [
           <line x1="15.2" y1="16" x2="30" y2="16" stroke="#FFFFFF" stroke-width="0.85" />
           <line x1="8.6" y1="21" x2="30" y2="21" stroke="#FFFFFF" stroke-width="0.85" />
           <polygon points="2,6 15.2,16 2,26" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.95" />
-          <path d="M7.8 12.5 A3.5 3.5 0 1 0 7.8 19.5 A2.8 2.8 0 1 1 7.8 12.5 Z" fill="#FFFFFF" />
-          ${starYs.map((sy) => `<circle cx="9.2" cy="${sy}" r="0.55" fill="#FFFFFF" />`).join('')}
+          <path d="${kmCrescent}" fill="#FFFFFF" />
+          ${starYs.map((sy) => `<circle cx="9.3" cy="${sy}" r="0.55" fill="#FFFFFF" />`).join('')}
         </g>`;
       }
 
@@ -492,8 +494,8 @@ export const flagsCountryJKIcons: WimojiIconDef[] = [
         <rect x="${FLAG_X}" y="16" width="${FLAG_W}" height="5.1" fill="${d ? c.primary : '#CE1126'}" />
         <rect x="${FLAG_X}" y="21" width="${FLAG_W}" height="5.1" fill="${d ? c.secondary : '#3A75C4'}" />
         <polygon points="2,6 15.2,16 2,26" fill="${d ? c.primary : '#3D8E33'}" />
-        <path d="M7.8 12.5 A3.5 3.5 0 1 0 7.8 19.5 A2.8 2.8 0 1 1 7.8 12.5 Z" fill="#FFFFFF" />
-        ${starYs.map((sy) => `<circle cx="9.2" cy="${sy}" r="0.55" fill="#FFFFFF" />`).join('')}
+        <path d="${kmCrescent}" fill="#FFFFFF" />
+        ${starYs.map((sy) => `<circle cx="9.3" cy="${sy}" r="0.55" fill="#FFFFFF" />`).join('')}
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },

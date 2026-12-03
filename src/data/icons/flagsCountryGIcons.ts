@@ -727,10 +727,16 @@ export const flagsCountryGIcons: WimojiIconDef[] = [
         `<g>
           <circle cx="16" cy="16" r="2.7" fill="none" stroke="${leafCol}" stroke-width="1.05" stroke-dasharray="6.5 2.0" stroke-dashoffset="-1.0" />
           <path d="M14.4 17.6 L17.6 14.4 M17.6 17.6 L14.4 14.4" stroke="#94A3B8" stroke-width="0.65" stroke-linecap="round" />
-          <rect x="14.9" y="14.9" width="2.2" height="2.2" rx="0.4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.4" />
+          <rect x="14.5" y="14.6" width="3.0" height="2.8" rx="0.4" fill="#FEF3C7" stroke="#B45309" stroke-width="0.4" />
+          <text x="16" y="15.85" font-size="0.55" font-weight="900" text-anchor="middle" fill="#1E293B">LIBERTAD</text>
+          <text x="16" y="16.75" font-size="0.58" font-weight="900" text-anchor="middle" fill="#1E293B">1821</text>
         </g>`,
         `<circle cx="16" cy="16" r="2.3" stroke="${strokeCol}" stroke-width="${thinSw}" fill="none" />`,
-        `<circle cx="16" cy="16" r="2.4" fill="#FFFFFF" />`
+        `<g>
+          <circle cx="16" cy="16" r="2.6" fill="#FFFFFF" />
+          <text x="16" y="15.85" font-size="0.54" font-weight="900" text-anchor="middle" fill="#1E293B">LIBERTAD</text>
+          <text x="16" y="16.75" font-size="0.56" font-weight="900" text-anchor="middle" fill="#1E293B">1821</text>
+        </g>`
       );
     },
   },
@@ -765,16 +771,17 @@ export const flagsCountryGIcons: WimojiIconDef[] = [
         return `${badge}<g>
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <path d="${almond}" fill="#FFFFFF" />
-          <circle cx="16" cy="15.8" r="1.2" fill="${c.primary}" />
+          <text x="16" y="16.45" font-size="1.05" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="${c.primary}">GUAM</text>
         </g>`;
       }
 
+      const redCol = d ? c.secondary : '#BF0D3E';
       return `${badge}<defs>
         <clipPath id="wimoji-flag-gu-clip"><rect ${FLAG_RECT_ATTRS} /></clipPath>
         <clipPath id="wimoji-flag-gu-seal"><path d="${almond}" /></clipPath>
       </defs>
       <g clip-path="url(#wimoji-flag-gu-clip)">
-        <rect ${FLAG_RECT_ATTRS} fill="${d ? c.secondary : '#BF0D3E'}" />
+        <rect ${FLAG_RECT_ATTRS} fill="${redCol}" />
         <rect x="3.5" y="7.5" width="25.0" height="17.0" rx="2.0" fill="${d ? c.primary : '#00205B'}" />
         <g clip-path="url(#wimoji-flag-gu-seal)">
           <rect x="12.5" y="10.5" width="7" height="6.5" fill="#7DD3FC" />
@@ -782,8 +789,10 @@ export const flagsCountryGIcons: WimojiIconDef[] = [
           <path d="M13.5 18.6 Q16 17.5 18.5 18.6" fill="#FDE68A" />
           <path d="M16.2 17.8 C16.0 16.0 16.4 14.5 16.8 13.4" fill="none" stroke="#78350F" stroke-width="0.85" />
           <path d="M15.2 13.6 Q16.8 12.6 18.2 13.8" fill="none" stroke="#16A34A" stroke-width="0.95" stroke-linecap="round" />
+          <rect x="13.6" y="15.35" width="4.8" height="1.35" rx="0.4" fill="#FFFFFF" opacity="0.88" />
+          <text x="16" y="16.38" font-size="1.02" font-weight="900" letter-spacing="0.04" text-anchor="middle" fill="${redCol}">GUAM</text>
         </g>
-        <path d="${almond}" fill="none" stroke="${d ? c.secondary : '#BF0D3E'}" stroke-width="0.85" />
+        <path d="${almond}" fill="none" stroke="${redCol}" stroke-width="0.85" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },

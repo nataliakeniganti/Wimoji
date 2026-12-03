@@ -12,21 +12,42 @@ export const facesHandsIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#FFCA28', fillSecondary: '#37474F', stroke: '#F57F17' });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="${opts.strokeLinecap ?? 'round'}" stroke-linejoin="${opts.strokeLinejoin ?? 'round'}" fill="none">
           <circle cx="16" cy="16" r="12" />
-          <path d="M9.5 13.5c.8-1.8 2.7-1.8 3.8 0" stroke-width="${opts.strokeWidth + 0.3}" />
-          <path d="M18.7 13.5c.8-1.8 2.7-1.8 3.8 0" stroke-width="${opts.strokeWidth + 0.3}" />
+          <path d="M9.5 13.5c.8-1.8 2.7-1.8 3.8 0" stroke-width="${sw + 0.3}" />
+          <path d="M18.7 13.5c.8-1.8 2.7-1.8 3.8 0" stroke-width="${sw + 0.3}" />
           <path d="M10 18c1.5 3.5 4.5 4.5 6 4.5s4.5-1 6-4.5" />
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <circle cx="16" cy="16" r="12.5" />
+          <g stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none">
+            <path d="M9.5 13.5c.8-1.8 2.7-1.8 3.8 0" />
+            <path d="M18.7 13.5c.8-1.8 2.7-1.8 3.8 0" />
+            <path d="M10.5 18c1.3 3.5 3.8 4.2 5.5 4.2s4.2-.7 5.5-4.2" />
+          </g>
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const blushColor = isDuotone ? c.secondary : '#FF7043';
+      const blushGradId = `wimoji-smiling-face-blush${isDuotone ? '-duotone' : ''}`;
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <!-- Google Noto Style Warm Base Circle with Rim -->
         <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <circle cx="16" cy="15" r="11" fill="#FFE082" opacity="0.35" />
         <!-- Soft Rosy Blush Cheeks -->
-        <ellipse cx="9" cy="17.8" rx="2.6" ry="1.6" fill="#FF7043" opacity="0.5" />
-        <ellipse cx="23" cy="17.8" rx="2.6" ry="1.6" fill="#FF7043" opacity="0.5" />
+        <ellipse cx="9" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
+        <ellipse cx="23" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
         <!-- Soft Curved Eyebrows -->
         <path d="M9.5 9.8c1-.8 2.8-.8 3.8 0" stroke="#795548" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />
         <path d="M18.7 9.8c1-.8 2.8-.8 3.8 0" stroke="#795548" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />

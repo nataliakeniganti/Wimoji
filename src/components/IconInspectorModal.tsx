@@ -10,6 +10,7 @@ import {
   ZoomIn,
   Sliders,
   Sparkles,
+  ExternalLink,
 } from 'lucide-react';
 import { WimojiIconDef, WimojiStyleOptions } from '../types/wimoji';
 import {
@@ -21,7 +22,7 @@ import {
   renderWimojiInner,
 } from '../utils/svgGenerator';
 import { getEmojibaseMeta } from '../utils/emojibaseMetadata';
-import { CATEGORIES } from '../data/constants';
+import { CATEGORIES, WIMOJI_VENDOR_URLS } from '../data/constants';
 
 interface IconInspectorModalProps {
   icon: WimojiIconDef | null;
@@ -368,6 +369,45 @@ export const IconInspectorModal: React.FC<IconInspectorModalProps> = ({
               <div className="rounded-lg border border-neutral-800 bg-neutral-900/40 p-2.5">
                 <p className="text-[10px] text-neutral-500">Vendor ID</p>
                 <p className="font-mono font-medium text-neutral-200">wimoji-{icon.id}</p>
+              </div>
+            </div>
+
+            {/* Source & Upcoming Emojipedia Vendor Links */}
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-neutral-800 bg-neutral-900/40 px-3 py-2 text-xs">
+              <div className="flex flex-wrap items-center gap-2 min-w-0">
+                <span className="text-[11px] text-neutral-500">Emojipedia Vendor:</span>
+                <a
+                  href={WIMOJI_VENDOR_URLS.emojipediaVendor}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] text-amber-300 hover:text-amber-200 underline underline-offset-2 truncate"
+                >
+                  <span>{WIMOJI_VENDOR_URLS.emojipediaVendor}</span>
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+                <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+                  {WIMOJI_VENDOR_URLS.statusLabel}
+                </span>
+              </div>
+              <div className="flex items-center gap-3 shrink-0">
+                <a
+                  href={WIMOJI_VENDOR_URLS.githubRepo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-amber-300 transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+                <a
+                  href={WIMOJI_VENDOR_URLS.emojipediaSupport}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-400 hover:text-amber-300 transition-colors"
+                >
+                  <span>Ask Emojipedia support</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
             </div>
 

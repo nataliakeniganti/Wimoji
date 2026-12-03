@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Copy, Check, Terminal, FileCode, CheckCircle2, ShieldCheck, Sparkles, Database, Package } from 'lucide-react';
+import { Copy, Check, Terminal, FileCode, CheckCircle2, ShieldCheck, Sparkles, Database, Package, ExternalLink, Globe, Star, GitBranch } from 'lucide-react';
 import { ALL_WIMOJI_ICONS } from '../data/wimojiIcons';
+import { WIMOJI_VENDOR_URLS } from '../data/constants';
 import { getEmojibaseCoverage } from '../utils/emojibaseMetadata';
 
 type PackageManager = 'npm' | 'pnpm' | 'yarn' | 'bun';
@@ -90,6 +91,117 @@ export function DashboardHeader() {
           <p className="text-xs text-neutral-400 leading-relaxed">
             Indexed with <code className="text-neutral-200">emojibase-data</code> for official Unicode CLDR annotations, <code className="text-neutral-200">:shortcodes:</code>, emoticon shortcuts, and Unicode version metadata.
           </p>
+        </div>
+      </div>
+
+      {/* Source & Directory Links */}
+      <div className="space-y-3">
+        {/* GitHub Repository */}
+        <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <GitBranch className="h-4 w-4 text-amber-400 shrink-0" />
+              <h2 className="text-sm font-bold text-white">GitHub Repository</h2>
+              <span className="rounded border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-emerald-300">
+                CC BY 4.0
+              </span>
+            </div>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              Source repository, SVG catalog (<code className="text-neutral-300">color/svg/</code>), and PNG exports (<code className="text-neutral-300">color/png/</code>):{' '}
+              <a
+                href={WIMOJI_VENDOR_URLS.githubRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-amber-300 hover:text-amber-200 underline underline-offset-2 break-all"
+              >
+                {WIMOJI_VENDOR_URLS.githubRepo}
+              </a>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => copyCode(WIMOJI_VENDOR_URLS.githubRepo, 98)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2 text-xs font-medium text-neutral-300 hover:border-neutral-700 hover:text-white transition-colors"
+            >
+              {copiedIndex === 98 ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Copied URL</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-neutral-400" />
+                  <span>Copy URL</span>
+                </>
+              )}
+            </button>
+            <a
+              href={WIMOJI_VENDOR_URLS.githubRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 transition-colors"
+            >
+              <Star className="h-3.5 w-3.5" />
+              <span>Star on GitHub</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Emojipedia Vendor URL */}
+        <div className="rounded-xl border border-neutral-800 bg-neutral-900/40 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <Globe className="h-4 w-4 text-amber-400 shrink-0" />
+              <h2 className="text-sm font-bold text-white">Emojipedia Vendor URL</h2>
+              <span className="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wide text-amber-300">
+                {WIMOJI_VENDOR_URLS.statusLabel}
+              </span>
+            </div>
+            <p className="text-xs text-neutral-400 leading-relaxed">
+              Reserved vendor directory URL is{' '}
+              <a
+                href={WIMOJI_VENDOR_URLS.emojipediaVendor}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-amber-300 hover:text-amber-200 underline underline-offset-2"
+              >
+                {WIMOJI_VENDOR_URLS.emojipediaVendor}
+              </a>{' '}
+              — not yet active; please ask Emojipedia support to add Wimoji vendor support.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => copyCode(WIMOJI_VENDOR_URLS.emojipediaVendor, 99)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-neutral-950 px-3 py-2 text-xs font-medium text-neutral-300 hover:border-neutral-700 hover:text-white transition-colors"
+            >
+              {copiedIndex === 99 ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Copied URL</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-neutral-400" />
+                  <span>Copy URL</span>
+                </>
+              )}
+            </button>
+            <a
+              href={WIMOJI_VENDOR_URLS.emojipediaSupport}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 hover:text-amber-200 transition-colors"
+            >
+              <span>Ask Emojipedia Support</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </div>
 

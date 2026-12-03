@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
   renderHorizontalTriband,
 } from './flagsCountryAIcons';
 
@@ -673,14 +674,16 @@ export const flagsCountryBIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const crescent = crescentPath(16.0, 15.8, 3.4, 2.82, 0.95, -90);
+
       if (o) {
         return `${badge}<defs><clipPath id="wimoji-flag-bn-out-clip"><rect ${FLAG_RECT_ATTRS} /></clipPath></defs>
         <g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <g clip-path="url(#wimoji-flag-bn-out-clip)">
             <path d="M2 8.2 L30 19.6 M2 11.4 L30 22.8 M2 14.4 L30 25.8" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           </g>
-          <circle cx="16" cy="16" r="3.4" fill="#FFFFFF" stroke="${c.stroke}" stroke-width="${Math.max(1, sw * 0.55)}" />
-          <path d="M16 12.2 V19.8" stroke-width="${Math.max(0.9, sw * 0.45)}" />
+          <path d="${crescent}" fill="#FFFFFF" stroke="${c.stroke}" stroke-width="${Math.max(0.85, sw * 0.42)}" />
+          <path d="M16 12.0 V18.8 M14.0 13.0 H18.0 L16 11.7 Z M12.2 13.6 C12.2 15.8 12.8 17.8 13.5 18.4 M19.8 13.6 C19.8 15.8 19.2 17.8 18.5 18.4 M13.8 20.1 H18.2" stroke-width="${Math.max(0.8, sw * 0.4)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -691,25 +694,30 @@ export const flagsCountryBIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <polygon points="2,8.0 30,19.4 30,22.8 2,11.4" fill="#FFFFFF" />
           <polygon points="2,11.4 30,22.8 30,25.8 2,14.4" fill="#FFFFFF" opacity="0.55" />
-          <circle cx="16" cy="16" r="4.0" fill="${c.primary}" />
-          <path d="M13.2 16.2 A2.8 2.8 0 1 0 18.8 16.2 A2.1 2.1 0 1 1 13.2 16.2 Z" fill="#FFFFFF" />
-          <rect x="15.3" y="12.6" width="1.4" height="4.8" rx="0.5" fill="#FFFFFF" />
+          <circle cx="16" cy="16" r="4.1" fill="${c.primary}" />
+          <path d="${crescent}" fill="#FFFFFF" />
+          <rect x="15.4" y="12.6" width="1.2" height="5.2" rx="0.5" fill="#FFFFFF" />
+          <path d="M13.8 13.2 H18.2 L16.0 11.8 Z" fill="#FFFFFF" />
+          <rect x="13.8" y="19.6" width="4.4" height="1.0" rx="0.4" fill="#FFFFFF" />
         </g>`;
       }
 
       const redCol = d ? c.secondary : '#CF1126';
+      const goldCol = d ? c.primary : '#F7E017';
       return `${badge}<defs><clipPath id="wimoji-flag-bn-clip"><rect ${FLAG_RECT_ATTRS} /></clipPath></defs>
       <g clip-path="url(#wimoji-flag-bn-clip)">
-        <rect ${FLAG_RECT_ATTRS} fill="${d ? c.primary : '#F7E017'}" />
+        <rect ${FLAG_RECT_ATTRS} fill="${goldCol}" />
         <!-- Diagonal White & Black Parallelogram Bands -->
         <polygon points="2,7.8 30,19.2 30,22.6 2,11.2" fill="#FFFFFF" />
         <polygon points="2,11.2 30,22.6 30,26.0 2,14.6" fill="#111827" />
-        <!-- Red National Crest -->
-        <path d="M12.8 16.4 A3.2 3.2 0 1 0 19.2 16.4 A2.5 2.5 0 1 1 12.8 16.4 Z" fill="${redCol}" />
+        <!-- Red National Crest + Arabic Script Detail -->
+        <path d="${crescent}" fill="${redCol}" />
         <path d="M12.2 13.8 C12.2 16.0 12.8 18.2 13.6 18.8 M19.8 13.8 C19.8 16.0 19.2 18.2 18.4 18.8" fill="none" stroke="${redCol}" stroke-width="0.95" stroke-linecap="round" />
         <rect x="15.4" y="12.6" width="1.2" height="5.4" fill="${redCol}" />
         <path d="M13.8 13.2 H18.2 L16.0 11.8 Z" fill="${redCol}" />
-        <rect x="13.8" y="19.5" width="4.4" height="1.1" rx="0.4" fill="${redCol}" />
+        <path d="M14.2 18.1 Q16 18.6 17.8 18.1" stroke="#FFFFFF" stroke-width="0.45" stroke-dasharray="0.9 0.45" fill="none" stroke-linecap="round" />
+        <rect x="13.6" y="19.5" width="4.8" height="1.2" rx="0.4" fill="${redCol}" />
+        <line x1="14.2" y1="20.1" x2="17.8" y2="20.1" stroke="#FFFFFF" stroke-width="0.42" stroke-dasharray="1.0 0.45" stroke-linecap="round" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -820,8 +828,8 @@ export const flagsCountryBIcons: WimojiIconDef[] = [
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <rect ${FLAG_RECT_ATTRS} />
           <polygon points="${diamond}" stroke-width="${Math.max(1, sw * 0.55)}" />
-          <circle cx="16" cy="16" r="4.0" stroke-width="${Math.max(1, sw * 0.55)}" />
-          <path d="M12.2 15.3 Q16.2 14.4 19.8 16.5" stroke-width="${Math.max(0.85, sw * 0.45)}" />
+          <circle cx="16" cy="16" r="4.35" stroke-width="${Math.max(1, sw * 0.55)}" />
+          <path d="M11.8 14.9 L20.2 17.0" stroke-width="${Math.max(0.95, sw * 0.48)}" />
         </g>`;
       }
 
@@ -829,25 +837,32 @@ export const flagsCountryBIcons: WimojiIconDef[] = [
         return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <polygon points="${diamond}" fill="#FFFFFF" />
-          <circle cx="16" cy="16" r="4.1" fill="${c.primary}" />
-          <path d="M12.1 15.3 Q16.2 14.4 19.9 16.5" fill="none" stroke="#FFFFFF" stroke-width="1.15" />
+          <circle cx="16" cy="16" r="4.45" fill="${c.primary}" />
+          <path d="M11.6 14.8 L20.4 17.1" fill="none" stroke="#FFFFFF" stroke-width="1.45" />
+          <g transform="rotate(14.5 16 15.95)">
+            <text x="16" y="16.2" font-size="0.72" font-weight="900" letter-spacing="0.01" text-anchor="middle" fill="${c.primary}">ORDEM E PROGRESSO</text>
+          </g>
         </g>`;
       }
 
+      const greenCol = d ? c.primary : '#009739';
       return `${badge}<defs>
         <clipPath id="wimoji-flag-br-clip"><rect ${FLAG_RECT_ATTRS} /></clipPath>
-        <clipPath id="wimoji-flag-br-globe"><circle cx="16" cy="16" r="4.1" /></clipPath>
+        <clipPath id="wimoji-flag-br-globe"><circle cx="16" cy="16" r="4.45" /></clipPath>
       </defs>
       <g clip-path="url(#wimoji-flag-br-clip)">
-        <rect ${FLAG_RECT_ATTRS} fill="${d ? c.primary : '#009739'}" />
+        <rect ${FLAG_RECT_ATTRS} fill="${greenCol}" />
         <polygon points="${diamond}" fill="${d ? c.secondary : '#FEDD00'}" />
-        <circle cx="16" cy="16" r="4.1" fill="${d ? c.stroke : '#012169'}" />
+        <circle cx="16" cy="16" r="4.45" fill="${d ? c.stroke : '#012169'}" />
         <g clip-path="url(#wimoji-flag-br-globe)">
-          <path d="M11.5 15.2 Q16.2 14.1 20.5 16.6" fill="none" stroke="#FFFFFF" stroke-width="1.25" />
+          <path d="M11.4 14.8 L20.6 17.1" fill="none" stroke="#FFFFFF" stroke-width="1.45" />
+          <g transform="rotate(14.5 16 15.95)">
+            <text x="16" y="16.2" font-size="0.72" font-weight="900" letter-spacing="0.01" text-anchor="middle" fill="${greenCol}">ORDEM E PROGRESSO</text>
+          </g>
         </g>
-        <circle cx="14.5" cy="17.8" r="0.38" fill="#FFFFFF" />
-        <circle cx="16.2" cy="18.3" r="0.38" fill="#FFFFFF" />
-        <circle cx="17.6" cy="17.5" r="0.38" fill="#FFFFFF" />
+        <circle cx="14.4" cy="18.0" r="0.38" fill="#FFFFFF" />
+        <circle cx="16.1" cy="18.6" r="0.38" fill="#FFFFFF" />
+        <circle cx="17.6" cy="17.8" r="0.38" fill="#FFFFFF" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#15803D', 0.45)}`;
     },
@@ -1126,8 +1141,10 @@ export const flagsCountryBIcons: WimojiIconDef[] = [
           <line x1="${FLAG_X}" y1="8.6" x2="${FLAG_X + FLAG_W}" y2="8.6" stroke="#FFFFFF" stroke-width="0.9" />
           <line x1="${FLAG_X}" y1="23.4" x2="${FLAG_X + FLAG_W}" y2="23.4" stroke="#FFFFFF" stroke-width="0.9" />
           <circle cx="16" cy="16" r="5.0" fill="#FFFFFF" />
-          <circle cx="16" cy="16" r="3.4" fill="none" stroke="${c.primary}" stroke-width="0.9" stroke-dasharray="1.5 1.0" />
-          <path d="M14.6 14.7 H17.4 V16.8 C17.4 17.8 16 18.5 16 18.5 C16 18.5 14.6 17.8 14.6 16.8 Z" fill="${c.primary}" />
+          <circle cx="16" cy="15.7" r="3.4" fill="none" stroke="${c.primary}" stroke-width="0.9" stroke-dasharray="1.5 1.0" />
+          <path d="M14.6 14.3 H17.4 V16.4 C17.4 17.4 16 18.1 16 18.1 C16 18.1 14.6 17.4 14.6 16.4 Z" fill="${c.primary}" />
+          <rect x="11.9" y="18.8" width="8.2" height="1.4" rx="0.4" fill="${c.primary}" />
+          <text x="16" y="19.74" font-size="0.54" font-weight="900" text-anchor="middle" fill="#FFFFFF">SUB UMBRA FLOREO</text>
         </g>`;
       }
 
@@ -1136,13 +1153,15 @@ export const flagsCountryBIcons: WimojiIconDef[] = [
         <rect ${FLAG_RECT_ATTRS} fill="${d ? c.primary : '#171696'}" />
         <rect x="${FLAG_X}" y="${FLAG_Y}" width="${FLAG_W}" height="2.6" fill="${d ? c.secondary : '#D90F19'}" />
         <rect x="${FLAG_X}" y="23.4" width="${FLAG_W}" height="2.6" fill="${d ? c.secondary : '#D90F19'}" />
-        <!-- Central White Disc with Green Wreath & Coat of Arms -->
+        <!-- Central White Disc with Green Wreath, Coat of Arms & Motto Scroll -->
         <circle cx="16" cy="16" r="5.2" fill="#FFFFFF" />
-        <circle cx="16" cy="16" r="4.0" fill="none" stroke="${d ? c.primary : '#16A34A'}" stroke-width="1.05" stroke-dasharray="1.6 0.85" />
-        <path d="M14.5 14.6 H17.5 V16.9 C17.5 18.0 16 18.7 16 18.7 C16 18.7 14.5 18.0 14.5 16.9 Z" fill="#FDE68A" stroke="#78350F" stroke-width="0.45" />
-        <path d="M16 13.0 V14.6" stroke="#15803D" stroke-width="0.9" stroke-linecap="round" />
-        <circle cx="13.5" cy="16.2" r="0.65" fill="#92400E" />
-        <circle cx="18.5" cy="16.2" r="0.65" fill="#78350F" />
+        <circle cx="16" cy="15.8" r="4.0" fill="none" stroke="${d ? c.primary : '#16A34A'}" stroke-width="1.0" stroke-dasharray="1.6 0.85" />
+        <path d="M14.5 14.3 H17.5 V16.5 C17.5 17.5 16 18.2 16 18.2 C16 18.2 14.5 17.5 14.5 16.5 Z" fill="#FDE68A" stroke="#78350F" stroke-width="0.45" />
+        <path d="M16 12.8 V14.3" stroke="#15803D" stroke-width="0.9" stroke-linecap="round" />
+        <circle cx="13.5" cy="15.9" r="0.62" fill="#92400E" />
+        <circle cx="18.5" cy="15.9" r="0.62" fill="#78350F" />
+        <rect x="11.9" y="18.8" width="8.2" height="1.4" rx="0.4" fill="#FFFFFF" stroke="#64748B" stroke-width="0.35" />
+        <text x="16" y="19.74" font-size="0.54" font-weight="900" text-anchor="middle" fill="#1E293B">SUB UMBRA FLOREO</text>
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },

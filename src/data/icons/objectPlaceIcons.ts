@@ -10,22 +10,70 @@ export const objectPlaceIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['coffee', 'tea', 'cup', 'hot', 'caffeine', 'mug', 'espresso', 'morning', 'cafe'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#92400E', fillSecondary: '#D97706', stroke: '#78350F' });
+      const c = resolveColors(opts, { fillPrimary: '#78350F', fillSecondary: '#F8FAFC', fillAccent: '#CBD5E1', stroke: '#475569' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <path d="M6 14h14v7a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-7z" />
-          <path d="M20 16h2a3 3 0 0 1 0 6h-2" />
-          <path d="M4 27h18" />
-          <path d="M10 5c0 2 2 3 2 5" />
-          <path d="M15 5c0 2 2 3 2 5" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const cupBody = 'M6.2 13.5 C6.2 20.4 9.2 24.6 14.5 24.6 C19.8 24.6 22.8 20.4 22.8 13.5 Z';
+      const handleArc = 'M22.2 14.8 H24.4 C26.6 14.8 27.6 16.4 27.4 18.4 C27.2 20.4 25.4 21.6 23.2 21.6 H20.8';
+      const steam1 = 'M11.6 9.5 C10.4 7.7 12.6 6.1 11.4 4.1';
+      const steam2 = 'M16.8 9.1 C15.6 7.3 17.8 5.7 16.6 3.7';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Rising Steam Wisps -->
+          <path d="${steam1}" stroke-width="${Math.max(1.1, sw * 0.8)}" />
+          <path d="${steam2}" stroke-width="${Math.max(1.1, sw * 0.8)}" />
+          <!-- Cup Handle -->
+          <path d="M22.5 15.0 H24.5 C26.4 15.0 27.2 16.4 27.0 18.3 C26.8 20.1 25.3 21.2 23.4 21.2 H21.3" />
+          <!-- Cup Rim & Bowl -->
+          <ellipse cx="14.5" cy="13.5" rx="8.3" ry="2.7" />
+          <path d="${cupBody}" />
+          <!-- Saucer -->
+          <path d="M4.2 24.6 C4.2 26.8 8.8 28.2 14.5 28.2 C20.2 28.2 24.8 26.8 24.8 24.6" />
         </g>`;
       }
-      return `${badge}<g>
-        <path d="M6 14h14v7a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5v-7z" fill="${c.primary}" />
-        <path d="M20 16h2.5a3 3 0 0 1 0 6H20" stroke="${c.primary}" stroke-width="2.2" stroke-linecap="round" fill="none" />
-        <path d="M4 27h19" stroke="${c.stroke}" stroke-width="2" stroke-linecap="round" />
-        <path d="M9 6c0 2 1.5 2.5 1.5 4.5M14 5c0 2 1.5 2.5 1.5 4.5" stroke="${c.secondary}" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${steam1}" fill="none" stroke="${c.primary}" stroke-width="1.7" />
+          <path d="${steam2}" fill="none" stroke="${c.primary}" stroke-width="1.7" />
+          <ellipse cx="14.5" cy="25.4" rx="10.8" ry="3.0" fill="${c.primary}" />
+          <path d="${handleArc}" fill="none" stroke="${c.primary}" stroke-width="2.6" />
+          <path d="${cupBody}" fill="${c.primary}" />
+          <ellipse cx="14.5" cy="13.5" rx="8.3" ry="2.7" fill="${c.primary}" />
+          <ellipse cx="14.5" cy="13.7" rx="6.5" ry="1.8" fill="#FFFFFF" />
+          <path d="M7.2 24.2 C9.4 25.4 12.0 25.8 14.5 25.8 C17.0 25.8 19.6 25.4 21.8 24.2" fill="none" stroke="#FFFFFF" stroke-width="1.1" />
+        </g>`;
+      }
+
+      const cupCol = isDuotone ? c.secondary : '#F8FAFC';
+      const cupShade = isDuotone ? c.secondary : '#E2E8F0';
+      const cupStroke = isDuotone ? c.stroke : '#64748B';
+      const coffeeCol = c.primary;
+      const steamCol = isDuotone ? c.primary : '#CBD5E1';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Rising Steam -->
+        <path d="${steam1}" fill="none" stroke="${steamCol}" stroke-width="1.5" opacity="0.85" />
+        <path d="${steam2}" fill="none" stroke="${steamCol}" stroke-width="1.5" opacity="0.85" />
+        <!-- Porcelain Saucer Dish -->
+        <ellipse cx="14.5" cy="25.3" rx="10.8" ry="3.1" fill="${cupShade}" stroke="${cupStroke}" stroke-width="1.1" />
+        <ellipse cx="14.5" cy="24.8" rx="7.2" ry="1.8" fill="none" stroke="${cupStroke}" stroke-width="0.7" opacity="0.45" />
+        <!-- Looped Cup Handle -->
+        <path d="${handleArc}" fill="none" stroke="${cupStroke}" stroke-width="4.2" />
+        <path d="${handleArc}" fill="none" stroke="${cupCol}" stroke-width="2.1" />
+        <!-- Porcelain Cup Body -->
+        <path d="${cupBody}" fill="${cupCol}" stroke="${cupStroke}" stroke-width="1.15" />
+        <!-- Subtle Ceramic Bowl Shading -->
+        <path d="M16.5 24.2 C20.0 23.2 22.0 19.8 22.3 15.0 C21.2 19.8 18.8 23.2 14.8 24.4 Z" fill="${cupShade}" opacity="0.7" />
+        <!-- Elliptical Rim & Dark Coffee Inside -->
+        <ellipse cx="14.5" cy="13.5" rx="8.3" ry="2.7" fill="${cupCol}" stroke="${cupStroke}" stroke-width="1.15" />
+        <ellipse cx="14.5" cy="13.7" rx="6.9" ry="1.95" fill="${coffeeCol}" />
+        <ellipse cx="12.8" cy="13.3" rx="2.7" ry="0.7" fill="${isDuotone ? c.secondary : '#B45309'}" opacity="0.75" />
       </g>`;
     },
   },
@@ -84,22 +132,93 @@ export const objectPlaceIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['church', 'cross', 'chapel', 'building', 'christian', 'place', 'temple'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#64748B', fillSecondary: '#EF4444', stroke: '#334155' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#E2E8F0',
+        fillSecondary: '#EF4444',
+        fillAccent: '#FBBF24',
+        stroke: '#334155',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <path d="M16 3v5M14 5h4" />
-          <path d="M12 9l4-3 4 3v18H12V9z" />
-          <path d="M6 17l6-3v13H6V17z" />
-          <path d="M26 17l-6-3v13h6V17z" />
-          <path d="M14 27v-5h4v5" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.6);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Steeple spire & cross -->
+          <line x1="16" y1="2.2" x2="16" y2="5.6" stroke-width="${fine}" />
+          <line x1="14.6" y1="3.6" x2="17.4" y2="3.6" stroke-width="${fine}" />
+          <polygon points="14,10.8 16,5.6 18,10.8" />
+          <!-- Side aisles -->
+          <path d="M5 19 L7.5 16.5 V27.2 H5 Z" stroke-width="${fine}" />
+          <path d="M27 19 L24.5 16.5 V27.2 H27 Z" stroke-width="${fine}" />
+          <!-- Nave pitched roof & stone facade -->
+          <polygon points="6.5,15.6 16,10.4 25.5,15.6" />
+          <path d="M7.5 15.6 V27.2 H24.5 V15.6" />
+          <!-- Rose window -->
+          <circle cx="16" cy="16.5" r="1.7" stroke-width="${fine}" />
+          <!-- Side stained-glass windows -->
+          <path d="M9.6 22.8 V19.8 A0.8 0.8 0 0 1 11.2 19.8 V22.8 Z" stroke-width="${fine}" />
+          <path d="M20.8 22.8 V19.8 A0.8 0.8 0 0 1 22.4 19.8 V22.8 Z" stroke-width="${fine}" />
+          <!-- Arched church double doors -->
+          <path d="M13.2 27.2 V22.8 C13.2 20.8 18.8 20.8 18.8 22.8 V27.2" />
+          <line x1="16" y1="21.0" x2="16" y2="27.2" stroke-width="${fine}" />
         </g>`;
       }
-      return `${badge}<g>
-        <path d="M6 18l6-3v12H6V18zM26 18l-6-3v12h6V18z" fill="#94A3B8" />
-        <path d="M12 9l4-3 4 3v18H12V9z" fill="${c.primary}" />
-        <path d="M16 2v4M14 4h4" stroke="${c.secondary}" stroke-width="2" stroke-linecap="round" />
-        <path d="M14 27v-5a2 2 0 0 1 4 0v5" fill="#1E293B" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <line x1="16" y1="2.2" x2="16" y2="5.8" stroke="${c.primary}" stroke-width="1.3" />
+          <line x1="14.5" y1="3.6" x2="17.5" y2="3.6" stroke="${c.primary}" stroke-width="1.3" />
+          <polygon points="13.8,10.8 16,5.4 18.2,10.8" fill="${c.primary}" />
+          <path d="M5 18.8 L7.5 16.5 V27.2 H5 Z" fill="${c.primary}" />
+          <path d="M27 18.8 L24.5 16.5 V27.2 H27 Z" fill="${c.primary}" />
+          <polygon points="6.0,15.8 16,10.2 26.0,15.8" fill="${c.primary}" />
+          <rect x="7.5" y="15.8" width="17" height="11.4" fill="${c.primary}" />
+          <path d="M7.5 15.8 L16 11.0 L24.5 15.8" fill="none" stroke="#FFFFFF" stroke-width="0.7" />
+          <circle cx="16" cy="16.6" r="1.7" fill="#FFFFFF" />
+          <path d="M9.6 22.8 V19.8 A0.8 0.8 0 0 1 11.2 19.8 V22.8 Z" fill="#FFFFFF" />
+          <path d="M20.8 22.8 V19.8 A0.8 0.8 0 0 1 22.4 19.8 V22.8 Z" fill="#FFFFFF" />
+          <path d="M13.2 27.2 V22.8 C13.2 20.8 18.8 20.8 18.8 22.8 V27.2 Z" fill="#FFFFFF" />
+          <line x1="16" y1="21.0" x2="16" y2="27.2" stroke="${c.primary}" stroke-width="0.65" />
+        </g>`;
+      }
+
+      const wallFill = isDuotone ? c.primary : '#F8FAFC';
+      const aisleFill = isDuotone ? c.primary : '#E2E8F0';
+      const roofFill = c.secondary;
+      const roofStroke = isDuotone ? c.stroke : '#991B1B';
+      const goldTrim = isDuotone ? c.accent : '#FBBF24';
+      const glassFill = isDuotone ? c.accent : '#38BDF8';
+      const doorFill = isDuotone ? c.stroke : '#78350F';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Golden Cross atop Steeple -->
+        <line x1="16" y1="2.2" x2="16" y2="5.6" stroke="${goldTrim}" stroke-width="1.2" />
+        <line x1="14.5" y1="3.6" x2="17.5" y2="3.6" stroke="${goldTrim}" stroke-width="1.2" />
+        <!-- Steeple Spire & Belfry Band -->
+        <polygon points="13.8,10.8 16,5.5 18.2,10.8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.75" />
+        <rect x="13.8" y="9.6" width="4.4" height="1.5" fill="${goldTrim}" />
+        <!-- Side Aisle Wings -->
+        <path d="M4.8 18.8 L7.5 16.5 V27.2 H4.8 Z" fill="${aisleFill}" stroke="#94A3B8" stroke-width="0.7" />
+        <path d="M27.2 18.8 L24.5 16.5 V27.2 H27.2 Z" fill="${aisleFill}" stroke="#94A3B8" stroke-width="0.7" />
+        <!-- Pitched Roof -->
+        <polygon points="6.0,15.8 16,10.2 26.0,15.8" fill="${roofFill}" stroke="${roofStroke}" stroke-width="0.8" />
+        <!-- Main Stone Facade -->
+        <rect x="7.5" y="15.8" width="17" height="11.4" fill="${wallFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="#CBD5E1" stroke-width="0.8" />
+        <!-- Circular Rose Window -->
+        <circle cx="16" cy="16.6" r="1.75" fill="${glassFill}" stroke="${roofStroke}" stroke-width="0.55" />
+        <path d="M16 15.0 V18.2 M14.4 16.6 H17.6" stroke="#FFFFFF" stroke-width="0.45" opacity="0.85" />
+        <!-- Side Stained-Glass Windows -->
+        <path d="M9.6 22.8 V19.8 A0.8 0.8 0 0 1 11.2 19.8 V22.8 Z" fill="${glassFill}" stroke="#0284C7" stroke-width="0.5" />
+        <path d="M20.8 22.8 V19.8 A0.8 0.8 0 0 1 22.4 19.8 V22.8 Z" fill="${glassFill}" stroke="#0284C7" stroke-width="0.5" />
+        <!-- Arched Wooden Double Doors -->
+        <path d="M13.2 27.2 V22.8 C13.2 20.8 18.8 20.8 18.8 22.8 V27.2 Z" fill="${doorFill}" stroke="#451A03" stroke-width="0.7" />
+        <line x1="16" y1="21.0" x2="16" y2="27.2" stroke="${goldTrim}" stroke-width="0.6" opacity="0.85" />
+        <!-- Stone Threshold Step -->
+        <rect x="11.5" y="27.2" width="9" height="1.3" rx="0.4" fill="#CBD5E1" />
       </g>`;
     },
   },
@@ -175,15 +294,12 @@ export const objectPlaceIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <path d="M9 16l5 5 9-9" stroke-width="${opts.strokeWidth + 0.5}" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" />
-        <path d="M9.5 16l4.5 4.5 8.5-8.5" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M9.5 16l4.5 4.5 8.5-8.5" stroke="${ink}" stroke-width="${o ? sw + 0.5 : 3}" fill="none" />
       </g>`;
     },
   },

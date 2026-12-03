@@ -21,7 +21,8 @@ export type WimojiEmojibaseCategory =
   | 'activities'
   | 'objects'
   | 'symbols'
-  | 'flags';
+  | 'flags'
+  | 'extras-unicode';
 
 export type WimojiLegacyCategory =
   | 'weather'

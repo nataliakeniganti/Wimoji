@@ -100,21 +100,19 @@ export const audioPhoneIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['signal', 'cellular', 'bars', 'network', 'phone', 'wifi', 'reception', 'antenna', '📶'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', fillSecondary: '#334155', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="5" y="21" width="3" height="6" rx="1" />
-          <rect x="11" y="16" width="3" height="11" rx="1" />
-          <rect x="17" y="11" width="3" height="16" rx="1" />
-          <rect x="23" y="6" width="3" height="21" rx="1" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="21" width="3.5" height="6" rx="1" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
-        <rect x="11" y="16" width="3.5" height="11" rx="1" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
-        <rect x="17" y="11" width="3.5" height="16" rx="1" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
-        <rect x="23" y="6" width="3.5" height="21" rx="1" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1.4, sw * 0.85) : 0}">
+          <rect x="7.5" y="20.5" width="2.8" height="4" rx="0.7" />
+          <rect x="12.2" y="16.8" width="2.8" height="7.7" rx="0.7" />
+          <rect x="17" y="13" width="2.8" height="11.5" rx="0.7" />
+          <rect x="21.7" y="9" width="2.8" height="15.5" rx="0.7" />
+        </g>
       </g>`;
     },
   },
@@ -174,18 +172,17 @@ export const audioPhoneIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['vibrate', 'vibration', 'phone', 'mobile', 'silent', 'shake', 'haptic', '📳'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#1E293B', fillSecondary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F97316', stroke: '#EA580C' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="10" y="5" width="12" height="22" rx="2.5" />
-          <path d="M6 10l-2 2 2 2-2 2 2 2 M26 10l2 2-2 2 2 2-2 2" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="10" y="5" width="12" height="22" rx="2.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
-        <rect x="12" y="8.5" width="8" height="13" rx="1" fill="#38BDF8" opacity="0.3" />
-        <path d="M6 10l-2 2 2 2-2 2 2 2 M26 10l2 2-2 2 2 2-2 2" stroke="${c.secondary}" stroke-width="1.8" fill="none" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <rect x="11.5" y="8" width="9" height="16" rx="1.8" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+        <rect x="13" y="10.2" width="6" height="10.2" rx="0.6" fill="${o ? 'none' : c.primary}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1, sw * 0.65) : 0}" />
+        <circle cx="16" cy="22.2" r="0.8" fill="${o ? ink : c.primary}" />
+        <path d="M8.8 11.2l-1.8 2.4 1.8 2.4-1.8 2.4 1.8 2.4 M23.2 11.2l1.8 2.4-1.8 2.4 1.8 2.4-1.8 2.4" stroke="${ink}" stroke-width="${o ? Math.max(1.4, sw * 0.85) : 1.7}" fill="none" />
       </g>`;
     },
   },
@@ -197,19 +194,17 @@ export const audioPhoneIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['phone', 'off', 'power', 'disabled', 'shutdown', 'quiet', 'silent', '📴'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', fillSecondary: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F97316', stroke: '#EA580C' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="4" />
-          <rect x="10" y="7" width="12" height="18" rx="2" />
-          <circle cx="16" cy="22" r="1" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="4" width="24" height="24" rx="4" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="1.2" />
-        <rect x="10" y="7" width="12" height="18" rx="2" fill="#1E293B" stroke="#FFFFFF" stroke-width="1" />
-        <circle cx="16" cy="21.5" r="1" fill="#FFFFFF" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <rect x="5.8" y="7.8" width="8.6" height="16.4" rx="1.8" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+        <rect x="7.2" y="10" width="5.8" height="10.2" rx="0.6" fill="${o ? 'none' : c.primary}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1, sw * 0.65) : 0}" />
+        <circle cx="10.1" cy="22.2" r="0.75" fill="${o ? ink : c.primary}" />
+        <text x="21" y="18.1" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="5.8" stroke="none">OFF</text>
       </g>`;
     },
   },

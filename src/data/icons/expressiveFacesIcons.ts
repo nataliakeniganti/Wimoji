@@ -107,10 +107,10 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       if (opts.style === 'outline') {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
-          <path d="M9.5 12 C11 13.5 13 13.5 13.5 13 M18.5 13 C19 13.5 21 13.5 22.5 12" />
-          <ellipse cx="11.5" cy="14.5" rx="1.4" ry="1.4" fill="${c.stroke}" />
-          <ellipse cx="20.5" cy="14.5" rx="1.4" ry="1.4" fill="${c.stroke}" />
-          <path d="M12 21 C14 20 18 20 20 21" />
+          <path d="M8.6 11.6 C10.4 11 12.2 10 13.6 9 M23.4 11.6 C21.6 11 19.8 10 18.4 9" stroke-width="${Math.max(1, sw * 0.7)}" />
+          <ellipse cx="11.5" cy="14" rx="1.6" ry="2.1" fill="${c.stroke}" />
+          <ellipse cx="20.5" cy="14" rx="1.6" ry="2.1" fill="${c.stroke}" />
+          <path d="M12 21 C14 19.8 18 19.8 20 21" />
           <!-- Thermometer angled in mouth -->
           <g transform="rotate(-30 16 21)">
             <rect x="12" y="19" width="14" height="3" rx="1.5" />
@@ -118,18 +118,46 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
           </g>
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.6 11.6 C10.4 11 12.2 10 13.6 9 M23.4 11.6 C21.6 11 19.8 10 18.4 9" stroke-width="1.4" fill="none" />
+            <ellipse cx="11.5" cy="14" rx="1.6" ry="2.1" stroke="none" />
+            <ellipse cx="20.5" cy="14" rx="1.6" ry="2.1" stroke="none" />
+            <path d="M12 21 C14 19.8 18 19.8 20 21" stroke-width="1.4" fill="none" />
+          </g>
+          <g transform="rotate(-25 18 20.5)">
+            <rect x="11" y="19" width="13" height="3" rx="1.5" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1" />
+            <circle cx="24" cy="20.5" r="2.2" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1" />
+          </g>
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const featureColor = isDuotone ? c.secondary : '#37474F';
+      const blushColor = isDuotone ? c.secondary : '#EF4444';
+      const blushGradId = `wimoji-thermometer-blush${isDuotone ? '-duotone' : ''}`;
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.68" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
         <!-- Fever red blush cheeks -->
-        <circle cx="8.5" cy="18" r="2.5" fill="#EF4444" opacity="0.4" />
-        <circle cx="23.5" cy="18" r="2.5" fill="#EF4444" opacity="0.4" />
-        <!-- Sad droopy eyebrows & eyes -->
-        <path d="M9.5 11.5 C11.5 13 13 13 13.5 12.5 M18.5 12.5 C19 13 20.5 13 22.5 11.5" stroke="#78350F" stroke-width="1" fill="none" />
-        <ellipse cx="11.5" cy="14" rx="1.4" ry="1.6" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <ellipse cx="20.5" cy="14" rx="1.4" ry="1.6" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
+        <circle cx="8.5" cy="18" r="3" fill="url(#${blushGradId})" />
+        <circle cx="23.5" cy="18" r="3" fill="url(#${blushGradId})" />
+        <!-- Worried sick eyebrows & eyes -->
+        <path d="M8.6 11.6 C10.4 11 12.2 10 13.6 9 M23.4 11.6 C21.6 11 19.8 10 18.4 9" stroke="${featureColor}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <ellipse cx="11.5" cy="14" rx="1.6" ry="2.1" fill="${featureColor}" />
+        <ellipse cx="20.5" cy="14" rx="1.6" ry="2.1" fill="${featureColor}" />
+        <circle cx="12" cy="13.2" r="0.6" fill="#FFFFFF" />
+        <circle cx="21" cy="13.2" r="0.6" fill="#FFFFFF" />
         <!-- Downcast mouth slit -->
-        <path d="M12 21 C14 19.8 18 19.8 20 21" stroke="#78350F" stroke-width="1.2" fill="none" />
+        <path d="M12 21 C14 19.8 18 19.8 20 21" stroke="${featureColor}" stroke-width="1.2" stroke-linecap="round" fill="none" />
         <!-- Glass thermometer angled -->
         <g transform="rotate(-25 18 20.5)">
           <rect x="11" y="19" width="13" height="3" rx="1.5" fill="#F8FAFC" stroke="#64748B" stroke-width="0.7" />
@@ -279,25 +307,38 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
           <!-- Diagonal head bandage -->
           <path d="M4 11 C8 6 24 6 28 11 L26.5 15 C23 11 9 11 5.5 15 Z" />
-          <path d="M10 13 C12 14.5 13.5 14.5 14 14 M18 14 C18.5 14.5 20 14.5 22 13" />
-          <ellipse cx="11.5" cy="16" rx="1.5" ry="1.5" fill="${c.stroke}" />
-          <ellipse cx="20.5" cy="16" rx="1.5" ry="1.5" fill="${c.stroke}" />
+          <ellipse cx="11.5" cy="16.2" rx="1.6" ry="2.1" fill="${c.stroke}" />
+          <ellipse cx="20.5" cy="16.2" rx="1.6" ry="2.1" fill="${c.stroke}" />
           <path d="M13 22 C15 20.5 17 20.5 19 22" />
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <path d="M3.8 11.5 C7.5 5 24.5 5 28.2 11.5 L26.5 15.2 C23 11 9 11 5.5 15.2 Z" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="11.5" cy="16.2" rx="1.6" ry="2.1" stroke="none" />
+            <ellipse cx="20.5" cy="16.2" rx="1.6" ry="2.1" stroke="none" />
+            <path d="M13 22.5 C15 21 17 21 19 22.5" stroke-width="1.4" fill="none" />
+          </g>
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const featureColor = isDuotone ? c.secondary : '#37474F';
       return `${badge}<g>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
         <!-- White gauze bandage wrapped around head -->
         <path d="M3.8 11.5 C7.5 5 24.5 5 28.2 11.5 L26.5 15.2 C23 11 9 11 5.5 15.2 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.8" />
         <!-- Criss-cross gauze lines on bandage -->
         <path d="M13 7 L17 13 M18 7 L22 13 M8 9 L12 14" stroke="#CBD5E1" stroke-width="0.8" fill="none" />
-        <!-- Sad droopy eyebrows & eyes -->
-        <path d="M9.5 14 C11.5 15.5 13 15.5 13.5 14.8 M18.5 14.8 C19 15.5 20.5 15.5 22.5 14" stroke="#78350F" stroke-width="1.1" stroke-linecap="round" fill="none" />
-        <ellipse cx="11.5" cy="16.5" rx="1.4" ry="1.6" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <ellipse cx="20.5" cy="16.5" rx="1.4" ry="1.6" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
+        <!-- Sad eyes -->
+        <ellipse cx="11.5" cy="16.2" rx="1.6" ry="2.1" fill="${featureColor}" />
+        <ellipse cx="20.5" cy="16.2" rx="1.6" ry="2.1" fill="${featureColor}" />
+        <circle cx="12" cy="15.4" r="0.6" fill="#FFFFFF" />
+        <circle cx="21" cy="15.4" r="0.6" fill="#FFFFFF" />
         <!-- Sad frowning mouth -->
-        <path d="M13 22.5 C15 21 17 21 19 22.5" stroke="#78350F" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        <path d="M13 22.5 C15 21 17 21 19 22.5" stroke="${featureColor}" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </g>`;
     },
   },
@@ -399,20 +440,25 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       }
 
       const featureColor = isDuotone ? c.secondary : '#37474F';
-      const browColor = isDuotone ? c.secondary : '#795548';
       const blushColor = isDuotone ? c.secondary : '#FF7043';
       const handFill = isDuotone ? c.secondary : '#FFB300';
       const handStroke = isDuotone ? c.stroke : '#F57C00';
 
+      const blushGradId = `wimoji-hugging-blush${isDuotone ? '-duotone' : ''}`;
+
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <circle cx="16" cy="15" r="11" fill="${isDuotone ? c.secondary : '#FFE082'}" opacity="${isDuotone ? 0.15 : 0.35}" />
         <!-- Soft Rosy Blush Cheeks -->
-        <ellipse cx="9" cy="17.8" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
-        <ellipse cx="23" cy="17.8" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
-        <!-- Soft Curved Eyebrows -->
-        <path d="M9.5 9.8c1-.8 2.8-.8 3.8 0" stroke="${browColor}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />
-        <path d="M18.7 9.8c1-.8 2.8-.8 3.8 0" stroke="${browColor}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />
+        <ellipse cx="9" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
+        <ellipse cx="23" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
         <!-- Smiling Eyes -->
         <path d="M9.5 13.5c.8-1.8 2.7-1.8 3.8 0" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
         <path d="M18.7 13.5c.8-1.8 2.7-1.8 3.8 0" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
@@ -538,26 +584,54 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       if (opts.style === 'outline') {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
-          <path d="M9 13 C11 11.5 13 11.5 14 13 M18 13 C19 11.5 21 11.5 23 13" />
-          <ellipse cx="11.5" cy="14" rx="1.5" ry="1.2" fill="${c.stroke}" />
-          <ellipse cx="20.5" cy="14" rx="1.5" ry="1.2" fill="${c.stroke}" />
-          <!-- Wavy queasy mouth holding in vomit -->
-          <path d="M11 21 C13 22.5 15 19.5 17 21 C19 22.5 20.5 21 21 20" />
+          <path d="M8.6 11.4 C10.4 10.8 12.2 9.8 13.6 8.8 M23.4 11.4 C21.6 10.8 19.8 9.8 18.4 8.8" stroke-width="${Math.max(1, sw * 0.7)}" />
+          <ellipse cx="11.5" cy="13.8" rx="1.6" ry="2.1" fill="${c.stroke}" />
+          <ellipse cx="20.5" cy="13.8" rx="1.6" ry="2.1" fill="${c.stroke}" />
+          <!-- Puffed cheeks & strained closed mouth -->
+          <path d="M9.6 18.8 C11.4 19.6 11.4 22.4 9.6 23.2 M22.4 18.8 C20.6 19.6 20.6 22.4 22.4 23.2" stroke-width="${Math.max(1.1, sw * 0.75)}" />
+          <path d="M11 21 C13.5 19.8 18.5 19.8 21 21" stroke-width="${Math.max(1.2, sw * 0.85)}" />
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.6 11.4 C10.4 10.8 12.2 9.8 13.6 8.8 M23.4 11.4 C21.6 10.8 19.8 9.8 18.4 8.8" stroke-width="1.4" fill="none" />
+            <ellipse cx="11.5" cy="13.8" rx="1.6" ry="2.1" stroke="none" />
+            <ellipse cx="20.5" cy="13.8" rx="1.6" ry="2.1" stroke="none" />
+            <path d="M9.6 18.8 C11.4 19.6 11.4 22.4 9.6 23.2 M22.4 18.8 C20.6 19.6 20.6 22.4 22.4 23.2" stroke-width="1.5" fill="none" />
+            <path d="M11 21 C13.5 19.8 18.5 19.8 21 21" stroke-width="1.8" fill="none" />
+          </g>
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const featureColor = isDuotone ? c.secondary : '#37474F';
+      const cheekColor = isDuotone ? c.secondary : '#4D7C0F';
+      const cheekGradId = `wimoji-nauseated-cheek${isDuotone ? '-duotone' : ''}`;
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${cheekGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${cheekColor}" stop-opacity="0.45" />
+            <stop offset="55%" stop-color="${cheekColor}" stop-opacity="0.2" />
+            <stop offset="100%" stop-color="${cheekColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <!-- Sick green head -->
-        <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${opts.style === 'duotone' ? c.primary : '#84CC16'}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#A3E635'}" />
-        <!-- Puffy bloated green cheeks -->
-        <circle cx="8" cy="18" r="3" fill="#65A30D" opacity="0.4" />
-        <circle cx="24" cy="18" r="3" fill="#65A30D" opacity="0.4" />
-        <!-- Queasy angled eyebrows & droopy sick eyes -->
-        <path d="M9.5 12.5 C11.5 11 13 11 14 12 M18 12 C19 11 20.5 11 22.5 12.5" stroke="#365314" stroke-width="1.3" stroke-linecap="round" fill="none" />
-        <ellipse cx="11.5" cy="14" rx="1.5" ry="1.2" fill="${opts.style === 'duotone' ? c.secondary : '#1E293B'}" />
-        <ellipse cx="20.5" cy="14" rx="1.5" ry="1.2" fill="${opts.style === 'duotone' ? c.secondary : '#1E293B'}" />
-        <!-- Queasy wavy mouth keeping vomit in -->
-        <path d="M10.5 21 C12.5 23 15 19.5 17 21.5 C19 23 20.5 21.5 21.5 20" stroke="#365314" stroke-width="1.6" stroke-linecap="round" fill="none" />
+        <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${isDuotone ? c.primary : '#84CC16'}" stroke="${c.stroke}" stroke-width="0.8" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#A3E635'}" />
+        <!-- Soft shaded puffed cheeks -->
+        <ellipse cx="8.2" cy="19.5" rx="3.4" ry="2.6" fill="url(#${cheekGradId})" />
+        <ellipse cx="23.8" cy="19.5" rx="3.4" ry="2.6" fill="url(#${cheekGradId})" />
+        <!-- Worried queasy eyebrows -->
+        <path d="M8.6 11.4 C10.4 10.8 12.2 9.8 13.6 8.8 M23.4 11.4 C21.6 10.8 19.8 9.8 18.4 8.8" stroke="${featureColor}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <!-- Sick oval eyes with catchlights -->
+        <ellipse cx="11.5" cy="13.8" rx="1.6" ry="2.1" fill="${featureColor}" />
+        <ellipse cx="20.5" cy="13.8" rx="1.6" ry="2.1" fill="${featureColor}" />
+        <circle cx="12" cy="13" r="0.6" fill="#FFFFFF" />
+        <circle cx="21" cy="13" r="0.6" fill="#FFFFFF" />
+        <!-- Puffed cheek arcs & strained mouth holding vomit in -->
+        <path d="M9.6 18.8 C11.4 19.6 11.4 22.4 9.6 23.2 M22.4 18.8 C20.6 19.6 20.6 22.4 22.4 23.2" stroke="${featureColor}" stroke-width="1.5" stroke-linecap="round" fill="none" />
+        <path d="M11 21 C13.5 19.8 18.5 19.8 21 21" stroke="${featureColor}" stroke-width="1.8" stroke-linecap="round" fill="none" />
       </g>`;
     },
   },
@@ -574,30 +648,62 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, { fillPrimary: '#FFCA28', stroke: '#FFA000' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      if (opts.style === 'outline') {
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const leftTear = '<path d="M8.4 13.2 C9.3 15.1 10.7 16.4 10.7 18.3 C10.7 19.7 9.7 20.8 8.4 20.8 C7.1 20.8 6.1 19.7 6.1 18.3 C6.1 16.4 7.5 15.1 8.4 13.2 Z"';
+      const rightTear = '<path d="M23.6 13.2 C24.5 15.1 25.9 16.4 25.9 18.3 C25.9 19.7 24.9 20.8 23.6 20.8 C22.3 20.8 21.3 19.7 21.3 18.3 C21.3 16.4 22.7 15.1 23.6 13.2 Z"';
+      if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(-35 16 16)">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
           <!-- Squeezed laughing eyes > < -->
-          <path d="M9 12 L13 13.5 L9 15 M23 12 L19 13.5 L23 15" />
+          <path d="M9.5 11.2 L13.2 13 L9.5 14.8 M22.5 11.2 L18.8 13 L22.5 14.8" />
           <!-- Huge open laughing mouth -->
-          <path d="M10 17 L22 17 C22 22 19 24.5 16 24.5 C13 24.5 10 22 10 17 Z" />
+          <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" />
           <!-- Tears streaming -->
-          <path d="M6 14 C4 13 4 10 7 10 M26 14 C28 13 28 10 25 10" />
+          <g transform="translate(8.5 14.5) rotate(90) scale(0.85) translate(-8.4 -13.2)">${leftTear} stroke-width="${Math.max(1, sw * 0.8)}" /></g>
+          <g transform="translate(23.5 14.5) rotate(-90) scale(0.85) translate(-23.6 -13.2)">${rightTear} stroke-width="${Math.max(1, sw * 0.8)}" /></g>
         </g>`;
       }
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}" transform="rotate(-35 16 16)">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.5 11.2 L13.2 13 L9.5 14.8" stroke-width="2.2" fill="none" />
+            <path d="M22.5 11.2 L18.8 13 L22.5 14.8" stroke-width="2.2" fill="none" />
+            <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" stroke="none" />
+            <g transform="translate(8.5 14.5) rotate(90) scale(0.85) translate(-8.4 -13.2)">${leftTear} fill="${c.primary}" stroke="none" /></g>
+            <g transform="translate(23.5 14.5) rotate(-90) scale(0.85) translate(-23.6 -13.2)">${rightTear} fill="${c.primary}" stroke="none" /></g>
+          </g>
+        </g>`;
+      }
+      const featureColor = isDuotone ? c.secondary : '#37474F';
+      const teethColor = isDuotone ? c.primary : '#FFFFFF';
+      const tongueColor = isDuotone ? c.stroke : '#FB7185';
+      const tearColor = isDuotone ? c.secondary : '#38BDF8';
+      const tearStroke = isDuotone ? c.secondary : '#0284C7';
       return `${badge}<g transform="rotate(-35 16 16)">
+        <defs>
+          <clipPath id="wimoji-rofl-mouth-clip"><path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" /></clipPath>
+        </defs>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
         <!-- Squeezed shut laughing eyes > < -->
-        <path d="M9 11.5 L13 13.5 L9 15.5" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M23 11.5 L19 13.5 L23 15.5" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M9.5 11.2 L13.2 13 L9.5 14.8" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M22.5 11.2 L18.8 13 L22.5 14.8" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         <!-- Open wide laughing mouth cavity -->
-        <path d="M9.5 17 L22.5 17 C22.5 22.5 19.5 25 16 25 C12.5 25 9.5 22.5 9.5 17 Z" fill="#37474F" />
-        <path d="M9.5 17 L22.5 17 C22.5 18.5 20.5 19 16 19 C11.5 19 9.5 18.5 9.5 17 Z" fill="#FFFFFF" />
-        <path d="M13 22 C14 21 18 21 19 22 C18 24 14 24 13 22 Z" fill="#FB7185" />
-        <!-- Large tears streaming from squeezed eyes -->
-        <path d="M5.5 14 C3 12 3.5 9.5 6.5 9.5 C8.5 9.5 9.5 11.5 7.5 14.5 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
-        <path d="M26.5 14 C29 12 28.5 9.5 25.5 9.5 C23.5 9.5 22.5 11.5 24.5 14.5 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="0.6" />
+        <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" fill="${featureColor}" />
+        <rect x="9" y="16" width="14" height="2.71" fill="${teethColor}" clip-path="url(#wimoji-rofl-mouth-clip)" />
+        <path d="M16 23.8 C15.2 23.8 14.45 23.66 13.77 23.4 C13.95 22.61 14.51 21.79 16 21.55 C17.49 21.79 18.05 22.61 18.23 23.4 C17.55 23.66 16.8 23.8 16 23.8 Z" fill="${tongueColor}" />
+        <!-- Large glossy tears streaming from squeezed eyes -->
+        <g transform="translate(8.5 14.5) rotate(90) scale(0.85) translate(-8.4 -13.2)">
+          ${leftTear} fill="${tearColor}" stroke="${tearStroke}" stroke-width="0.6" />
+          <ellipse cx="7.6" cy="18.6" rx="0.55" ry="1.05" fill="#FFFFFF" />
+        </g>
+        <g transform="translate(23.5 14.5) rotate(-90) scale(0.85) translate(-23.6 -13.2)">
+          ${rightTear} fill="${tearColor}" stroke="${tearStroke}" stroke-width="0.6" />
+          <ellipse cx="22.8" cy="18.6" rx="0.55" ry="1.05" fill="#FFFFFF" />
+        </g>
       </g>`;
     },
   },
@@ -614,31 +720,51 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, { fillPrimary: '#FFCA28', fillSecondary: '#37474F', stroke: '#FFA000' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      if (opts.style === 'outline') {
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const droolPath = 'M18.3 19.6 C18.5 21.8 17.8 24.4 17.8 26.4 C17.8 28.1 18.8 29.2 19.8 29.2 C20.8 29.2 21.8 28.1 21.8 26.4 C21.8 24.2 20.7 21.6 20.6 18.9 C19.9 19.2 19.1 19.4 18.3 19.6 Z';
+      if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
-          <path d="M9.5 13 C11 11.5 13 11.5 14 13 M18 13 C19 11.5 21 11.5 22.5 13" />
-          <ellipse cx="11.5" cy="14" rx="1.6" ry="1.2" fill="${c.stroke}" />
-          <ellipse cx="20.5" cy="14" rx="1.6" ry="1.2" fill="${c.stroke}" />
-          <!-- Relaxed open mouth with drool pool -->
-          <path d="M11 19 C12 22 18 22 19 19" />
-          <path d="M19 19 C19 22 18 25 18 27 C18 28.5 20 28.5 20 27 C20 23 20 20 19 19 Z" />
+          <path d="M8.8 10 C10.2 8.4 12.6 8.4 13.8 9.8 M18.2 9.8 C19.4 8.4 21.8 8.4 23.2 10" stroke-width="${Math.max(1.1, sw * 0.65)}" />
+          <path d="M9.2 13.8 C10.2 11.4 12.8 11.4 13.8 13.8" />
+          <path d="M18.2 13.8 C19.2 11.4 21.8 11.4 22.8 13.8" />
+          <path d="M11.2 18.2 C11.4 23 20.6 23 20.8 18.2 C17.8 19 14.2 19 11.2 18.2 Z" stroke-width="${Math.max(1.2, sw * 0.75)}" />
+          <path d="${droolPath}" stroke-width="${Math.max(1, sw * 0.7)}" />
         </g>`;
       }
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <g stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <path d="M8.8 10 C10.2 8.4 12.6 8.4 13.8 9.8 M18.2 9.8 C19.4 8.4 21.8 8.4 23.2 10" stroke-width="1.3" />
+            <path d="M9.2 13.8 C10.2 11.4 12.8 11.4 13.8 13.8" stroke-width="2.2" />
+            <path d="M18.2 13.8 C19.2 11.4 21.8 11.4 22.8 13.8" stroke-width="2.2" />
+            <path d="M11.2 18.2 C11.4 23 20.6 23 20.8 18.2 C17.8 19 14.2 19 11.2 18.2 Z" fill="#FFFFFF" stroke="none" />
+          </g>
+          <path d="${droolPath}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.1" stroke-linejoin="round" />
+        </g>`;
+      }
+      const featureColor = isDuotone ? c.secondary : '#37474F';
+      const tongueColor = isDuotone ? c.stroke : '#FB7185';
+      const droolColor = isDuotone ? c.secondary : '#38BDF8';
+      const droolStroke = isDuotone ? c.secondary : '#0284C7';
       return `${badge}<g>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
-        <!-- Dazed relaxed curved sleepy eyelids -->
-        <path d="M9 13.5 C10.5 12 13 12 14.5 13.5" stroke="#78350F" stroke-width="1.3" stroke-linecap="round" fill="none" />
-        <path d="M17.5 13.5 C19 12 21.5 12 23 13.5" stroke="#78350F" stroke-width="1.3" stroke-linecap="round" fill="none" />
-        <ellipse cx="11.5" cy="14.5" rx="1.5" ry="1" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <ellipse cx="20.5" cy="14.5" rx="1.5" ry="1" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <!-- Relaxed open mouth -->
-        <path d="M11.5 18.5 C11.5 22.5 19.5 22.5 19.5 18.5 Z" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <!-- Glossy blue drool pool dripping down right corner of mouth -->
-        <path d="M18.2 19 C18.2 21 17.5 23.5 17.5 25.5 C17.5 27 19.5 27 19.5 25.5 C19.5 23 19.8 20.5 19.2 19 Z" fill="${opts.style === 'duotone' ? c.secondary : '#38BDF8'}" stroke="${opts.style === 'duotone' ? c.stroke : '#0284C7'}" stroke-width="0.6" />
-        <circle cx="18.5" cy="25.5" r="1.3" fill="${opts.style === 'duotone' ? c.secondary : '#38BDF8'}" />
-        <circle cx="18.8" cy="25.2" r="0.4" fill="#FFFFFF" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
+        <!-- Gentle relaxed eyebrows -->
+        <path d="M8.8 10 C10.2 8.4 12.6 8.4 13.8 9.8" stroke="${featureColor}" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        <path d="M18.2 9.8 C19.4 8.4 21.8 8.4 23.2 10" stroke="${featureColor}" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        <!-- Closed blissful upward-arched smiling eyes -->
+        <path d="M9.2 13.8 C10.2 11.4 12.8 11.4 13.8 13.8" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <path d="M18.2 13.8 C19.2 11.4 21.8 11.4 22.8 13.8" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        <!-- Centered relaxed open smiling mouth with tongue -->
+        <path d="M11.2 18.2 C11.4 23 20.6 23 20.8 18.2 C17.8 19 14.2 19 11.2 18.2 Z" fill="${featureColor}" />
+        <path d="M13.6 21.4 C14.6 20.5 17.4 20.5 18.4 21.4 C17.4 22.3 14.6 22.3 13.6 21.4 Z" fill="${tongueColor}" />
+        <!-- Glossy blue drool stream & drip from right corner of mouth -->
+        <path d="${droolPath}" fill="${droolColor}" stroke="${droolStroke}" stroke-width="0.6" stroke-linejoin="round" />
+        <ellipse cx="18.9" cy="26.4" rx="0.6" ry="1.2" fill="#FFFFFF" />
       </g>`;
     },
   },
@@ -665,18 +791,31 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
           <path d="M10 21 C12 22 16 22 18 21" />
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="14" cy="16" rx="11.5" ry="11.5" />
+          <path d="M14 15.2 L29.5 15.2 C31 15.2 31 17.6 29.5 17.6 L14 17.6 Z" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round">
+            <ellipse cx="10" cy="13" rx="1.5" ry="2" stroke="none" />
+            <ellipse cx="17.5" cy="13" rx="1.5" ry="2" stroke="none" />
+            <path d="M10 21 C12 21.8 15 21.8 17 21" stroke-width="1.3" fill="none" />
+          </g>
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const featureColor = isDuotone ? c.secondary : '#37474F';
       return `${badge}<g>
         <!-- Head base -->
         <ellipse cx="14" cy="16" rx="11.5" ry="11.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="14" cy="15" rx="10" ry="10" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
+        <ellipse cx="14" cy="15" rx="10" ry="10" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
         <!-- Wide open innocent/sheepish eyes -->
-        <ellipse cx="10" cy="13" rx="1.5" ry="2" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <ellipse cx="17.5" cy="13" rx="1.5" ry="2" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
+        <ellipse cx="10" cy="13" rx="1.5" ry="2" fill="${featureColor}" />
+        <ellipse cx="17.5" cy="13" rx="1.5" ry="2" fill="${featureColor}" />
         <ellipse cx="10.5" cy="12.3" rx="0.5" ry="0.5" fill="#FFFFFF" />
         <ellipse cx="18" cy="12.3" rx="0.5" ry="0.5" fill="#FFFFFF" />
         <!-- Long Pinocchio nose extending outward -->
-        <path d="M14 15.2 L29.5 15.2 C31 15.2 31 17.6 29.5 17.6 L14 17.6 Z" fill="${c.primary}" stroke="#78350F" stroke-width="0.9" />
-        <path d="M10 21 C12 21.8 15 21.8 17 21" stroke="#78350F" stroke-width="1.2" stroke-linecap="round" fill="none" />
+        <path d="M14 15.2 L29.5 15.2 C31 15.2 31 17.6 29.5 17.6 L14 17.6 Z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M10 21 C12 21.8 15 21.8 17 21" stroke="${featureColor}" stroke-width="1.2" stroke-linecap="round" fill="none" />
       </g>`;
     },
   },
@@ -855,21 +994,35 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
           <path d="M12 21 C14 20 18 20 20 21" />
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 7.5 C10.5 5.5 13.5 5.5 14.5 7.5" stroke-width="1.6" fill="none" />
+            <path d="M17.5 12.5 C19.5 12 21.5 12 23.5 12.8" stroke-width="1.4" fill="none" />
+            <ellipse cx="11.5" cy="12" rx="2.2" ry="2.7" stroke="none" />
+            <ellipse cx="20.5" cy="14.2" rx="1.6" ry="1.3" stroke="none" />
+            <path d="M12 21 C14.5 20.2 17.5 20.2 20 21" stroke-width="1.4" fill="none" />
+          </g>
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const featureColor = isDuotone ? c.secondary : '#37474F';
       return `${badge}<g>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
         <!-- Prominent raised left eyebrow -->
-        <path d="M8.5 7.5 C10.5 5.5 13.5 5.5 14.5 7.5" stroke="#78350F" stroke-width="1.6" stroke-linecap="round" fill="none" />
+        <path d="M8.5 7.5 C10.5 5.5 13.5 5.5 14.5 7.5" stroke="${featureColor}" stroke-width="1.6" stroke-linecap="round" fill="none" />
         <!-- Lowered flat skeptical right eyebrow -->
-        <path d="M17.5 12.5 C19.5 12 21.5 12 23.5 12.8" stroke="#78350F" stroke-width="1.4" stroke-linecap="round" fill="none" />
+        <path d="M17.5 12.5 C19.5 12 21.5 12 23.5 12.8" stroke="${featureColor}" stroke-width="1.4" stroke-linecap="round" fill="none" />
         <!-- Big wide inquisitive left eye -->
-        <ellipse cx="11.5" cy="12" rx="2.2" ry="2.7" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
+        <ellipse cx="11.5" cy="12" rx="2.2" ry="2.7" fill="${featureColor}" />
         <ellipse cx="12" cy="11" rx="0.7" ry="0.7" fill="#FFFFFF" />
         <!-- Squinting skeptical right eye -->
-        <ellipse cx="20.5" cy="14.2" rx="1.6" ry="1.3" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
+        <ellipse cx="20.5" cy="14.2" rx="1.6" ry="1.3" fill="${featureColor}" />
         <ellipse cx="21" cy="13.8" rx="0.5" ry="0.5" fill="#FFFFFF" />
         <!-- Skeptical flat mouth -->
-        <path d="M12 21 C14.5 20.2 17.5 20.2 20 21" stroke="#78350F" stroke-width="1.4" stroke-linecap="round" fill="none" />
+        <path d="M12 21 C14.5 20.2 17.5 20.2 20 21" stroke="${featureColor}" stroke-width="1.4" stroke-linecap="round" fill="none" />
       </g>`;
     },
   },
@@ -935,33 +1088,46 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, { fillPrimary: '#FFCA28', fillSecondary: '#37474F', stroke: '#FFA000' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
+      const MOUTH = 'M8.6 17 C12 18.2 20 18.2 23.4 17 C23.4 22.4 19.6 24.6 16 24.6 C12.4 24.6 8.6 22.4 8.6 17 Z';
+      const TONGUE = 'M12.4 21.4 C13.4 20 18.6 20 19.6 21.4 L19.8 26 C19.8 29.2 12.2 29.2 12.2 26 Z';
+      const tongueTf = 'translate(1.6 0)';
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(-15 16 16)">
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="rotate(-12 16 16)">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
-          <!-- Big wide crazy eye -->
-          <circle cx="11" cy="12" r="3.5" />
-          <circle cx="11" cy="12" r="1.5" fill="${c.stroke}" />
-          <!-- Small squinting crazy eye -->
-          <circle cx="21" cy="13" r="2" />
-          <circle cx="21" cy="13" r="1" fill="${c.stroke}" />
-          <!-- Goofy tilted open mouth with tongue -->
-          <path d="M10 18 C12 23 20 23 22 18 Z" />
-          <path d="M14 20 C14 24 18 24 18 20" />
+          <!-- Small eye + big eye, pupils looking different ways -->
+          <ellipse cx="10.8" cy="12.8" rx="2.6" ry="3" stroke-width="${Math.max(1, sw * 0.7)}" />
+          <circle cx="11.6" cy="13.6" r="1" fill="${c.stroke}" stroke="none" />
+          <circle cx="21" cy="11.6" r="4" stroke-width="${Math.max(1, sw * 0.7)}" />
+          <circle cx="19.8" cy="12.4" r="1.6" fill="${c.stroke}" stroke="none" />
+          <!-- Wide grin with tongue hanging out -->
+          <path d="${MOUTH}" />
+          <!-- Tongue: only the part hanging below the lip -->
+          <g transform="${tongueTf}"><path d="M12.3 24.3 L12.2 26 C12.2 29.2 19.8 29.2 19.8 26 L19.7 24.3" /></g>
         </g>`;
       }
-      return `${badge}<g transform="rotate(-15 16 16)">
+      const isDuo = opts.style === 'duotone';
+      const featureColor = isDuo ? c.secondary : '#37474F';
+      const teethColor = isDuo ? c.primary : '#FFFFFF';
+      return `${badge}<g transform="rotate(-12 16 16)">
+        <defs>
+          <clipPath id="wimoji-zany-mouth-clip"><path d="${MOUTH}" /></clipPath>
+        </defs>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
-        <!-- Left eye: huge wide stare -->
-        <circle cx="11" cy="12" r="3.6" fill="#FFFFFF" stroke="#37474F" stroke-width="0.8" />
-        <circle cx="11" cy="12" r="1.8" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <circle cx="11.5" cy="11.5" r="0.6" fill="#FFFFFF" />
-        <!-- Right eye: tiny squinting bead -->
-        <circle cx="21" cy="13" r="2.2" fill="#FFFFFF" stroke="#37474F" stroke-width="0.8" />
-        <circle cx="21" cy="13" r="1.2" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <!-- Wacky tilted mouth with tongue hanging out -->
-        <path d="M9.5 17.5 C11 23 21 23 22.5 17.5 Z" fill="${opts.style === 'duotone' ? c.secondary : '#37474F'}" />
-        <path d="M13.5 19 C13.5 25 18.5 25 18.5 19 Z" fill="#FB7185" stroke="#E11D48" stroke-width="0.6" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuo ? c.secondary : '#FFE082'}" />
+        <!-- Left eye: smaller, pupil looking down-right -->
+        <ellipse cx="10.8" cy="12.8" rx="2.6" ry="3" fill="#FFFFFF" stroke="${featureColor}" stroke-width="0.6" />
+        <circle cx="11.6" cy="13.6" r="1.15" fill="${featureColor}" />
+        <!-- Right eye: big, pupil looking left -->
+        <circle cx="21" cy="11.6" r="4" fill="#FFFFFF" stroke="${featureColor}" stroke-width="0.6" />
+        <circle cx="19.8" cy="12.4" r="1.7" fill="${featureColor}" />
+        <!-- Wide grin with teeth -->
+        <path d="${MOUTH}" fill="${featureColor}" />
+        <path d="M8 16 H24 V18.7 C20 20.1 12 20.1 8 18.7 Z" fill="${teethColor}" clip-path="url(#wimoji-zany-mouth-clip)" />
+        <!-- Tongue hanging out -->
+        <g transform="${tongueTf}">
+          <path d="${TONGUE}" fill="#FB7185" />
+          <path d="M16 22.6 V26" stroke="#E11D48" stroke-opacity="0.5" stroke-width="1" stroke-linecap="round" fill="none" />
+        </g>
       </g>`;
     },
   },
@@ -1112,12 +1278,21 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const handFill = isDuotone ? c.secondary : '#FFB300';
       const handStroke = isDuotone ? c.stroke : '#F57C00';
 
+      const blushGradId = `wimoji-hand-mouth-blush${isDuotone ? '-duotone' : ''}`;
+
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <circle cx="16" cy="15" r="11" fill="${isDuotone ? c.secondary : '#FFE082'}" opacity="${isDuotone ? 0.15 : 0.35}" />
         <!-- Soft Rosy Blush Cheeks -->
-        <ellipse cx="9" cy="17.2" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
-        <ellipse cx="23" cy="17.2" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
+        <ellipse cx="9" cy="17.2" rx="3.1" ry="2" fill="url(#${blushGradId})" />
+        <ellipse cx="23" cy="17.2" rx="3.1" ry="2" fill="url(#${blushGradId})" />
         <!-- Noto Smiling Eyes -->
         <path d="M9.5 13.5c.8-1.8 2.7-1.8 3.8 0" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
         <path d="M18.7 13.5c.8-1.8 2.7-1.8 3.8 0" stroke="${featureColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
@@ -1150,19 +1325,32 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
           <path d="M11 18 L10 28 L22 28 L21 18 Z" />
         </g>`;
       }
+      if (opts.style === 'silhouette') {
+        return `${badge}<g fill="${c.primary}">
+          <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
+          <g fill="#FFFFFF" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11 L13 12.8 L9 14.5" stroke-width="1.6" fill="none" />
+            <path d="M23 11 L19 12.8 L23 14.5" stroke-width="1.6" fill="none" />
+            <path d="M10.5 16.5 C10.5 21 21.5 21 21.5 16.5 Z" stroke="none" />
+          </g>
+          <path d="M11 17.5 C11 17.5 9.5 23 10 28.5 L22 28.5 C22.5 23 21 17.5 21 17.5 Z" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round" />
+        </g>`;
+      }
+      const isDuotone = opts.style === 'duotone';
+      const featureColor = isDuotone ? c.secondary : '#37474F';
       return `${badge}<g>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${opts.style === 'duotone' ? c.secondary : '#FFE082'}" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
         <!-- Squeezed shut wincing eyes > < -->
-        <path d="M9 11 L13 12.8 L9 14.5" stroke="#78350F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path d="M23 11 L19 12.8 L23 14.5" stroke="#78350F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M9 11 L13 12.8 L9 14.5" stroke="${featureColor}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M23 11 L19 12.8 L23 14.5" stroke="${featureColor}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         <!-- Wide open mouth cavity -->
-        <path d="M10.5 16.5 C10.5 21 21.5 21 21.5 16.5 Z" fill="#37474F" />
+        <path d="M10.5 16.5 C10.5 21 21.5 21 21.5 16.5 Z" fill="${featureColor}" />
         <!-- Gushing green vomit spewing down past chin -->
-        <path d="M11 17.5 C11 17.5 9.5 23 10 28.5 L22 28.5 C22.5 23 21 17.5 21 17.5 Z" fill="${opts.style === 'duotone' ? c.secondary : '#84CC16'}" stroke="${opts.style === 'duotone' ? c.stroke : '#65A30D'}" stroke-width="0.9" />
-        <circle cx="13" cy="23" r="1.2" fill="${opts.style === 'duotone' ? c.stroke : '#65A30D'}" />
-        <circle cx="17.5" cy="22" r="0.9" fill="${opts.style === 'duotone' ? c.stroke : '#65A30D'}" />
-        <circle cx="15" cy="26" r="1.4" fill="${opts.style === 'duotone' ? c.stroke : '#65A30D'}" />
+        <path d="M11 17.5 C11 17.5 9.5 23 10 28.5 L22 28.5 C22.5 23 21 17.5 21 17.5 Z" fill="${isDuotone ? c.secondary : '#84CC16'}" stroke="${isDuotone ? c.stroke : '#65A30D'}" stroke-width="0.9" />
+        <circle cx="13" cy="23" r="1.2" fill="${isDuotone ? c.stroke : '#65A30D'}" />
+        <circle cx="17.5" cy="22" r="0.9" fill="${isDuotone ? c.stroke : '#65A30D'}" />
+        <circle cx="15" cy="26" r="1.4" fill="${isDuotone ? c.stroke : '#65A30D'}" />
       </g>`;
     },
   },
@@ -1389,12 +1577,21 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const heartFill = isDuotone ? c.secondary : '#EF4444';
       const heartStroke = isDuotone ? c.stroke : '#DC2626';
 
+      const blushGradId = `wimoji-hearts-face-blush${isDuotone ? '-duotone' : ''}`;
+
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <circle cx="16" cy="15" r="11" fill="${isDuotone ? c.secondary : '#FFE082'}" opacity="${isDuotone ? 0.15 : 0.35}" />
         <!-- Soft Rosy Blush Cheeks -->
-        <ellipse cx="9" cy="17.8" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
-        <ellipse cx="23" cy="17.8" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
+        <ellipse cx="9" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
+        <ellipse cx="23" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
         <!-- Soft Curved Eyebrows -->
         <path d="M9.5 9.8c1-.8 2.8-.8 3.8 0" stroke="${browColor}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />
         <path d="M18.7 9.8c1-.8 2.8-.8 3.8 0" stroke="${browColor}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.65" />
@@ -1487,7 +1684,7 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const isSilhouette = opts.style === 'silhouette';
       const isDuotone = opts.style === 'duotone';
 
-      const tearPath = 'M22.6 15.6 C22.6 15.6 25.6 19.4 25.6 21.4 C25.6 23 24.2 24.2 22.6 24.2 C21 24.2 19.6 23 19.6 21.4 C19.6 19.4 22.6 15.6 22.6 15.6 Z';
+      const tearPath = 'M22.6 15.6 C23.5 17.8 25.5 19.3 25.5 21.6 C25.5 23.4 24.2 24.6 22.6 24.6 C21 24.6 19.7 23.4 19.7 21.6 C19.7 19.3 21.7 17.8 22.6 15.6 Z';
 
       if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -1495,7 +1692,7 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
           <ellipse cx="11.5" cy="13.2" rx="1.6" ry="2.1" fill="${c.stroke}" stroke="none" />
           <ellipse cx="20.5" cy="13.2" rx="1.6" ry="2.1" fill="${c.stroke}" stroke="none" />
           <path d="M11 18.8c1.2 2.4 3.2 3 5 3s3.8-.6 5-3" />
-          <path d="${tearPath}" fill="#FFFFFF" stroke-width="${Math.max(1.2, sw * 0.65)}" />
+          <path d="${tearPath}" stroke-width="${Math.max(1, sw * 0.8)}" />
         </g>`;
       }
 
@@ -1513,7 +1710,7 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
 
       const featureColor = isDuotone ? c.secondary : '#37474F';
       const tearFill = isDuotone ? c.secondary : '#38BDF8';
-      const tearStroke = isDuotone ? c.stroke : '#0284C7';
+      const tearStroke = isDuotone ? c.secondary : '#0284C7';
 
       return `${badge}<g>
         <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
@@ -1526,8 +1723,8 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
         <!-- Bittersweet Smile -->
         <path d="M11 18.8c1.2 2.4 3.2 3 5 3s3.8-.6 5-3" stroke="${featureColor}" stroke-width="2" stroke-linecap="round" fill="none" />
         <!-- Single Glossy Teardrop -->
-        <path d="${tearPath}" fill="${tearFill}" stroke="${tearStroke}" stroke-width="0.8" />
-        <circle cx="21.8" cy="21.4" r="0.7" fill="#FFFFFF" opacity="0.85" />
+        <path d="${tearPath}" fill="${tearFill}" stroke="${tearStroke}" stroke-width="0.6" />
+        <ellipse cx="21.6" cy="22" rx="0.65" ry="1.25" fill="#FFFFFF" />
       </g>`;
     },
   },
@@ -1579,12 +1776,21 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const accent1 = isDuotone ? c.secondary : '#EC4899';
       const accent2 = isDuotone ? c.stroke : '#3B82F6';
 
+      const blushGradId = `wimoji-partying-blush${isDuotone ? '-duotone' : ''}`;
+
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <circle cx="16" cy="17.5" r="11.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <circle cx="16" cy="16.5" r="10" fill="${isDuotone ? c.secondary : '#FFE082'}" opacity="${isDuotone ? 0.15 : 0.35}" />
         <!-- Rosy Blush Cheeks -->
-        <ellipse cx="9.6" cy="19.2" rx="2.3" ry="1.4" fill="${blushColor}" opacity="0.5" />
-        <ellipse cx="22.4" cy="19.2" rx="2.3" ry="1.4" fill="${blushColor}" opacity="0.5" />
+        <ellipse cx="9.6" cy="19.2" rx="2.8" ry="1.8" fill="url(#${blushGradId})" />
+        <ellipse cx="22.4" cy="19.2" rx="2.8" ry="1.8" fill="url(#${blushGradId})" />
         <!-- Cheerful Wink/Smiling Eyes -->
         <path d="M9.8 14.5c.8-1.6 2.5-1.6 3.5 0" stroke="${featureColor}" stroke-width="2.1" stroke-linecap="round" fill="none" />
         <path d="M18.7 14.5c.8-1.6 2.5-1.6 3.5 0" stroke="${featureColor}" stroke-width="2.1" stroke-linecap="round" fill="none" />
@@ -1648,11 +1854,20 @@ export const expressiveFacesIcons: WimojiIconDef[] = [
       const browColor = isDuotone ? c.secondary : '#795548';
       const blushColor = isDuotone ? c.secondary : '#FF7043';
 
+      const blushGradId = `wimoji-woozy-blush${isDuotone ? '-duotone' : ''}`;
+
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.75" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <circle cx="16" cy="15" r="11" fill="${isDuotone ? c.secondary : '#FFE082'}" opacity="${isDuotone ? 0.15 : 0.35}" />
-        <ellipse cx="9" cy="17.8" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
-        <ellipse cx="23" cy="17.8" rx="2.6" ry="1.6" fill="${blushColor}" opacity="0.5" />
+        <ellipse cx="9" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
+        <ellipse cx="23" cy="17.8" rx="3.1" ry="2" fill="url(#${blushGradId})" />
         <!-- Uneven dizzy brows -->
         <path d="M8.8 9.8 C10.4 8 12.6 8 13.8 9.4" stroke="${browColor}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7" />
         <path d="M18.4 10.6 C19.8 11.4 21.8 11.2 23.2 10" stroke="${browColor}" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.7" />

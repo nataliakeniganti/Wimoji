@@ -49,19 +49,77 @@ export const clothingAccessoriesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['womans hat', 'hat', 'straw hat', 'summer', 'sun hat', 'fashion', 'ribbon', 'lady', '👒'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#FDE047', fillSecondary: '#10B981', stroke: '#CA8A04' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#FDE047',
+        fillSecondary: '#10B981',
+        fillAccent: '#EAB308',
+        stroke: '#A16207',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <ellipse cx="16" cy="20" rx="14" ry="4.5" />
-          <path d="M9 19 C9 11 12 9 16 9 C20 9 23 11 23 19" />
-          <path d="M10 18 C13 19 19 19 22 18" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const brimPath = 'M2.2 19.6 C2.2 16.4 8.4 14.4 16.0 14.4 C23.6 14.4 29.8 16.4 29.8 19.6 C29.8 22.8 23.6 24.8 16.0 24.8 C8.4 24.8 2.2 22.8 2.2 19.6 Z';
+      const crownPath = 'M9.0 17.6 C9.0 10.6 12.0 8.2 16.0 8.2 C20.0 8.2 23.0 10.6 23.0 17.6 C20.4 18.8 11.6 18.8 9.0 17.6 Z';
+      const ribbonBand = 'M9.2 16.2 C12.4 17.6 19.6 17.6 22.8 16.2 L23.0 18.2 C19.6 19.6 12.4 19.6 9.0 18.2 Z';
+      const bowLeft = 'M21.2 17.8 C19.4 16.2 17.6 16.8 18.2 18.4 C18.8 19.6 20.6 19.2 21.4 18.2 Z';
+      const bowRight = 'M22.4 17.8 C24.4 16.0 26.2 16.8 25.4 18.4 C24.6 19.8 22.8 19.2 22.2 18.2 Z';
+      const ribbonTails = 'M21.4 18.4 Q20.4 21.4 18.6 23.4 L20.4 23.8 Q21.6 21.6 22.0 18.6 Z M22.2 18.4 Q24.0 21.4 26.2 23.0 L24.6 23.8 Q23.2 21.6 21.8 18.6 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <mask id="wimoji-hat-outline-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+            <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+            <path d="${crownPath}" fill="#000000" />
+          </mask>
+          <g mask="url(#wimoji-hat-outline-mask)">
+            <path d="${brimPath}" />
+          </g>
+          <path d="${crownPath}" />
+          <path d="M9.2 16.2 C12.4 17.6 19.6 17.6 22.8 16.2" stroke-width="${fine}" />
+          <!-- Side Ribbon Bow & Trailing Ends -->
+          <path d="${bowLeft}" stroke-width="${fine}" />
+          <path d="${bowRight}" stroke-width="${fine}" />
+          <circle cx="21.8" cy="18.0" r="0.9" stroke-width="${fine}" />
+          <path d="M21.2 18.8 Q20.2 21.4 18.8 23.2 M22.4 18.8 Q24.0 21.2 25.6 22.8" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${brimPath}" fill="${c.primary}" />
+          <path d="${crownPath}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <path d="${ribbonBand}" fill="#FFFFFF" />
+          <path d="${bowLeft}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.6" />
+          <path d="${bowRight}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.6" />
+          <path d="${ribbonTails}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.5" />
+          <circle cx="21.8" cy="18.0" r="1.0" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const strawMain = c.primary;
+      const strawShade = isDuotone ? c.accent : '#EAB308';
+      const ribbonCol = isDuotone ? c.secondary : c.secondary;
+      const ribbonDark = isDuotone ? c.stroke : '#047857';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <ellipse cx="16" cy="20" rx="14" ry="4.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <path d="M9 19 C9 11 12 9 16 9 C20 9 23 11 23 19 Z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <path d="M9.5 17.5 C13 18.5 19 18.5 22.5 17.5 L22.5 19 C19 20 13 20 9.5 19 Z" fill="${opts.style === 'duotone' ? c.secondary : '#10B981'}" />
+        <!-- Wide Straw Sun Hat Brim & Inner Shade -->
+        <path d="${brimPath}" fill="${strawMain}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.95" />
+        <path d="M3.6 19.8 C5.8 22.4 10.6 23.8 16.0 23.8 C21.4 23.8 26.2 22.4 28.4 19.8" fill="none" stroke="${strawShade}" stroke-width="1.2" opacity="0.55" />
+
+        <!-- Rounded Straw Crown -->
+        <path d="${crownPath}" fill="${strawMain}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M11.6 11.4 Q14.0 9.6 17.8 10.2" fill="none" stroke="#FEF9C3" stroke-width="1.1" opacity="0.7" />
+
+        <!-- Wrapped Ribbon Band, Bow Loops & Draped Tails -->
+        <path d="${ribbonBand}" fill="${ribbonCol}" stroke="${ribbonDark}" stroke-width="0.6" />
+        <path d="${ribbonTails}" fill="${ribbonCol}" stroke="${ribbonDark}" stroke-width="0.55" />
+        <path d="${bowLeft}" fill="${ribbonCol}" stroke="${ribbonDark}" stroke-width="0.6" />
+        <path d="${bowRight}" fill="${ribbonCol}" stroke="${ribbonDark}" stroke-width="0.6" />
+        <circle cx="21.8" cy="18.0" r="1.1" fill="${ribbonCol}" stroke="${ribbonDark}" stroke-width="0.6" />
       </g>`;
     },
   },
@@ -757,38 +815,64 @@ export const clothingAccessoriesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['gloves', 'winter', 'mittens', 'hands', 'knit', 'warm', 'cold', 'fingers', 'wool', '🧤'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', fillSecondary: '#6EE7B7', stroke: '#047857' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#10B981',
+        fillSecondary: '#059669',
+        fillAccent: '#6EE7B7',
+        stroke: '#047857',
+      });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      const thin = Math.max(1, sw * 0.7);
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
 
-      if (opts.style === 'outline') {
+      // Continuous single closed perimeter path per glove (fixes broken M-subpath fill)
+      const leftGlove =
+        'M5.2 21.8 C4.7 19.2 3.3 16.5 2.9 14.0 C2.6 12.6 3.8 11.7 4.7 12.6 L5.6 14.2 V8.0 C5.6 6.9 7.2 6.9 7.2 8.0 V11.4 V6.4 C7.2 5.3 8.9 5.3 8.9 6.4 V11.4 V7.4 C8.9 6.3 10.6 6.3 10.6 7.4 V12.2 V9.4 C10.6 8.3 12.3 8.3 12.3 9.4 V16.8 C12.3 19.0 11.8 20.6 11.5 21.8 Z';
+      const rightGlove =
+        'M26.8 21.8 C27.3 19.2 28.7 16.5 29.1 14.0 C29.4 12.6 28.2 11.7 27.3 12.6 L26.4 14.2 V8.0 C26.4 6.9 24.8 6.9 24.8 8.0 V11.4 V6.4 C24.8 5.3 23.1 5.3 23.1 6.4 V11.4 V7.4 C23.1 6.3 21.4 6.3 21.4 7.4 V12.2 V9.4 C21.4 8.3 19.7 8.3 19.7 9.4 V16.8 C19.7 19.0 20.2 20.6 20.5 21.8 Z';
+
+      if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Left glove -->
-          <path d="M4.5 22 V14 C4.5 14 3 13 3 11 C3 9.5 4.5 9.5 5 11 L6 13 V7.5 C6 6.5 7.5 6.5 7.5 7.5 V12 M7.5 11 V5.5 C7.5 4.5 9 4.5 9 5.5 V11 M9 11 V6.5 C9 5.5 10.5 5.5 10.5 6.5 V12 M10.5 12 V8.5 C10.5 7.5 12 7.5 12 8.5 V16 C12 18 11.5 22 11.5 22" />
-          <rect x="4.5" y="22" width="7" height="4.5" rx="1" stroke-width="${thin}" />
-          <!-- Right glove -->
-          <path d="M27.5 22 V14 C27.5 14 29 13 29 11 C29 9.5 27.5 9.5 27 11 L26 13 V7.5 C26 6.5 24.5 6.5 24.5 7.5 V12 M24.5 11 V5.5 C24.5 4.5 23 4.5 23 5.5 V11 M23 11 V6.5 C23 5.5 21.5 5.5 21.5 6.5 V12 M21.5 12 V8.5 C21.5 7.5 20 7.5 20 8.5 V16 C20 18 20.5 22 20.5 22" />
-          <rect x="20.5" y="22" width="7" height="4.5" rx="1" stroke-width="${thin}" />
+          <!-- Left Glove -->
+          <path d="${leftGlove}" />
+          <path d="M5.6 14.2 V15.4 M7.2 11.4 V13.6 M8.9 11.4 V13.6 M10.6 12.2 V14.2" stroke-width="${fine}" />
+          <rect x="4.8" y="21.8" width="7.1" height="4.4" rx="1.0" />
+          <!-- Right Glove -->
+          <path d="${rightGlove}" />
+          <path d="M26.4 14.2 V15.4 M24.8 11.4 V13.6 M23.1 11.4 V13.6 M21.4 12.2 V14.2" stroke-width="${fine}" />
+          <rect x="20.1" y="21.8" width="7.1" height="4.4" rx="1.0" />
         </g>`;
       }
 
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <path d="M4 22 C4 16 3 12 3 10 C3 8 6 9 6.5 11 V7 C6.5 5.5 8 5.5 8 7 V5 C8 3.5 9.5 3.5 9.5 5 V6 C9.5 4.5 11 4.5 11 6 V8 C11 6.5 12.5 6.5 12.5 8 V16 C12.5 18 12 22 12 22 Z" />
-          <rect x="4" y="22" width="8" height="5" rx="1" />
-          <path d="M28 22 C28 16 29 12 29 10 C29 8 26 9 25.5 11 V7 C25.5 5.5 24 5.5 24 7 V5 C24 3.5 22.5 3.5 22.5 5 V6 C22.5 4.5 21 4.5 21 6 V8 C21 6.5 19.5 6.5 19.5 8 V16 C19.5 18 20 22 20 22 Z" />
-          <rect x="20" y="22" width="8" height="5" rx="1" />
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${leftGlove}" fill="${c.primary}" />
+          <path d="M7.2 8.2 V13.6 M8.9 7.8 V13.6 M10.6 9.4 V14.0" stroke="#FFFFFF" stroke-width="0.9" fill="none" />
+          <rect x="4.8" y="21.8" width="7.1" height="4.4" rx="1.0" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.85" />
+          <path d="${rightGlove}" fill="${c.primary}" />
+          <path d="M24.8 8.2 V13.6 M23.1 7.8 V13.6 M21.4 9.4 V14.0" stroke="#FFFFFF" stroke-width="0.9" fill="none" />
+          <rect x="20.1" y="21.8" width="7.1" height="4.4" rx="1.0" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.85" />
         </g>`;
       }
+
+      const bodyCol = c.primary;
+      const cuffCol = isDuotone ? c.secondary : c.secondary;
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Left glove body & fingers -->
-        <path d="M4.5 22 C4.5 16 3 13 3 10.5 C3 9 5 9 5.5 11 L6 13 V7.5 C6 6.2 7.5 6.2 7.5 7.5 V11 M7.5 11 V5.5 C7.5 4.2 9 4.2 9 5.5 V11 M9 11 V6.5 C9 5.2 10.5 5.2 10.5 6.5 V11.5 M10.5 11.5 V8.5 C10.5 7.2 12 7.2 12 8.5 V16 C12 18 11.5 22 11.5 22 Z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${thin}" />
-        <rect x="4.5" y="22" width="7" height="4.5" rx="1" fill="${opts.style === 'duotone' ? c.secondary : '#059669'}" stroke="${c.stroke}" stroke-width="${thin}" />
-        <!-- Right glove body & fingers -->
-        <path d="M27.5 22 C27.5 16 29 13 29 10.5 C29 9 27 9 26.5 11 L26 13 V7.5 C26 6.2 24.5 6.2 24.5 7.5 V11 M24.5 11 V5.5 C24.5 4.2 23 4.2 23 5.5 V11 M23 11 V6.5 C23 5.2 21.5 5.2 21.5 6.5 V11.5 M21.5 11.5 V8.5 C21.5 7.2 20 7.2 20 8.5 V16 C20 18 20.5 22 20.5 22 Z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${thin}" />
-        <rect x="20.5" y="22" width="7" height="4.5" rx="1" fill="${opts.style === 'duotone' ? c.secondary : '#059669'}" stroke="${c.stroke}" stroke-width="${thin}" />
+        <!-- Left Knit Winter Glove -->
+        <path d="${leftGlove}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M5.6 14.2 V15.4 M7.2 11.2 V13.8 M8.9 11.2 V13.8 M10.6 12.0 V14.2" stroke="${c.stroke}" stroke-width="0.8" fill="none" />
+        <rect x="4.8" y="21.6" width="7.1" height="4.6" rx="1.0" fill="${cuffCol}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M6.8 22.6 V25.2 M8.4 22.6 V25.2 M10.0 22.6 V25.2" stroke="${c.stroke}" stroke-width="0.65" opacity="0.55" />
+
+        <!-- Right Knit Winter Glove -->
+        <path d="${rightGlove}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M26.4 14.2 V15.4 M24.8 11.2 V13.8 M23.1 11.2 V13.8 M21.4 12.0 V14.2" stroke="${c.stroke}" stroke-width="0.8" fill="none" />
+        <rect x="20.1" y="21.6" width="7.1" height="4.6" rx="1.0" fill="${cuffCol}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="M22.0 22.6 V25.2 M23.6 22.6 V25.2 M25.2 22.6 V25.2" stroke="${c.stroke}" stroke-width="0.65" opacity="0.55" />
       </g>`;
     },
   },

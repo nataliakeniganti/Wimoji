@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
   renderHorizontalTriband,
 } from './flagsCountryAIcons';
 import { renderVerticalTriband } from './flagsCountryBIcons';
@@ -131,16 +132,17 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
     },
   },
 
-  // 3. Honduras (🇭🇳 U+1F1ED U+1F1F3)
+  // 3. Honduras (🇭🇳 U+1F1ED U+1F1F3) — reverted to navy blue in Jan/Feb 2026
   {
     id: 'flag-honduras',
     char: '🇭🇳',
     name: 'Flag: Honduras',
     unicodeHex: 'U+1F1ED U+1F1F3',
     category: 'flags',
-    tags: ['flag', 'honduras', 'hn', 'central america', 'stars', '🇭🇳'],
+    tags: ['flag', 'honduras', 'hn', 'central america', 'stars', 'navy blue', '🇭🇳'],
     renderContent: (opts) => {
-      const blueCol = '#00BCE4';
+      const c = resolveColors(opts, { fillPrimary: '#0D3B99', stroke: '#1E293B' });
+      const blueCol = '#0D3B99';
       const starCoords: [number, number][] = [
         [16, 16],
         [12.3, 14.3],
@@ -149,10 +151,10 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
         [19.7, 17.7],
       ];
       const starsColor = starCoords
-        .map(([cx, cy]) => `<polygon points="${star5Points(cx, cy, 1.05, 0.42)}" fill="${opts.style === 'duotone' ? (opts.primaryColor || blueCol) : blueCol}" />`)
+        .map(([cx, cy]) => `<polygon points="${star5Points(cx, cy, 1.05, 0.42)}" fill="${opts.style === 'duotone' ? c.primary : blueCol}" />`)
         .join('');
       const starsOutline = starCoords
-        .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="0.65" fill="currentColor" stroke="none" />`)
+        .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="0.65" fill="${c.stroke}" stroke="none" />`)
         .join('');
       const starsSil = starCoords
         .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="0.75" fill="#FFFFFF" />`)
@@ -173,8 +175,10 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#FF0000', fillSecondary: '#171796', stroke: '#1E293B' });
       const emblemColor = `<g>
-        <!-- Crown of 5 shields -->
+        <!-- Crown of 5 shields (with Illyrian star & crescent on first crest) -->
         <path d="M13.1 12.2 L13.8 10.6 L14.8 11.4 L16 10.2 L17.2 11.4 L18.2 10.6 L18.9 12.2 Z" fill="${opts.style === 'duotone' ? c.secondary : '#0093DD'}" />
+        <path d="${crescentPath(13.95, 11.65, 0.45, 0.36, 0.14, -90)}" fill="#FACC15" />
+        <circle cx="13.95" cy="11.15" r="0.22" fill="#FACC15" />
         <!-- Checkerboard shield -->
         <path d="M13.2 12.1 H18.8 V16.4 C18.8 18.6 16 19.9 16 19.9 C16 19.9 13.2 18.6 13.2 16.4 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="0.45" />
         <rect x="13.5" y="12.4" width="1.65" height="1.65" fill="#FF0000" />
@@ -184,9 +188,11 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
         <rect x="16.85" y="15.7" width="1.65" height="1.65" fill="#FF0000" />
         <rect x="15.17" y="17.35" width="1.66" height="1.5" fill="#FF0000" />
       </g>`;
-      const emblemOutline = `<path d="M13.4 12.2 H18.6 V16.3 C18.6 18.3 16 19.6 16 19.6 C16 19.6 13.4 18.3 13.4 16.3 Z" fill="#FFFFFF" stroke="${c.stroke}" stroke-width="${Math.max(0.95, (opts.strokeWidth ?? 2) * 0.5)}" />
+      const emblemOutline = `<path d="M13.3 12.2 L13.9 10.8 L14.8 11.4 L16 10.4 L17.2 11.4 L18.1 10.8 L18.7 12.2" stroke="${c.stroke}" stroke-width="${Math.max(0.75, (opts.strokeWidth ?? 2) * 0.38)}" fill="none" />
+        <path d="M13.4 12.2 H18.6 V16.3 C18.6 18.3 16 19.6 16 19.6 C16 19.6 13.4 18.3 13.4 16.3 Z" fill="#FFFFFF" stroke="${c.stroke}" stroke-width="${Math.max(0.95, (opts.strokeWidth ?? 2) * 0.5)}" />
         <path d="M16 12.3 V19.4 M13.5 15.6 H18.5" stroke="${c.stroke}" stroke-width="0.7" />`;
-      const emblemSil = `<path d="M13.2 12.0 H18.8 V16.4 C18.8 18.6 16 19.9 16 19.9 C16 19.9 13.2 18.6 13.2 16.4 Z" fill="#FFFFFF" />
+      const emblemSil = `<path d="M13.2 12.0 L13.8 10.7 L14.8 11.4 L16 10.3 L17.2 11.4 L18.2 10.7 L18.8 12.0 H13.2 Z" fill="#FFFFFF" />
+        <path d="M13.2 12.0 H18.8 V16.4 C18.8 18.6 16 19.9 16 19.9 C16 19.9 13.2 18.6 13.2 16.4 Z" fill="#FFFFFF" />
         <rect x="13.8" y="12.7" width="1.5" height="1.5" fill="${c.primary}" />
         <rect x="16.7" y="12.7" width="1.5" height="1.5" fill="${c.primary}" />
         <rect x="15.25" y="14.3" width="1.5" height="1.5" fill="${c.primary}" />`;
@@ -226,7 +232,9 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <line x1="2.6" y1="16" x2="29.4" y2="16" stroke="#FFFFFF" stroke-width="1.0" />
           <rect x="12.0" y="12.4" width="8.0" height="7.2" rx="0.6" fill="#FFFFFF" />
-          <path d="M16 18.4 V14.2 M14.2 14.4 Q16 13.0 17.8 14.4" stroke="${c.primary}" stroke-width="0.9" fill="none" stroke-linecap="round" />
+          <path d="M16 17.6 V14.0 M14.2 14.2 Q16 12.8 17.8 14.2" stroke="${c.primary}" stroke-width="0.9" fill="none" stroke-linecap="round" />
+          <rect x="12.4" y="18.1" width="7.2" height="1.1" rx="0.3" fill="${c.primary}" />
+          <text x="16" y="18.88" font-size="0.46" font-weight="900" text-anchor="middle" fill="#FFFFFF">L'UNION FAIT LA FORCE</text>
         </g>`;
       }
 
@@ -235,10 +243,12 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
         <rect x="${FLAG_X}" y="${FLAG_Y}" width="${FLAG_W}" height="10" fill="${d ? c.primary : '#00209F'}" />
         <rect x="${FLAG_X}" y="16" width="${FLAG_W}" height="10" fill="${d ? c.secondary : '#D21034'}" />
         <rect x="12.0" y="12.4" width="8.0" height="7.2" rx="0.5" fill="#FFFFFF" />
-        <path d="M12.6 18.8 Q16 16.8 19.4 18.8 Z" fill="#16A34A" />
-        <line x1="16" y1="18.2" x2="16" y2="14.1" stroke="#92400E" stroke-width="0.8" />
-        <path d="M14.0 14.5 Q16 13.0 18.0 14.5" fill="none" stroke="#16A34A" stroke-width="1.0" stroke-linecap="round" />
-        <path d="M13.5 17.4 L15.2 15.2 M18.5 17.4 L16.8 15.2" stroke="#D21034" stroke-width="0.8" stroke-linecap="round" />
+        <path d="M12.6 18.0 Q16 16.4 19.4 18.0 Z" fill="#16A34A" />
+        <line x1="16" y1="17.6" x2="16" y2="13.8" stroke="#92400E" stroke-width="0.8" />
+        <path d="M14.0 14.2 Q16 12.8 18.0 14.2" fill="none" stroke="#16A34A" stroke-width="1.0" stroke-linecap="round" />
+        <path d="M13.5 16.8 L15.2 14.8 M18.5 16.8 L16.8 14.8" stroke="#D21034" stroke-width="0.8" stroke-linecap="round" />
+        <rect x="12.3" y="18.1" width="7.4" height="1.15" rx="0.3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.3" />
+        <text x="16" y="18.9" font-size="0.46" font-weight="900" text-anchor="middle" fill="#1E293B">L'UNION FAIT LA FORCE</text>
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -556,11 +566,14 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#CE1126', fillSecondary: '#111827', stroke: '#1E293B' });
       const greenCol = opts.style === 'duotone' ? c.primary : '#007A3D';
-      const scriptColor = `<g stroke="${greenCol}" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M10.2 16.8 H13.8 L14.4 14.8 M11.6 15.2 V16.8 M16.4 16.8 H20.8 M17.6 14.8 V16.8 M19.4 15.0 V16.8 M21.8 14.8 V17.0" />
+      const kuficPath =
+        'M9.2 17.2 L10.0 17.2 V15.3 M10.9 17.2 H13.8 V15.2 H12.2 M12.2 16.2 V17.2 M14.8 14.3 V17.3 M16.4 17.1 H19.2 V14.3 M17.8 14.3 V17.1 M16.4 15.7 H17.8 M20.5 14.3 V17.1 M22.0 14.3 V17.1';
+      const scriptColor = `<g stroke="${greenCol}" stroke-width="0.88" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+        <path d="${kuficPath}" />
+        <line x1="14.5" y1="13.7" x2="15.1" y2="13.7" stroke-width="0.65" />
       </g>`;
-      const scriptOutline = `<path d="M10.8 16.0 H14.5 M17.0 16.0 H21.2" stroke="${c.stroke}" stroke-width="${Math.max(0.95, (opts.strokeWidth ?? 2) * 0.45)}" stroke-linecap="round" />`;
-      const scriptSil = `<path d="M10.8 16.0 H14.6 M17.0 16.0 H21.2" stroke="#FFFFFF" stroke-width="1.15" stroke-linecap="round" />`;
+      const scriptOutline = `<path d="${kuficPath}" stroke="${c.stroke}" stroke-width="${Math.max(0.75, (opts.strokeWidth ?? 2) * 0.36)}" stroke-linecap="square" fill="none" />`;
+      const scriptSil = `<path d="${kuficPath}" stroke="#FFFFFF" stroke-width="0.95" stroke-linecap="square" fill="none" />`;
       return renderHorizontalTriband(opts, 'wimoji-flag-iq-clip', '#CE1126', '#FFFFFF', '#111827', scriptColor, scriptOutline, scriptSil);
     },
   },
@@ -572,19 +585,39 @@ export const flagsCountryHIIcons: WimojiIconDef[] = [
     name: 'Flag: Iran',
     unicodeHex: 'U+1F1EE U+1F1F7',
     category: 'flags',
-    tags: ['flag', 'iran', 'ir', 'persia', 'middle east', 'tricolor', '🇮🇷'],
+    tags: ['flag', 'iran', 'ir', 'persia', 'middle east', 'tricolor', 'takbir', '🇮🇷'],
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#239F40', fillSecondary: '#DA0000', stroke: '#1E293B' });
       const redCol = opts.style === 'duotone' ? c.secondary : '#DA0000';
-      const emblemColor = `<g fill="none" stroke="${redCol}" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M16 13.7 V18.3" />
-        <path d="M14.3 14.3 C13.7 15.7 14.3 17.5 16 18.0 C17.7 17.5 18.3 15.7 17.7 14.3" />
-        <path d="M14.9 14.5 C15.2 15.9 15.6 17.2 16 17.8 C16.4 17.2 16.8 15.9 17.1 14.5" />
+      const takbirTop = Array.from({ length: 11 }, (_, i) => {
+        const x = +(2.6 + i * 2.46).toFixed(2);
+        return `M${x} 12.67 V11.78 H${(x + 0.42).toFixed(2)} V12.30 H${(x + 0.85).toFixed(2)} V11.78 H${(x + 1.50).toFixed(2)} V12.30 H${(x + 1.95).toFixed(2)} V12.67 Z`;
+      }).join(' ');
+      const takbirBottom = Array.from({ length: 11 }, (_, i) => {
+        const x = +(2.6 + i * 2.46).toFixed(2);
+        return `M${x} 19.33 V20.22 H${(x + 0.42).toFixed(2)} V19.70 H${(x + 0.85).toFixed(2)} V20.22 H${(x + 1.50).toFixed(2)} V19.70 H${(x + 1.95).toFixed(2)} V19.33 Z`;
+      }).join(' ');
+      const emblemColor = `<g>
+        <path d="${takbirTop} ${takbirBottom}" fill="#FFFFFF" />
+        <g fill="none" stroke="${redCol}" stroke-width="0.85" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 13.7 V18.3" />
+          <path d="M15.4 13.6 Q16 13.1 16.6 13.6" stroke-width="0.65" />
+          <path d="M14.2 14.3 C13.5 15.7 14.1 17.5 16 18.0 C17.9 17.5 18.5 15.7 17.8 14.3" />
+          <path d="M14.9 14.5 C15.1 15.9 15.5 17.2 16 17.8 C16.5 17.2 16.9 15.9 17.1 14.5" />
+        </g>
       </g>`;
-      const emblemOutline = `<g stroke="${c.stroke}" stroke-width="${Math.max(0.85, (opts.strokeWidth ?? 2) * 0.42)}" fill="none" stroke-linecap="round">
+      const outlineTicks = Array.from({ length: 11 }, (_, i) => {
+        const x = +(3.4 + i * 2.46).toFixed(2);
+        return `M${x} 11.7 V12.67 M${x} 19.33 V20.3`;
+      }).join(' ');
+      const emblemOutline = `<g stroke="${c.stroke}" stroke-width="${Math.max(0.75, (opts.strokeWidth ?? 2) * 0.36)}" fill="none" stroke-linecap="round">
+        <path d="${outlineTicks}" />
         <path d="M16 13.8 V18.2 M14.3 14.5 C13.9 16.2 14.7 17.6 16 17.9 C17.3 17.6 18.1 16.2 17.7 14.5" />
       </g>`;
-      const emblemSil = `<circle cx="16" cy="16" r="2.0" fill="#FFFFFF" />`;
+      const emblemSil = `<g>
+        <path d="${takbirTop} ${takbirBottom}" fill="#FFFFFF" />
+        <path d="M16 13.8 V18.2 M14.3 14.5 C13.8 16.2 14.7 17.6 16 17.9 C17.3 17.6 18.2 16.2 17.7 14.5" stroke="#FFFFFF" stroke-width="0.95" fill="none" stroke-linecap="round" />
+      </g>`;
       return renderHorizontalTriband(opts, 'wimoji-flag-ir-clip', '#239F40', '#FFFFFF', '#DA0000', emblemColor, emblemOutline, emblemSil);
     },
   },

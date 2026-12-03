@@ -236,15 +236,82 @@ export const atmosphereIcons: WimojiIconDef[] = [
     category: 'weather',
     tags: ['wind', 'blow', 'breeze', 'face', 'cloud', 'gust', 'weather'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#BAE6FD', stroke: '#38BDF8' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#E0F2FE',
+        fillSecondary: '#38BDF8',
+        fillAccent: '#7DD3FC',
+        stroke: '#0284C7',
+      });
       const badge = getBadgeMarkup(opts);
-      return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" fill="none">
-        <path d="M6 10c0-3 3-5 6-5s6 2 6 5c0 2-1 4-3 5h-9" />
-        <circle cx="11" cy="9" r="1" fill="${c.stroke}" />
-        <path d="M12 18c0 3 2 5 5 5s5-2 5-5-2-4-4-4" />
-        <!-- Wind gust curls -->
-        <path d="M14 15h9c3 0 4-2 3-3" stroke-width="${opts.strokeWidth + 0.5}" />
-        <path d="M15 18h10c3 0 4 2 3 3" stroke-width="${opts.strokeWidth + 0.5}" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const cloudProfile = 'M15.4 9.0 C15.4 6.2 12.6 5.2 10.6 6.6 C7.4 5.8 4.6 8.4 5.2 11.8 C2.8 13.0 2.4 16.8 4.4 18.6 C3.8 21.8 6.4 24.8 10.0 24.4 C12.4 24.2 14.4 22.8 15.0 20.6 C15.2 19.6 15.2 18.8 15.2 18.2 L16.2 17.5 C16.6 17.2 16.6 16.5 16.0 16.2 L15.2 15.9 L16.1 15.4 C16.6 15.1 16.6 14.4 16.0 14.1 L15.2 13.8 L16.9 12.8 C17.5 12.4 17.3 11.5 16.5 11.1 L15.4 10.5 Z';
+
+      if (isOutline) {
+        const fine = Math.max(0.8, sw * 0.65);
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${cloudProfile}" />
+          <!-- Calm Curved Eye & Brow -->
+          <path d="M11.0 11.6 Q12.4 10.6 13.8 11.6" stroke-width="${fine}" />
+          <path d="M10.4 14.5 Q11.8 16.0 10.6 17.5" stroke-width="${fine}" />
+          <!-- Swirling Wind Gusts -->
+          <path d="M17.8 14.2 H24.4 C26.6 14.2 27.6 12.4 27.0 10.8 C26.4 9.4 24.4 9.6 24.0 11.0" />
+          <path d="M18.0 16.2 H26.8 C28.6 16.2 29.4 17.4 28.8 18.6" />
+          <path d="M17.4 18.2 H23.4 C25.6 18.2 26.6 20.0 26.0 21.6 C25.4 23.0 23.4 22.8 23.0 21.4" />
+        </g>`;
+      }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${cloudProfile}" fill="${c.primary}" />
+          <!-- Eye & Cheek Cutouts -->
+          <path d="M11.0 11.6 Q12.4 10.6 13.8 11.6" stroke="#FFFFFF" stroke-width="1.15" fill="none" />
+          <path d="M10.4 14.5 Q11.8 16.0 10.6 17.5" stroke="#FFFFFF" stroke-width="1.0" fill="none" />
+          <!-- Wind Gust Swirls -->
+          <g stroke="${c.primary}" stroke-width="1.8" fill="none">
+            <path d="M17.8 14.2 H24.4 C26.6 14.2 27.6 12.4 27.0 10.8 C26.4 9.4 24.4 9.6 24.0 11.0" />
+            <path d="M18.0 16.2 H26.8 C28.6 16.2 29.4 17.4 28.8 18.6" />
+            <path d="M17.4 18.2 H23.4 C25.6 18.2 26.6 20.0 26.0 21.6 C25.4 23.0 23.4 22.8 23.0 21.4" />
+          </g>
+        </g>`;
+      }
+
+      const windCol = isDuotone ? c.secondary : '#38BDF8';
+      const deepStroke = isDuotone ? c.stroke : '#0284C7';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="wimoji-wind-cloud" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="65%" stop-color="${isDuotone ? c.primary : '#E0F2FE'}" />
+            <stop offset="100%" stop-color="${isDuotone ? c.accent : '#BAE6FD'}" />
+          </linearGradient>
+        </defs>
+
+        <!-- Puffy Cloud Face Profile -->
+        <path d="${cloudProfile}" fill="url(#wimoji-wind-cloud)" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${deepStroke}" stroke-width="1.2" />
+
+        <!-- Subtle Cloud Puff Highlight & Puffed Cheek Blush -->
+        <path d="M6.4 11.2 C6.2 9.4 7.8 7.8 9.8 8.0" stroke="#FFFFFF" stroke-width="1.1" fill="none" opacity="0.8" />
+        <circle cx="11.8" cy="15.8" r="1.7" fill="${isDuotone ? c.accent : '#93C5FD'}" opacity="0.45" />
+        <path d="M10.4 14.6 Q11.8 16.0 10.6 17.4" stroke="${deepStroke}" stroke-width="0.9" fill="none" opacity="0.7" />
+
+        <!-- Peaceful Closed Eye & Soft Brow -->
+        <path d="M11.1 9.6 Q12.6 8.8 14.0 9.6" stroke="${deepStroke}" stroke-width="0.8" fill="none" opacity="0.7" />
+        <path d="M11.0 11.7 Q12.5 10.7 13.9 11.7" stroke="${isDuotone ? c.stroke : '#0F172A'}" stroke-width="1.2" fill="none" />
+
+        <!-- Dynamic Swirling Wind Streams -->
+        <g fill="none">
+          <path d="M17.8 14.2 H24.4 C26.6 14.2 27.6 12.4 27.0 10.8 C26.4 9.4 24.4 9.6 24.0 11.0" stroke="${windCol}" stroke-width="1.8" />
+          <path d="M18.0 16.2 H26.8 C28.6 16.2 29.4 17.4 28.8 18.6" stroke="${deepStroke}" stroke-width="1.6" />
+          <path d="M17.4 18.2 H23.4 C25.6 18.2 26.6 20.0 26.0 21.6 C25.4 23.0 23.4 22.8 23.0 21.4" stroke="${windCol}" stroke-width="1.7" />
+          <!-- Inner Crisp Air Highlights -->
+          <path d="M18.6 14.2 H23.4" stroke="#E0F2FE" stroke-width="0.6" opacity="0.85" />
+          <path d="M18.8 16.2 H25.2" stroke="#BAE6FD" stroke-width="0.55" opacity="0.8" />
+        </g>
       </g>`;
     },
   },

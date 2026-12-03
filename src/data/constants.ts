@@ -1,5 +1,13 @@
 import { WimojiPalette, WimojiStyleOptions, WimojiCategory } from '../types/wimoji';
 
+export const WIMOJI_VENDOR_URLS = {
+  githubRepo: 'https://github.com/nataliakeniganti/Wimoji',
+  emojipediaVendor: 'https://emojipedia.org/wimoji',
+  emojipediaSupport: 'https://emojipedia.org/contact',
+  statusLabel: 'Upcoming',
+  statusNote: 'Upcoming — pending Emojipedia support',
+} as const;
+
 export const PALETTE_PRESETS: WimojiPalette[] = [
   {
     id: 'wimoji-classic',
@@ -90,5 +98,6 @@ export const CATEGORIES: CategoryInfo[] = [
   { id: 'activities', label: 'Activities', description: 'Sports, games, celebrations, crafts & awards', iconName: 'Trophy' },
   { id: 'objects', label: 'Objects', description: 'Clothing, tech, music, tools, science & household', iconName: 'Package' },
   { id: 'symbols', label: 'Symbols', description: 'Signs, arrows, zodiac, shapes, math & warnings', iconName: 'Shapes' },
-  { id: 'flags', label: 'Flags', description: 'Flags, pennants & regional indicators A–Z', iconName: 'Flag' },
+  { id: 'flags', label: 'Flags', description: 'Country, subdivision & symbolic world flags', iconName: 'Flag' },
+  { id: 'extras-unicode', label: 'Extras-Unicode', description: 'Non-RGI Unicode symbols, chess, traffic, astrology, subdivision flags (US, CA, PT, UM) & extra sequences', iconName: 'Sparkles' },
 ];

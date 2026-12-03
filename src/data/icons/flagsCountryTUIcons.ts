@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
 } from './flagsCountryAIcons';
 
 export const flagsCountryTUIcons: WimojiIconDef[] = [
@@ -199,7 +200,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="11.4" height="8.5" stroke-width="${Math.max(0.8, sw * 0.4)}" />
           <line x1="5.8" y1="6" x2="5.8" y2="14.5" stroke-width="${Math.max(0.75, sw * 0.36)}" />
           <line x1="9.6" y1="6" x2="9.6" y2="14.5" stroke-width="${Math.max(0.75, sw * 0.36)}" />
-          <path d="M17.5 11.4 H22.9 M20.2 11.4 V17.2 M18.2 14.2 H22.2" stroke-width="${Math.max(0.85, sw * 0.44)}" />
+          <text x="20.2" y="14.5" font-size="2.75" font-weight="900" letter-spacing="0.02" text-anchor="middle" fill="${c.stroke}" stroke="none">TAAF</text>
           ${stars.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.5" fill="${c.stroke}" stroke="none" />`).join('')}
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
@@ -211,7 +212,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <rect x="5.8" y="6" width="3.8" height="8.5" fill="#FFFFFF" />
           <path d="M2 14.5 H13.4 V6" fill="none" stroke="#FFFFFF" stroke-width="0.9" />
-          <path d="M17.4 11.2 H23.0 M20.2 11.2 V17.2 M18.1 14.0 H22.3" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" />
+          <text x="20.2" y="14.5" font-size="2.8" font-weight="900" letter-spacing="0.02" text-anchor="middle" fill="#FFFFFF">TAAF</text>
           ${stars.map(([x, y]) => `<polygon points="${star5Points(x, y, 0.9, 0.38)}" fill="#FFFFFF" />`).join('')}
         </g>`;
       }
@@ -225,7 +226,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         <rect x="5.8" y="6" width="3.8" height="8.5" fill="#FFFFFF" />
         <rect x="9.6" y="6" width="3.8" height="8.5" fill="${redCol}" />
         <path d="M2 14.5 H13.4 V6" fill="none" stroke="#FFFFFF" stroke-width="0.7" />
-        <path d="M17.4 11.2 H23.0 M20.2 11.2 V17.2 M18.1 14.0 H22.3" stroke="#FFFFFF" stroke-width="1.35" stroke-linecap="round" />
+        <text x="20.2" y="14.5" font-size="2.8" font-weight="900" letter-spacing="0.02" text-anchor="middle" fill="#FFFFFF">TAAF</text>
         ${stars.map(([x, y]) => `<polygon points="${star5Points(x, y, 0.9, 0.38)}" fill="#FFFFFF" />`).join('')}
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
@@ -519,11 +520,14 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         [16.6, 10.6],
       ];
 
+      const tmCrescent = crescentPath(19.6, 11.2, 2.7, 2.18, 0.78, -145);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="5.2" y1="6" x2="5.2" y2="26" stroke-width="${Math.max(0.8, sw * 0.4)}" />
           <line x1="9.2" y1="6" x2="9.2" y2="26" stroke-width="${Math.max(0.8, sw * 0.4)}" />
-          <path d="M21.2 9.4 A2.6 2.6 0 1 1 17.5 13.8 A2.1 2.1 0 1 0 21.2 9.4 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <path d="${tmCrescent}" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          ${stars.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.48" fill="${c.stroke}" stroke="none" />`).join('')}
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -533,7 +537,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         <g clip-path="url(#wimoji-flag-tm-sil-clip)">
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <rect x="5.2" y="6" width="4.0" height="20" fill="#FFFFFF" opacity="0.35" />
-          <path d="M21.2 9.3 A2.7 2.7 0 1 1 17.4 13.9 A2.1 2.1 0 1 0 21.2 9.3 Z" fill="#FFFFFF" />
+          <path d="${tmCrescent}" fill="#FFFFFF" />
           ${stars.map(([x, y]) => `<polygon points="${star5Points(x, y, 0.72, 0.3)}" fill="#FFFFFF" />`).join('')}
         </g>`;
       }
@@ -545,7 +549,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         <rect ${FLAG_RECT_ATTRS} fill="${greenCol}" />
         <rect x="5.2" y="6" width="4.0" height="20" fill="${maroonCol}" />
         ${[8.2, 12.1, 16, 19.9, 23.8].map((y) => `<rect x="6.2" y="${y - 0.9}" width="2.0" height="1.8" rx="0.5" fill="#FACC15" />`).join('')}
-        <path d="M21.2 9.3 A2.7 2.7 0 1 1 17.4 13.9 A2.1 2.1 0 1 0 21.2 9.3 Z" fill="#FFFFFF" />
+        <path d="${tmCrescent}" fill="#FFFFFF" />
         ${stars.map(([x, y]) => `<polygon points="${star5Points(x, y, 0.75, 0.32)}" fill="#FFFFFF" />`).join('')}
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
@@ -567,12 +571,13 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
       const o = opts.style === 'outline';
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
+      const tnCrescent = crescentPath(15.6, 16.0, 3.1, 2.52, 0.85, 0);
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <circle cx="16" cy="16" r="5.2" stroke-width="${Math.max(0.85, sw * 0.44)}" />
-          <path d="M16.9 13.0 A3.0 3.0 0 1 0 16.9 19.0 A2.35 2.35 0 1 1 16.9 13.0 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
-          <polygon points="${star5Points(17.7, 16, 1.5, 0.62)}" stroke-width="${Math.max(0.7, sw * 0.34)}" />
+          <path d="${tnCrescent}" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <polygon points="${star5Points(18.0, 16, 1.45, 0.6)}" stroke-width="${Math.max(0.7, sw * 0.34)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -581,8 +586,8 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         return `${badge}<g>
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <circle cx="16" cy="16" r="5.3" fill="#FFFFFF" />
-          <path d="M16.9 12.9 A3.1 3.1 0 1 0 16.9 19.1 A2.4 2.4 0 1 1 16.9 12.9 Z" fill="${c.primary}" />
-          <polygon points="${star5Points(17.8, 16, 1.55, 0.65)}" fill="${c.primary}" />
+          <path d="${tnCrescent}" fill="${c.primary}" />
+          <polygon points="${star5Points(18.0, 16, 1.5, 0.62)}" fill="${c.primary}" />
         </g>`;
       }
 
@@ -590,8 +595,8 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
       return `${badge}<g>
         <rect ${FLAG_RECT_ATTRS} fill="${redCol}" />
         <circle cx="16" cy="16" r="5.3" fill="#FFFFFF" />
-        <path d="M16.9 12.9 A3.1 3.1 0 1 0 16.9 19.1 A2.4 2.4 0 1 1 16.9 12.9 Z" fill="${redCol}" />
-        <polygon points="${star5Points(17.8, 16, 1.55, 0.65)}" fill="${redCol}" />
+        <path d="${tnCrescent}" fill="${redCol}" />
+        <polygon points="${star5Points(18.0, 16, 1.5, 0.62)}" fill="${redCol}" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -660,10 +665,12 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const trCrescent = crescentPath(14.0, 16.0, 4.8, 3.85, 1.35, 0);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M15.2 11.4 A4.6 4.6 0 1 0 15.2 20.6 A3.7 3.7 0 1 1 15.2 11.4 Z" stroke-width="${Math.max(0.85, sw * 0.44)}" />
-          <polygon points="${star5Points(19.4, 16, 2.2, 0.9)}" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <path d="${trCrescent}" stroke-width="${Math.max(0.85, sw * 0.44)}" />
+          <polygon points="${star5Points(19.7, 16, 2.2, 0.9)}" stroke-width="${Math.max(0.8, sw * 0.4)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -671,16 +678,16 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
       if (s) {
         return `${badge}<g>
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
-          <path d="M15.3 11.2 A4.8 4.8 0 1 0 15.3 20.8 A3.8 3.8 0 1 1 15.3 11.2 Z" fill="#FFFFFF" />
-          <polygon points="${star5Points(19.6, 16, 2.3, 0.95)}" fill="#FFFFFF" />
+          <path d="${trCrescent}" fill="#FFFFFF" />
+          <polygon points="${star5Points(19.7, 16, 2.25, 0.92)}" fill="#FFFFFF" />
         </g>`;
       }
 
       const redCol = d ? c.primary : '#E30A17';
       return `${badge}<g>
         <rect ${FLAG_RECT_ATTRS} fill="${redCol}" />
-        <path d="M15.3 11.2 A4.8 4.8 0 1 0 15.3 20.8 A3.8 3.8 0 1 1 15.3 11.2 Z" fill="#FFFFFF" />
-        <polygon points="${star5Points(19.6, 16, 2.3, 0.95)}" fill="#FFFFFF" />
+        <path d="${trCrescent}" fill="#FFFFFF" />
+        <polygon points="${star5Points(19.7, 16, 2.25, 0.92)}" fill="#FFFFFF" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -1247,11 +1254,14 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         [10.2, 11.0], [12.2, 11.0], [14.2, 11.0], [16.2, 11.0], [18.2, 11.0],
       ];
 
+      const uzCrescent = crescentPath(6.8, 9.1, 2.0, 1.62, 0.56, 0);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="2" y1="12.67" x2="30" y2="12.67" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           <line x1="2" y1="19.33" x2="30" y2="19.33" stroke-width="${Math.max(0.85, sw * 0.45)}" />
-          <path d="M7.8 7.5 A1.9 1.9 0 1 0 7.8 11.3 A1.5 1.5 0 1 1 7.8 7.5 Z" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          <path d="${uzCrescent}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          ${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.4" fill="${c.stroke}" stroke="none" />`).join('')}
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -1262,7 +1272,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="28" height="6.4" fill="${c.primary}" />
           <rect x="2" y="12.4" width="28" height="7.2" fill="#FFFFFF" />
           <rect x="2" y="19.6" width="28" height="6.4" fill="${c.primary}" opacity="0.72" />
-          <path d="M7.9 7.3 A2.0 2.0 0 1 0 7.9 11.3 A1.55 1.55 0 1 1 7.9 7.3 Z" fill="#FFFFFF" />
+          <path d="${uzCrescent}" fill="#FFFFFF" />
           ${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.48" fill="#FFFFFF" />`).join('')}
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
@@ -1278,7 +1288,7 @@ export const flagsCountryTUIcons: WimojiIconDef[] = [
         <rect x="2" y="13.1" width="28" height="5.8" fill="#FFFFFF" />
         <rect x="2" y="18.9" width="28" height="0.9" fill="${redCol}" />
         <rect x="2" y="19.8" width="28" height="6.2" fill="${greenCol}" />
-        <path d="M7.9 7.2 A2.0 2.0 0 1 0 7.9 11.2 A1.55 1.55 0 1 1 7.9 7.2 Z" fill="#FFFFFF" />
+        <path d="${uzCrescent}" fill="#FFFFFF" />
         ${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="0.48" fill="#FFFFFF" />`).join('')}
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;

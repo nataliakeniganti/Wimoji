@@ -117,6 +117,9 @@ import { flagsCountryTUIcons } from './icons/flagsCountryTUIcons';
 import { flagsCountryVWXYZIcons } from './icons/flagsCountryVWXYZIcons';
 import { zwjFacingRightIcons } from './icons/zwjFacingRightIcons';
 import { familySymbolIcons } from './icons/familySymbolIcons';
+import { subdivisionFlagsUsIcons } from './icons/flagsSubdivisionUsIcons';
+import { subdivisionFlagsCaIcons } from './icons/flagsSubdivisionCaIcons';
+import { subdivisionFlagsExtraIcons } from './icons/flagsSubdivisionExtraIcons';
 
 const RAW_WIMOJI_ICONS: WimojiIconDef[] = [
   ...weatherIcons,
@@ -236,6 +239,9 @@ const RAW_WIMOJI_ICONS: WimojiIconDef[] = [
   ...flagsCountryVWXYZIcons,
   ...zwjFacingRightIcons,
   ...familySymbolIcons,
+  ...subdivisionFlagsUsIcons,
+  ...subdivisionFlagsCaIcons,
+  ...subdivisionFlagsExtraIcons,
 ];
 
 export const ALL_WIMOJI_ICONS: WimojiIconDef[] = sortAndCategorizeWithEmojibase(RAW_WIMOJI_ICONS);
@@ -1275,6 +1281,18 @@ for (const [id, hex] of [
 ] as const) {
   const icon = ICONS_BY_ID.get(id);
   if (icon && !ICONS_BY_ID.has(hex)) ICONS_BY_ID.set(hex, icon);
+}
+
+for (const icon of [...subdivisionFlagsUsIcons, ...subdivisionFlagsCaIcons, ...subdivisionFlagsExtraIcons]) {
+  const registered = ICONS_BY_ID.get(icon.id);
+  if (registered) {
+    const hexKey = icon.unicodeHex.toLowerCase().replace(/u\+/g, '').replace(/\s+/g, '-');
+    if (!ICONS_BY_ID.has(hexKey)) ICONS_BY_ID.set(hexKey, registered);
+    const shortIso = icon.id.replace(/^flag-([a-z]{2})-([a-z0-9]{2})$/, '$1-$2');
+    if (shortIso !== icon.id && !ICONS_BY_ID.has(shortIso)) {
+      ICONS_BY_ID.set(shortIso, registered);
+    }
+  }
 }
 
 

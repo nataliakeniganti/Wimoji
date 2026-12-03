@@ -432,9 +432,11 @@ export const peopleFantasyExtendedIcons: WimojiIconDef[] = [
         // Floating legs & pointed pixie slippers
         ...legOf([14.4, 19.6], [13.2, 24.4], [11.6, 28.6], -1),
         ...legOf([17.4, 19.6], [18.8, 24], [17.4, 28.8], 1),
-        // Left arm out for balance, right arm lifting wand
-        ...armOf([13, 12.2], [10.4, 15.2], [8.6, 17.8]),
-        ...armOf([19, 12.2], [21.2, 13.6], [22.4, 11.2]),
+        // Left arm out for balance, right arm lifting wand (sleeveless)
+        tube('skin', [[13, 12.2], [10.4, 15.2], [8.6, 17.8]], 2.6),
+        hand([8.6, 17.8]),
+        tube('skin', [[19, 12.2], [21.2, 13.6], [22.4, 11.2]], 2.6),
+        hand([22.4, 11.2]),
         // Tunic torso
         tube('shirt', [[16, 11], [16, 19.8]], 6.4, '#EC4899'),
         // Head matching person-standing

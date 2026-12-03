@@ -146,41 +146,47 @@ export const moneyOfficeTechIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['currency exchange', 'money', 'exchange', 'currency', 'forex', 'yen', 'dollar', 'convert', 'trade', '💱'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#1D4ED8', stroke: '#1E3A8A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#10B981', stroke: '#1E293B' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="5" />
-          <!-- Dollar symbol top-left -->
-          <path d="M10 7 V15 M12 9 C11.5 8 9.5 8 9 9 C8.5 10 11.5 10.5 11 12 C10.5 13 8.5 13 8 12" />
-          <!-- Yen symbol bottom-right -->
-          <path d="M20 17 L22.5 21 L25 17 M22.5 21 V25 M20.5 22.5 H24.5" />
-          <!-- Reciprocal curved exchange arrows -->
-          <path d="M18 9 C22 9 24 11 24 14" />
-          <polyline points="22,12 24,14 26,12" />
-          <path d="M14 23 C10 23 8 21 8 18" />
-          <polyline points="10,20 8,18 6,20" />
+      const o = opts.style === 'outline';
+      const arrowCol = o ? c.stroke : c.primary;
+      const currencyCol = o ? c.stroke : (opts.style === 'silhouette' ? c.primary : c.secondary);
+
+      const dollarAndYen = `
+        <!-- Dollar ($) top-left -->
+        <g stroke="${currencyCol}" stroke-width="${o ? sw : 2.1}" fill="none">
+          <path d="M10 4.5 V16.5" />
+          <path d="M13 7.3 C12.4 6 10.6 5.6 9.8 5.6 C7.6 5.6 6.4 6.9 6.4 8.3 C6.4 10.7 13.4 10.1 13.4 12.6 C13.4 14.3 11.8 15.3 10 15.3 C8.4 15.3 6.8 14.6 6.3 13.2" />
+        </g>
+        <!-- Yen (¥) bottom-right -->
+        <g stroke="${currencyCol}" stroke-width="${o ? sw : 2.1}" fill="none">
+          <path d="M18.6 16.5 L22 21.2 L25.4 16.5" />
+          <path d="M22 21.2 V27.5" />
+          <path d="M19.2 22.4 H24.8" />
+          <path d="M19.2 24.8 H24.8" />
+        </g>`;
+
+      if (o) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+          ${dollarAndYen}
+          <!-- Top-right curved arrow -->
+          <path d="M16.5 4.8 A11.2 11.2 0 0 1 26.9 14.2" stroke="${arrowCol}" stroke-width="${sw}" />
+          <polyline points="24.4,12.2 26.9,14.2 28.8,11.3" stroke="${arrowCol}" stroke-width="${sw}" />
+          <!-- Bottom-left curved arrow -->
+          <path d="M15.5 27.2 A11.2 11.2 0 0 1 5.1 17.8" stroke="${arrowCol}" stroke-width="${sw}" />
+          <polyline points="7.6,19.8 5.1,17.8 3.2,20.7" stroke="${arrowCol}" stroke-width="${sw}" />
         </g>`;
       }
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <!-- Dollar symbol in gold/white -->
-        <g stroke="${opts.style === 'silhouette' ? c.primary : '#FFFFFF'}" stroke-width="${sw}" fill="none">
-          <path d="M10 7 V15" />
-          <path d="M12.5 9 C12 8 9.5 8 9 9 C8.5 10 12 10.5 11.5 12 C11 13 8.5 13 8 12" />
-        </g>
-        <!-- Yen symbol in gold/white -->
-        <g stroke="${opts.style === 'silhouette' ? c.primary : '#FFFFFF'}" stroke-width="${sw}" fill="none">
-          <path d="M19.5 17 L22 20.5 L24.5 17" />
-          <path d="M22 20.5 V25" />
-          <path d="M20 22 H24" />
-        </g>
-        <!-- Exchange arrows -->
-        <path d="M16 9 C21 9 24 11.5 24 14" stroke="${opts.style === 'duotone' ? c.secondary : '#93C5FD'}" stroke-width="${Math.max(1.2, sw * 0.8)}" fill="none" />
-        <polyline points="22.5,12 24,14 25.5,12" stroke="${opts.style === 'duotone' ? c.secondary : '#93C5FD'}" stroke-width="${Math.max(1.2, sw * 0.8)}" fill="none" />
-        <path d="M16 23 C11 23 8 20.5 8 18" stroke="${opts.style === 'duotone' ? c.secondary : '#93C5FD'}" stroke-width="${Math.max(1.2, sw * 0.8)}" fill="none" />
-        <polyline points="9.5,20 8,18 6.5,20" stroke="${opts.style === 'duotone' ? c.secondary : '#93C5FD'}" stroke-width="${Math.max(1.2, sw * 0.8)}" fill="none" />
+        ${dollarAndYen}
+        <!-- Top-right curved exchange arrow -->
+        <path d="M16.5 4.8 A11.2 11.2 0 0 1 26.7 12.6" stroke="${arrowCol}" stroke-width="2.5" fill="none" />
+        <path d="M27.2 15.3 L24.1 12.6 L28.9 11.5 Z" fill="${arrowCol}" />
+        <!-- Bottom-left curved exchange arrow -->
+        <path d="M15.5 27.2 A11.2 11.2 0 0 1 5.3 19.4" stroke="${arrowCol}" stroke-width="2.5" fill="none" />
+        <path d="M4.8 16.7 L7.9 19.4 L3.1 20.5 Z" fill="${arrowCol}" />
       </g>`;
     },
   },
@@ -1836,7 +1842,42 @@ export const moneyOfficeTechIcons: WimojiIconDef[] = [
     name: 'Incoming Envelope',
     unicodeHex: 'U+1F4E8',
     category: 'objects-places',
-    tags: ['incoming envelope', 'envelope', 'mail', 'received', 'incoming', 'message', 'delivery', 'inbox', 'arrow', '📨'],
+    tags: ['incoming envelope', 'envelope', 'mail', 'received', 'incoming', 'message', 'delivery', 'inbox', 'speed', '📨'],
+    renderContent: (opts) => {
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#60A5FA', stroke: '#1D4ED8' });
+      const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const flap = 'M10.5 10.2 L20.25 17.2 L30 10.2';
+      const flapOutline = 'M10.5 11 L20.25 17.5 L30 11';
+      if (opts.style === 'outline') {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
+          <!-- Motion lines -->
+          <path d="M4 12 H7.5" />
+          <path d="M2 16 H7.5" />
+          <path d="M4 20 H7.5" />
+          <!-- Envelope base (✉️) -->
+          <rect x="10.5" y="9" width="19.5" height="14" rx="2.5" />
+          <path d="${flapOutline}" />
+        </g>`;
+      }
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <!-- Motion lines -->
+        <path d="M4 12 H7.5 M2 16 H7.5 M4 20 H7.5" stroke="${c.secondary}" stroke-width="${sw}" fill="none" />
+        <!-- Envelope base (✉️) -->
+        <rect x="10.5" y="9" width="19.5" height="14" rx="2.5" fill="${c.primary}" />
+        <path d="${flap}" stroke="#FFFFFF" stroke-width="${sw + 0.2}" fill="none" />
+      </g>`;
+    },
+  },
+
+  // 51. Envelope with Arrow (U+1F4E9)
+  {
+    id: 'envelope-with-arrow',
+    char: '📩',
+    name: 'Envelope with Arrow',
+    unicodeHex: 'U+1F4E9',
+    category: 'objects-places',
+    tags: ['envelope with arrow', 'envelope', 'mail', 'download', 'save message', 'receive', 'incoming', 'arrow', 'message', '📩'],
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#1D4ED8', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
@@ -1858,41 +1899,6 @@ export const moneyOfficeTechIcons: WimojiIconDef[] = [
         <path d="${flap}" stroke="#FFFFFF" stroke-width="${sw + 0.3}" fill="none" />
         <!-- Arrow dropping into the envelope -->
         <path d="${arrow}" stroke="${c.secondary}" stroke-width="${sw + 0.6}" fill="none" />
-      </g>`;
-    },
-  },
-
-  // 51. Envelope with Arrow (U+1F4E9)
-  {
-    id: 'envelope-with-arrow',
-    char: '📩',
-    name: 'Envelope with Arrow',
-    unicodeHex: 'U+1F4E9',
-    category: 'objects-places',
-    tags: ['envelope with arrow', 'envelope', 'mail', 'download', 'save message', 'receive', 'incoming', 'arrow', 'message', '📩'],
-    renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#1D4ED8', stroke: '#1D4ED8' });
-      const badge = getBadgeMarkup(opts);
-      const sw = opts.strokeWidth ?? 2;
-      const flap = 'M3 7 L15 16 L27 7';
-      const flapOutline = 'M3 9.5 L15 17.5 L27 9.5';
-      const down = 'M22.5 17.5 V24 M19.3 21 L22.5 24.2 L25.7 21';
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(0.2 -0.9)">
-          <!-- Envelope with flap -->
-          <path d="M16 22 H6 C4.3 22 3 20.7 3 19 V9 C3 7.3 4.3 6 6 6 H24 C25.7 6 27 7.3 27 9 V16.4" />
-          <path d="${flapOutline}" />
-          <!-- Down-arrow badge -->
-          <circle cx="22.5" cy="21" r="6.5" />
-          <path d="${down}" stroke-width="${sw * 0.8}" />
-        </g>`;
-      }
-      return `${badge}<g stroke-linecap="round" stroke-linejoin="round" transform="translate(0.2 -0.9)">
-        <rect x="3" y="6" width="24" height="16" rx="3" fill="${c.primary}" />
-        <path d="${flap}" stroke="#FFFFFF" stroke-width="${sw + 0.3}" fill="none" />
-        <!-- Down-arrow badge -->
-        <circle cx="22.5" cy="21" r="6.5" fill="${c.secondary}" stroke="#FFFFFF" stroke-width="1.2" />
-        <path d="${down}" stroke="#FFFFFF" stroke-width="${sw * 0.8}" fill="none" />
       </g>`;
     },
   },

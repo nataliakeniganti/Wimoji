@@ -11,6 +11,7 @@ import {
   renderUnionJackOutline,
   renderUnionJackSilhouetteCutout,
   star5Points,
+  crescentPath,
 } from './flagsCountryAIcons';
 import { renderVerticalTriband } from './flagsCountryBIcons';
 
@@ -80,7 +81,7 @@ export const flagsCountryCIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
-      const crescent = 'M17.2 13.0 A3.2 3.2 0 1 0 17.2 19.0 A2.5 2.5 0 1 1 17.2 13.0 Z';
+      const crescent = crescentPath(16.2, 16.0, 3.2, 2.62, 0.88, 0);
       const crossStars: Array<[number, number]> = [
         [24.4, 9.6],
         [22.0, 14.0],
@@ -294,27 +295,28 @@ export const flagsCountryCIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const sqRect = 'x="4" y="4" width="24" height="24" rx="3"';
       const crossPath =
-        'M14.2 10.2 H17.8 V14.2 H21.8 V17.8 H17.8 V21.8 H14.2 V17.8 H10.2 V14.2 H14.2 Z';
+        'M13.9 9.1 H18.1 V13.9 H22.9 V18.1 H18.1 V22.9 H13.9 V18.1 H9.1 V13.9 H13.9 Z';
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect ${FLAG_RECT_ATTRS} />
+          <rect ${sqRect} />
           <path d="${crossPath}" stroke-width="${Math.max(1, sw * 0.6)}" />
         </g>`;
       }
 
       if (s) {
         return `${badge}<g>
-          <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
+          <rect ${sqRect} fill="${c.primary}" />
           <path d="${crossPath}" fill="#FFFFFF" />
         </g>`;
       }
 
       return `${badge}<g>
-        <rect ${FLAG_RECT_ATTRS} fill="${d ? c.primary : '#DA291C'}" />
+        <rect ${sqRect} fill="${d ? c.primary : '#DA291C'}" />
         <path d="${crossPath}" fill="${d ? c.secondary : '#FFFFFF'}" />
-        ${flagFrameBorder(d ? c.stroke : '#991B1B', 0.45)}
+        <rect ${sqRect} fill="none" stroke="${d ? c.stroke : '#991B1B'}" stroke-width="0.8" opacity="0.45" />
       </g>`;
     },
   },

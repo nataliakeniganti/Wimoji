@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
 } from './flagsCountryAIcons';
 
 export const flagsCountryPQIcons: WimojiIconDef[] = [
@@ -308,11 +309,13 @@ export const flagsCountryPQIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const pkCrescent = crescentPath(19.5, 16.2, 4.4, 3.6, 1.25, -38);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="9.2" y1="${FLAG_Y}" x2="9.2" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(0.85, sw * 0.45)}" />
-          <path d="M21.2 12.2 A4.3 4.3 0 1 0 21.8 19.6 A3.4 3.4 0 1 1 21.2 12.2 Z" stroke-width="${Math.max(0.85, sw * 0.42)}" />
-          <polygon points="${star5Points(21.6, 14.3, 1.5, 0.62)}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          <path d="${pkCrescent}" stroke-width="${Math.max(0.85, sw * 0.42)}" />
+          <polygon points="${star5Points(21.7, 13.8, 1.5, 0.62)}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -322,8 +325,8 @@ export const flagsCountryPQIcons: WimojiIconDef[] = [
         <g clip-path="url(#wimoji-flag-pk-sil-clip)">
           <rect x="2" y="6" width="7.2" height="20" fill="#FFFFFF" />
           <rect x="9.2" y="6" width="20.8" height="20" fill="${c.primary}" />
-          <path d="M21.2 11.9 A4.5 4.5 0 1 0 21.9 19.8 A3.5 3.5 0 1 1 21.2 11.9 Z" fill="#FFFFFF" />
-          <polygon points="${star5Points(21.6, 14.2, 1.65, 0.7)}" fill="#FFFFFF" />
+          <path d="${pkCrescent}" fill="#FFFFFF" />
+          <polygon points="${star5Points(21.7, 13.8, 1.65, 0.7)}" fill="#FFFFFF" />
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
       }
@@ -333,8 +336,8 @@ export const flagsCountryPQIcons: WimojiIconDef[] = [
       <g clip-path="url(#wimoji-flag-pk-clip)">
         <rect x="2" y="6" width="7.2" height="20" fill="#FFFFFF" />
         <rect x="9.2" y="6" width="20.8" height="20" fill="${greenCol}" />
-        <path d="M21.2 11.9 A4.5 4.5 0 1 0 21.9 19.8 A3.5 3.5 0 1 1 21.2 11.9 Z" fill="#FFFFFF" />
-        <polygon points="${star5Points(21.6, 14.2, 1.65, 0.7)}" fill="#FFFFFF" />
+        <path d="${pkCrescent}" fill="#FFFFFF" />
+        <polygon points="${star5Points(21.7, 13.8, 1.65, 0.7)}" fill="#FFFFFF" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -740,7 +743,8 @@ export const flagsCountryPQIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="28" height="6.67" fill="${c.primary}" />
           <rect x="2" y="12.67" width="28" height="6.66" fill="#FFFFFF" />
           <rect x="2" y="19.33" width="28" height="6.67" fill="${c.primary}" opacity="0.7" />
-          <circle cx="16" cy="16" r="2.3" fill="${c.primary}" />
+          <circle cx="16" cy="15.8" r="2.2" fill="${c.primary}" />
+          <text x="16" y="19.0" font-size="0.68" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="${c.primary}">PARAGUAY</text>
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
       }
@@ -752,8 +756,9 @@ export const flagsCountryPQIcons: WimojiIconDef[] = [
         <rect x="2" y="6" width="28" height="6.67" fill="${redCol}" />
         <rect x="2" y="12.67" width="28" height="6.66" fill="#FFFFFF" />
         <rect x="2" y="19.33" width="28" height="6.67" fill="${blueCol}" />
-        <circle cx="16" cy="16" r="2.4" fill="none" stroke="#16A34A" stroke-width="0.85" />
-        <polygon points="${star5Points(16, 16, 1.35, 0.55)}" fill="#FACC15" />
+        <circle cx="16" cy="15.7" r="2.25" fill="none" stroke="#16A34A" stroke-width="0.75" />
+        <polygon points="${star5Points(16, 15.7, 1.25, 0.52)}" fill="#FACC15" />
+        <text x="16" y="19.02" font-size="0.68" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="#1E293B">PARAGUAY</text>
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },

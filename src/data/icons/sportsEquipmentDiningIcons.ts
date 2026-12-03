@@ -1076,48 +1076,59 @@ export const sportsEquipmentDiningIcons: WimojiIconDef[] = [
       const isDuotone = opts.style === 'duotone';
       const isSilhouette = opts.style === 'silhouette';
 
-      const crescentOuter = 'M5 21 C4 17 5 13 8 10 C12 7 18 6 24 8 C26.5 9 27.5 11 27 13.5 C26 18 22 23 17 24.5 C12 26 7 24 5 21 Z';
+      const hornL = 'M4.2 21.2 C3.8 17.5 6.2 14.0 9.8 13.5 C10.8 16.2 10.4 19.5 8.8 22.2 C6.4 23.2 4.6 22.6 4.2 21.2 Z';
+      const hornR = 'M27.8 21.2 C28.2 17.5 25.8 14.0 22.2 13.5 C21.2 16.2 21.6 19.5 23.2 22.2 C25.6 23.2 27.4 22.6 27.8 21.2 Z';
+      const midL = 'M8.2 14.2 C9.0 10.0 11.8 7.8 14.6 8.2 C15.0 12.2 14.2 16.8 12.2 20.4 C9.4 20.4 7.8 17.8 8.2 14.2 Z';
+      const midR = 'M23.8 14.2 C23.0 10.0 20.2 7.8 17.4 8.2 C17.0 12.2 17.8 16.8 19.8 20.4 C22.6 20.4 24.2 17.8 23.8 14.2 Z';
+      const crown = 'M12.6 8.6 C14.5 6.4 17.5 6.4 19.4 8.6 C20.4 11.6 19.8 16.6 18.2 19.6 C16.8 20.4 15.2 20.4 13.8 19.6 C12.2 16.6 11.6 11.6 12.6 8.6 Z';
 
       if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="${crescentOuter}" />
-          <!-- Laminated pastry fold curves -->
-          <path d="M8.5 10.5 C11 13.5 11.5 18 10 22.5" />
-          <path d="M13.5 8.5 C16 12 17 18 14.5 24" />
-          <path d="M18.8 8 C21 11.5 22 17 19.5 23.5" />
-          <path d="M23.8 8.8 C25 11.5 25.5 15 23.5 20.5" />
+          <!-- Outer stepped croissant silhouette -->
+          <path d="M4.2 21.2 C3.8 17.5 5.8 14.5 8.4 13.8 C9.2 10.2 11.2 8.2 13.0 8.2 C14.8 6.4 17.2 6.4 19.0 8.2 C20.8 8.2 22.8 10.2 23.6 13.8 C26.2 14.5 28.2 17.5 27.8 21.2 C27.4 22.6 25.4 23.0 23.0 21.8 C22.2 20.8 21.4 20.4 20.0 20.4 C19.4 20.0 18.8 19.8 18.2 19.6 C16.8 20.4 15.2 20.4 13.8 19.6 C13.2 19.8 12.6 20.0 12.0 20.4 C10.6 20.4 9.8 20.8 9.0 21.8 C6.6 23.0 4.6 22.6 4.2 21.2 Z" />
+          <!-- Layered pastry fold seams -->
+          <path d="M9.6 13.8 C10.4 16.4 10.0 19.2 8.8 21.6" />
+          <path d="M12.8 8.6 C11.8 11.8 12.4 16.6 13.8 19.6" />
+          <path d="M19.2 8.6 C20.2 11.8 19.6 16.6 18.2 19.6" />
+          <path d="M22.4 13.8 C21.6 16.4 22.0 19.2 23.2 21.6" />
         </g>`;
       }
 
       if (isSilhouette) {
         return `${badge}<g fill="${c.primary}">
-          <path d="${crescentOuter}" />
-          <!-- Fold slits in white -->
-          <path d="M9 11 C11 14 11.5 18 10 22 M14 9 C16 13 16.8 18 14.5 23.5 M19 8.5 C21 12 21.8 17 19.5 23" stroke="#FFFFFF" stroke-width="0.9" fill="none" />
+          <path d="${hornL}" />
+          <path d="${hornR}" />
+          <path d="${midL}" />
+          <path d="${midR}" />
+          <path d="${crown}" />
+          <g fill="none" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round">
+            <path d="M9.6 13.8 C10.4 16.4 10.0 19.2 8.8 21.6" />
+            <path d="M12.8 8.6 C11.8 11.8 12.4 16.6 13.8 19.6" />
+            <path d="M19.2 8.6 C20.2 11.8 19.6 16.6 18.2 19.6" />
+            <path d="M22.4 13.8 C21.6 16.4 22.0 19.2 23.2 21.6" />
+          </g>
         </g>`;
       }
 
       const pastryFill = isDuotone ? c.primary : '#F59E0B';
       const pastryOpacity = isDuotone ? ` opacity="${c.duotoneOpacity}"` : '';
-      const crustCol = isDuotone ? c.secondary : '#D97706';
+      const midFill = isDuotone ? c.primary : '#FBBF24';
+      const hornFill = isDuotone ? c.secondary : '#D97706';
       const borderCol = isDuotone ? c.stroke : '#78350F';
 
-      return `${badge}<g>
-        <!-- Golden Baked Crescent Body -->
-        <path d="${crescentOuter}" fill="${pastryFill}"${pastryOpacity} stroke="${borderCol}" stroke-width="1.2" stroke-linejoin="round" />
-        <!-- Toasted Crust Curves & Laminated Swirls -->
-        <path d="M8.5 10.5 C11 13.5 11.5 18 10 22.5" stroke="${borderCol}" stroke-width="1.1" stroke-linecap="round" fill="none" />
-        <path d="M13.5 8.5 C16 12 17 18 14.5 24" stroke="${borderCol}" stroke-width="1.2" stroke-linecap="round" fill="none" />
-        <path d="M18.8 8 C21 11.5 22 17 19.5 23.5" stroke="${borderCol}" stroke-width="1.2" stroke-linecap="round" fill="none" />
-        <path d="M23.8 8.8 C25 11.5 25.5 15 23.5 20.5" stroke="${borderCol}" stroke-width="1.1" stroke-linecap="round" fill="none" />
-        <!-- Toasted Baked Shading Patches -->
-        <path d="M14 9 C16 12 16.5 16 15 20" stroke="${crustCol}" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.65" />
-        <path d="M19.5 8.5 C21.2 11.5 21.8 15.5 20 19.5" stroke="${crustCol}" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.65" />
-        <!-- Flaky Glaze Highlights -->
-        <path d="M11.5 9.5 C12.5 8.8 15 8.2 17.5 8.2" stroke="#FEF3C7" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.8" />
-        <!-- Crunchy Tip Accents -->
-        <circle cx="5.5" cy="21" r="1" fill="${borderCol}" />
-        <circle cx="26.5" cy="13" r="1" fill="${borderCol}" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Tapered Left & Right Curved Horns -->
+        <path d="${hornL}" fill="${hornFill}"${pastryOpacity} stroke="${borderCol}" stroke-width="1.15" />
+        <path d="${hornR}" fill="${hornFill}"${pastryOpacity} stroke="${borderCol}" stroke-width="1.15" />
+        <!-- Mid-Side Laminated Pastry Rolls -->
+        <path d="${midL}" fill="${pastryFill}"${pastryOpacity} stroke="${borderCol}" stroke-width="1.15" />
+        <path d="${midR}" fill="${pastryFill}"${pastryOpacity} stroke="${borderCol}" stroke-width="1.15" />
+        <!-- Plump Center Crown Roll -->
+        <path d="${crown}" fill="${midFill}"${pastryOpacity} stroke="${borderCol}" stroke-width="1.2" />
+        <!-- Buttery Glaze Highlights -->
+        <path d="M14.2 8.4 C15.2 7.6 16.8 7.6 17.8 8.4" fill="none" stroke="${isDuotone ? c.secondary : '#FEF3C7'}" stroke-width="1.3" opacity="0.85" />
+        <path d="M10.4 10.6 C11.2 9.6 12.2 9.2 13.0 9.4" fill="none" stroke="${isDuotone ? c.secondary : '#FEF3C7'}" stroke-width="1.1" opacity="0.75" />
+        <path d="M21.6 10.6 C20.8 9.6 19.8 9.2 19.0 9.4" fill="none" stroke="${isDuotone ? c.secondary : '#FEF3C7'}" stroke-width="1.1" opacity="0.75" />
       </g>`;
     },
   },

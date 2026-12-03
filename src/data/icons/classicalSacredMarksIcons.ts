@@ -111,15 +111,57 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['hedera', 'ivy', 'leaf', 'floral', 'bullet', 'heart', 'ornament', 'flourish', '☙'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#10B981', fillSecondary: '#059669', stroke: '#064E3B' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M12 28c4-6 6-12 3-18-2-4-7-4-8 1s2 8 7 8c-3 3-5 5-9 5 M22 8c-2-3-6-3-7 1 2 4 4 6 8 6 3 0 5-2 4-5z" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-hedera-clip-${opts.style}`;
+
+      // Left-pointing heart-shaped ivy leaf (Aldus hedera) with curling calligraphic stem to the right
+      const leafPath = 'M3.4 16.0 C7.2 14.6 9.6 7.0 14.6 6.8 C18.2 6.6 19.6 9.8 18.6 12.8 C17.8 14.8 16.2 15.6 14.8 16.0 C16.2 16.4 17.8 17.2 18.6 19.2 C19.6 22.2 18.2 25.4 14.6 25.2 C9.6 25.0 7.2 17.4 3.4 16.0 Z';
+      const veinsPath = 'M14.8 16.0 H6.2 M11.6 16.0 Q12.8 12.2 14.8 10.6 M11.6 16.0 Q12.8 19.8 14.8 21.4';
+      const stemSpiral = 'M14.8 16.0 C18.2 16.0 20.6 11.4 24.4 11.4 C27.2 11.4 28.8 13.8 28.2 16.6 C27.6 19.0 24.6 19.8 23.0 18.2 C22.0 17.1 22.6 15.2 24.4 15.2';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${leafPath}" />
+          <path d="${veinsPath}" stroke-width="${fine}" />
+          <path d="${stemSpiral}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${leafPath}" fill="${c.primary}" />
+          <path d="${veinsPath}" stroke="#FFFFFF" stroke-width="1.05" fill="none" />
+          <path d="${stemSpiral}" stroke="${c.primary}" stroke-width="2.1" fill="none" />
+        </g>`;
+      }
+
+      const leafFill = c.primary;
+      const lowerShade = isDuotone ? c.primary : c.secondary;
+      const veinCol = isDuotone ? c.stroke : '#065F46';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 28c4-6 6-12 3-18-2-4-7-4-8 1s2 8 7 8c-3 3-5 5-9 5 M22 8c-2-3-6-3-7 1 2 4 4 6 8 6 3 0 5-2 4-5z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
+        <defs>
+          <clipPath id="${clipId}">
+            <path d="${leafPath}" />
+          </clipPath>
+        </defs>
+        <!-- Curling Calligraphic Hedera Stem -->
+        <path d="${stemSpiral}" stroke="${c.stroke}" stroke-width="2.0" fill="none" />
+        <!-- Left-Pointing Floral Heart Leaf -->
+        <path d="${leafPath}" fill="${leafFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <g clip-path="url(#${clipId})">
+          <rect x="3" y="16.0" width="17" height="10" fill="${lowerShade}" opacity="${isDuotone ? '0.2' : '0.45'}" />
+          <path d="M5.4 14.8 C8.8 12.6 11.2 8.2 15.2 8.0" stroke="#6EE7B7" stroke-width="1.1" fill="none" opacity="${isDuotone ? '0.35' : '0.65'}" />
+        </g>
+        <path d="${leafPath}" fill="none" stroke="${c.stroke}" stroke-width="1.0" />
+        <!-- Delicate Leaf Midrib & Lobe Veins -->
+        <path d="${veinsPath}" stroke="${veinCol}" stroke-width="0.95" fill="none" opacity="0.85" />
       </g>`;
     },
   },
@@ -155,15 +197,20 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['caduceus', 'hermes', 'medicine', 'snakes', 'staff', 'healing', 'wings', 'health', '☤'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 1.8}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="4" x2="16" y2="28" stroke-width="2.2" />
-        <circle cx="16" cy="4" r="2" fill="${opts.style === 'outline' ? 'none' : c.primary}" />
-        <path d="M10 7c3 0 6 2 6 2s3-2 6-2" />
-        <path d="M11 11c5-2 10 3 10 6s-5 4-10 2 M21 11c-5-2-10 3-10 6s5 4 10 2" />
-        <path d="M12 21c4-1 8 2 8 4s-4 3-8 1 M20 21c-4-1-8 2-8 4s4 3 8 1" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.4, sw * 0.8) : 1.6}" fill="none">
+          <path d="M16 9.5v15" stroke-width="${o ? sw : 1.9}" />
+          <circle cx="16" cy="8.5" r="1.3" fill="${o ? 'none' : ink}" />
+          <path d="M10 10.5c2.2 0 4.5 1.5 6 1.5s3.8-1.5 6-1.5" />
+          <path d="M11.5 14c3.5-1.5 7.5 2 7.5 4s-3.5 2.5-7 1.2M20.5 14c-3.5-1.5-7.5 2-7.5 4s3.5 2.5 7 1.2" />
+          <path d="M12.5 20.5c2.8-.8 6 1.4 6 2.8s-2.8 1.8-5.5.6M19.5 20.5c-2.8-.8-6 1.4-6 2.8s2.8 1.8 5.5.6" />
+        </g>
       </g>`;
     },
   },
@@ -175,13 +222,17 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['ankh', 'egypt', 'life', 'cross', 'coptic', 'immortality', 'sacred', '☥'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <ellipse cx="16" cy="10" rx="4.5" ry="6" />
-        <line x1="16" y1="16" x2="16" y2="28" />
-        <line x1="9" y1="19" x2="23" y2="19" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <ellipse cx="16" cy="11.5" rx="3.2" ry="4" />
+          <path d="M16 15.5v9M10.5 18.2h11" />
+        </g>
       </g>`;
     },
   },
@@ -193,14 +244,18 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['chi rho', 'christian', 'constantine', 'christogram', 'labarum', 'cross', '☧'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="4" x2="16" y2="28" />
-        <path d="M16 4h4.5a4.5 4.5 0 0 1 0 9H16" />
-        <line x1="8" y1="11" x2="24" y2="23" />
-        <line x1="24" y1="11" x2="8" y2="23" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M16 7.5v17" />
+          <path d="M16 7.5h3.2a3.2 3.2 0 0 1 0 6.4H16" />
+          <path d="M10.5 12.5l11 9M21.5 12.5l-11 9" />
+        </g>
       </g>`;
     },
   },
@@ -212,13 +267,16 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['cross of lorraine', 'patriarchal cross', 'france', 'heraldry', 'cross', '☨'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 3}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="4" x2="16" y2="28" />
-        <line x1="11" y1="9" x2="21" y2="9" />
-        <line x1="9" y1="16" x2="23" y2="16" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw + 0.2 : 2.3}" fill="none">
+          <path d="M16 7.5v17M12 11.2h8M10.5 16.5h11" />
+        </g>
       </g>`;
     },
   },
@@ -230,17 +288,17 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['cross of jerusalem', 'crusaders cross', 'five fold cross', 'cross', 'potent', '☩'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- Main cross potent -->
-        <line x1="16" y1="4" x2="16" y2="28" />
-        <line x1="4" y1="16" x2="28" y2="16" />
-        <line x1="12" y1="4" x2="20" y2="4" />
-        <line x1="12" y1="28" x2="20" y2="28" />
-        <line x1="4" y1="12" x2="4" y2="20" />
-        <line x1="28" y1="12" x2="28" y2="20" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M16 8.5v15M8.5 16h15" />
+          <path d="M13 8.5h6M13 23.5h6M8.5 13v6M23.5 13v6" />
+        </g>
       </g>`;
     },
   },
@@ -252,13 +310,18 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['farsi symbol', 'iran emblem', 'allah', 'crescent', 'sword', 'emblem', '☫'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="4" x2="16" y2="26" stroke-width="2.5" />
-        <path d="M12 6c-4 5-5 12 0 17 M20 6c4 5 5 12 0 17" />
-        <path d="M14 11c-2 3-2 7 0 10 M18 11c2 3 2 7 0 10" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.4, sw * 0.85) : 1.8}" fill="none">
+          <path d="M16 8v15.5" stroke-width="${o ? sw : 2.1}" />
+          <path d="M12.5 9.5c-3 3.8-3.5 9 0 12.5M19.5 9.5c3 3.8 3.5 9 0 12.5" />
+          <path d="M14 13c-1.5 2.2-1.5 5.2 0 7.5M18 13c1.5 2.2 1.5 5.2 0 7.5" />
+        </g>
       </g>`;
     },
   },
@@ -270,18 +333,18 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['khanda', 'sikh', 'sikhism', 'sword', 'chakkar', 'kirpan', 'faith', '☬'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- Central double-edged sword -->
-        <line x1="16" y1="3" x2="16" y2="29" stroke-width="2.5" />
-        <line x1="13" y1="26" x2="19" y2="26" />
-        <!-- Chakkar circle -->
-        <circle cx="16" cy="15" r="5" />
-        <!-- Curved kirpans -->
-        <path d="M8 8c-3 5-3 12 3 17" />
-        <path d="M24 8c3 5 3 12-3 17" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.4, sw * 0.85) : 1.8}" fill="none">
+          <path d="M16 7.5v17M13.5 22.5h5" stroke-width="${o ? sw : 2}" />
+          <circle cx="16" cy="15.5" r="3.6" />
+          <path d="M10 10c-2.2 3.8-2.2 9 2.2 12.5M22 10c2.2 3.8 2.2 9-2.2 12.5" />
+        </g>
       </g>`;
     },
   },
@@ -293,21 +356,18 @@ export const classicalSacredMarksIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['hammer and sickle', 'communism', 'soviet', 'ussr', 'worker', 'farmer', 'tool', '☭'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Sickle -->
-          <path d="M7 23c6-9 14-8 17-2s-3 11-10 6l-5 4" />
-          <!-- Hammer -->
-          <line x1="6" y1="26" x2="22" y2="10" />
-          <rect x="20" y="7" width="6" height="4" transform="rotate(-45 23 9)" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <line x1="6" y1="26" x2="22" y2="10" stroke="${c.secondary}" stroke-width="3" />
-        <rect x="20" y="7" width="6" height="4" transform="rotate(-45 23 9)" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="1" />
-        <path d="M7 23c6-9 14-8 17-2s-3 11-10 6l-5 4" stroke="${c.secondary}" stroke-width="2.5" fill="none" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M9.5 22.5L20 12" />
+          <rect x="18.5" y="9" width="4.5" height="3" rx="0.6" transform="rotate(-45 20.75 10.5)" fill="${o ? 'none' : ink}" stroke-width="${o ? Math.max(1.4, sw * 0.85) : 1}" />
+          <path d="M10.5 19.5c4.5-6 9.5-5 11.2-1.2s-1.8 6.5-6.8 3.8l-2.8 2.2" />
+        </g>
       </g>`;
     },
   },

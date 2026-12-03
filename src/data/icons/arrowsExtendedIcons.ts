@@ -12,9 +12,12 @@ export const arrowsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1.2}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-        <path d="M5 16h22M19 8l8 8-8 8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M8 16h16M18 10l6 6-6 6" stroke="${ink}" stroke-width="${sw + 0.6}" fill="none" />
       </g>`;
     },
   },
@@ -28,9 +31,12 @@ export const arrowsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1.2}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-        <path d="M27 16H5M13 8l-8 8 8 8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M24 16H8M14 10l-6 6 6 6" stroke="${ink}" stroke-width="${sw + 0.6}" fill="none" />
       </g>`;
     },
   },
@@ -44,9 +50,12 @@ export const arrowsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1.2}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-        <path d="M16 27V5M8 13l8-8 8 8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M16 24V8M10 14l6-6 6 6" stroke="${ink}" stroke-width="${sw + 0.6}" fill="none" />
       </g>`;
     },
   },
@@ -60,9 +69,12 @@ export const arrowsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1.2}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-        <path d="M16 5v22M8 19l8 8 8-8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M16 8v16M10 18l6 6 6-6" stroke="${ink}" stroke-width="${sw + 0.6}" fill="none" />
       </g>`;
     },
   },
@@ -76,10 +88,15 @@ export const arrowsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-        <path d="M7 25h9a8 8 0 0 0 8-8V7" />
-        <path d="M18 13l6-6 6 6" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${sw + 0.5}" fill="none">
+          <path d="M8.5 22.5h6a6 6 0 0 0 6-6V9.5" />
+          <path d="M16.5 13.5l4-4 4 4" />
+        </g>
       </g>`;
     },
   },
@@ -93,10 +110,15 @@ export const arrowsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-        <path d="M7 7h9a8 8 0 0 1 8 8v10" />
-        <path d="M18 19l6 6 6-6" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${sw + 0.5}" fill="none">
+          <path d="M8.5 9.5h6a6 6 0 0 1 6 6v7" />
+          <path d="M16.5 18.5l4 4 4-4" />
+        </g>
       </g>`;
     },
   },

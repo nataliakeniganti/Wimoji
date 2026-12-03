@@ -162,28 +162,78 @@ export const buildingsPlacesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['post office', 'mail', 'postal', 'horn', 'letters', 'parcel', 'stamp', 'courier', '🏤'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', fillSecondary: '#E2E8F0', stroke: '#1E293B' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#F59E0B',
+        fillSecondary: '#FEF3C7',
+        fillAccent: '#DC2626',
+        stroke: '#1E293B',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="16,4 4,11 28,11" />
-          <rect x="6" y="11" width="20" height="17" />
-          <!-- Post Horn -->
-          <circle cx="16" cy="16" r="2.5" />
-          <path d="M16 13.5h3v5" />
-          <!-- Door -->
-          <rect x="13" y="21" width="6" height="7" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <polygon points="16,4 3.5,11 28.5,11" />
+          <rect x="5.5" y="11" width="21" height="17" />
+          <!-- Post Horn Emblem -->
+          <circle cx="15.8" cy="15.4" r="2.1" stroke-width="${fine}" />
+          <path d="M12.2 15.2 H13.8 M17.8 15.2 L20.2 14.2 V16.4 L17.8 15.4" stroke-width="${fine}" />
+          <!-- Side Windows & Double Door -->
+          <rect x="7.5" y="19.5" width="3" height="4" rx="0.5" stroke-width="${fine}" />
+          <rect x="21.5" y="19.5" width="3" height="4" rx="0.5" stroke-width="${fine}" />
+          <path d="M13 28 V21.5 A3 3 0 0 1 19 21.5 V28" />
+          <line x1="16" y1="21.5" x2="16" y2="28" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="16,4 3.2,11.2 28.8,11.2" fill="${c.primary}" />
+          <rect x="5.5" y="11.2" width="21" height="16.8" fill="${c.primary}" />
+          <path d="M5.5 11.2 H26.5" stroke="#FFFFFF" stroke-width="0.7" />
+          <!-- Post Horn Cutout -->
+          <circle cx="15.8" cy="15.4" r="2.1" fill="none" stroke="#FFFFFF" stroke-width="1.0" />
+          <path d="M12.2 15.3 H13.8 M17.8 15.3 L20.4 14.0 V16.6 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.75" />
+          <!-- Windows & Door Cutout -->
+          <rect x="7.5" y="19.5" width="3" height="4" rx="0.5" fill="#FFFFFF" />
+          <rect x="21.5" y="19.5" width="3" height="4" rx="0.5" fill="#FFFFFF" />
+          <path d="M13 28 V21.5 A3 3 0 0 1 19 21.5 V28 Z" fill="#FFFFFF" />
+          <line x1="16" y1="21.5" x2="16" y2="28" stroke="${c.primary}" stroke-width="0.65" />
+        </g>`;
+      }
+
+      const wallFill = isDuotone ? c.primary : '#FEF3C7';
+      const roofFill = isDuotone ? c.secondary : '#DC2626';
+      const roofStroke = isDuotone ? c.stroke : '#991B1B';
+      const hornColor = isDuotone ? c.accent : '#D97706';
+      const doorFill = isDuotone ? c.stroke : '#78350F';
+      const glassFill = isDuotone ? c.accent : '#38BDF8';
+      const wallStroke = isDuotone ? c.stroke : '#D97706';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="16,4 3,11.5 29,11.5" fill="#DC2626" stroke="#991B1B" stroke-width="1.2" />
-        <rect x="5.5" y="11.5" width="21" height="16.5" fill="${c.secondary}" stroke="#94A3B8" stroke-width="1" />
-        <!-- Golden Post Horn Emblem -->
-        <circle cx="16" cy="16.5" r="2.8" fill="none" stroke="${c.primary}" stroke-width="1.5" />
-        <path d="M16 13.7h3.5v5" stroke="${c.primary}" stroke-width="1.5" fill="none" />
-        <polygon points="19.5,18 21.5,19.5 19.5,21" fill="${c.primary}" stroke="none" />
-        <!-- Entrance Door -->
-        <rect x="13" y="21.5" width="6" height="6.5" fill="#78350F" />
+        <!-- Civic Stone Building Body -->
+        <rect x="5.5" y="11.2" width="21" height="16.8" fill="${wallFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${wallStroke}" stroke-width="0.85" />
+        <!-- Red Pitched Roof & Eaves -->
+        <polygon points="16,4 3.2,11.2 28.8,11.2" fill="${roofFill}" stroke="${roofStroke}" stroke-width="0.95" />
+        <rect x="13.5" y="6.8" width="5" height="2.4" rx="0.5" fill="#F8FAFC" opacity="0.85" />
+
+        <!-- Golden European Post Horn Emblem -->
+        <g stroke="${hornColor}" fill="none" stroke-width="1.15">
+          <circle cx="15.8" cy="15.4" r="2.1" />
+          <path d="M12.2 15.3 H13.8" />
+        </g>
+        <polygon points="17.8,15.3 20.5,13.9 20.5,16.7" fill="${hornColor}" />
+
+        <!-- Windows & Arched Entrance -->
+        <rect x="7.5" y="19.5" width="3.2" height="4.2" rx="0.6" fill="${glassFill}" stroke="#0284C7" stroke-width="0.55" />
+        <rect x="21.3" y="19.5" width="3.2" height="4.2" rx="0.6" fill="${glassFill}" stroke="#0284C7" stroke-width="0.55" />
+        <path d="M13 28 V21.5 A3 3 0 0 1 19 21.5 V28 Z" fill="${doorFill}" stroke="#451A03" stroke-width="0.65" />
+        <line x1="16" y1="21.5" x2="16" y2="28" stroke="#FBBF24" stroke-width="0.55" opacity="0.75" />
+        <rect x="4" y="27.5" width="24" height="1.5" rx="0.4" fill="#CBD5E1" />
       </g>`;
     },
   },
@@ -195,30 +245,87 @@ export const buildingsPlacesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['hospital', 'doctor', 'medical', 'clinic', 'health', 'cross', 'ambulance', 'emergency', '🏥'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#F8FAFC', stroke: '#1E293B' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#EF4444',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#38BDF8',
+        stroke: '#334155',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="5" y="5" width="22" height="23" rx="1.5" />
-          <!-- Red Cross -->
-          <path d="M14 9h4v8h-4z" />
-          <path d="M12 11h8v4h-8z" />
-          <!-- Windows & Door -->
-          <rect x="8" y="18" width="4" height="4" />
-          <rect x="20" y="18" width="4" height="4" />
-          <rect x="14" y="22" width="4" height="6" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Side Wings & Central Tower -->
+          <rect x="4" y="12" width="5" height="16" />
+          <rect x="23" y="12" width="5" height="16" />
+          <rect x="9" y="4.5" width="14" height="23.5" rx="1" />
+          <!-- Medical Cross -->
+          <path d="M14.8 7.5 H17.2 V9.8 H19.5 V12.2 H17.2 V14.5 H14.8 V12.2 H12.5 V9.8 H14.8 Z" stroke-width="${fine}" />
+          <!-- Windows & Canopy Entrance -->
+          <path d="M5.5 15.5 H7.5 M5.5 19.5 H7.5 M24.5 15.5 H26.5 M24.5 19.5 H26.5" stroke-width="${fine}" />
+          <rect x="11" y="16.5" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="17.8" y="16.5" width="3.2" height="2.6" stroke-width="${fine}" />
+          <path d="M12 22 H20 M13 22 V28 M19 22 V28 M16 22 V28" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="12" width="5" height="16" fill="${c.primary}" />
+          <rect x="23" y="12" width="5" height="16" fill="${c.primary}" />
+          <rect x="9" y="4.5" width="14" height="23.5" rx="1" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.6" />
+          <!-- Red Cross Cutout -->
+          <path d="M14.8 7.2 H17.2 V9.6 H19.6 V12.0 H17.2 V14.4 H14.8 V12.0 H12.4 V9.6 H14.8 Z" fill="#FFFFFF" />
+          <!-- Windows & Door Cutout -->
+          <rect x="5.3" y="15" width="2.4" height="2.4" rx="0.3" fill="#FFFFFF" />
+          <rect x="5.3" y="19" width="2.4" height="2.4" rx="0.3" fill="#FFFFFF" />
+          <rect x="24.3" y="15" width="2.4" height="2.4" rx="0.3" fill="#FFFFFF" />
+          <rect x="24.3" y="19" width="2.4" height="2.4" rx="0.3" fill="#FFFFFF" />
+          <rect x="11" y="16.5" width="3.2" height="2.6" rx="0.3" fill="#FFFFFF" />
+          <rect x="17.8" y="16.5" width="3.2" height="2.6" rx="0.3" fill="#FFFFFF" />
+          <rect x="12.5" y="22.5" width="7" height="5.5" fill="#FFFFFF" />
+          <line x1="16" y1="22.5" x2="16" y2="28" stroke="${c.primary}" stroke-width="0.65" />
+        </g>`;
+      }
+
+      const bodyFill = isDuotone ? c.secondary : '#F8FAFC';
+      const wingFill = isDuotone ? c.secondary : '#E2E8F0';
+      const bodyStroke = isDuotone ? c.stroke : '#94A3B8';
+      const crossFill = c.primary;
+      const glassFill = isDuotone ? c.accent : '#38BDF8';
+      const doorFill = isDuotone ? c.stroke : '#0284C7';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="5" width="22" height="23" rx="1.8" fill="${c.secondary}" stroke="#94A3B8" stroke-width="1.2" />
-        <!-- Prominent Red Medical Cross Emblem -->
-        <rect x="14.25" y="8" width="3.5" height="9" fill="${c.primary}" />
-        <rect x="11.5" y="10.75" width="9" height="3.5" fill="${c.primary}" />
-        <!-- Emergency Glass Entrance -->
-        <rect x="8" y="19" width="3.5" height="3.5" rx="0.5" fill="#38BDF8" />
-        <rect x="20.5" y="19" width="3.5" height="3.5" rx="0.5" fill="#38BDF8" />
-        <rect x="13.5" y="21" width="5" height="7" fill="#0284C7" />
-        <line x1="16" y1="21" x2="16" y2="28" stroke="#FFFFFF" stroke-width="0.6" />
+        <!-- Flanking Hospital Wings -->
+        <rect x="4" y="12" width="5.2" height="16" rx="0.6" fill="${wingFill}" stroke="${bodyStroke}" stroke-width="0.8" />
+        <rect x="22.8" y="12" width="5.2" height="16" rx="0.6" fill="${wingFill}" stroke="${bodyStroke}" stroke-width="0.8" />
+        <!-- Central Tower -->
+        <rect x="9" y="4.5" width="14" height="23.5" rx="1" fill="${bodyFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${bodyStroke}" stroke-width="0.9" />
+        <rect x="9" y="4.5" width="14" height="2.0" rx="0.6" fill="${crossFill}" />
+
+        <!-- Red Medical Cross Sign -->
+        <circle cx="16" cy="11.0" r="4.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.6" />
+        <path d="M14.9 8.2 H17.1 V9.9 H18.8 V12.1 H17.1 V13.8 H14.9 V12.1 H13.2 V9.9 H14.9 Z" fill="${crossFill}" />
+
+        <!-- Hospital Glass Windows -->
+        <g fill="${glassFill}">
+          <rect x="5.4" y="14.8" width="2.4" height="2.6" rx="0.4" />
+          <rect x="5.4" y="19.0" width="2.4" height="2.6" rx="0.4" />
+          <rect x="24.2" y="14.8" width="2.4" height="2.6" rx="0.4" />
+          <rect x="24.2" y="19.0" width="2.4" height="2.6" rx="0.4" />
+          <rect x="11.0" y="16.8" width="3.4" height="2.6" rx="0.4" />
+          <rect x="17.6" y="16.8" width="3.4" height="2.6" rx="0.4" />
+        </g>
+
+        <!-- Emergency Canopy & Sliding Glass Entrance -->
+        <rect x="12.5" y="22.2" width="7" height="5.8" fill="${doorFill}" />
+        <line x1="16" y1="22.2" x2="16" y2="28" stroke="#FFFFFF" stroke-width="0.65" />
+        <rect x="11.2" y="21.0" width="9.6" height="1.4" rx="0.5" fill="${crossFill}" />
       </g>`;
     },
   },
@@ -272,31 +379,14 @@ export const buildingsPlacesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['atm sign', 'atm', 'cash', 'money', 'bank', 'automatic teller machine', 'currency', 'withdraw', '🏧'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#F8FAFC', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="4" />
-          <!-- A -->
-          <polygon points="9,11 6,22 12,22" />
-          <line x1="7.5" y1="18" x2="10.5" y2="18" />
-          <!-- T -->
-          <line x1="14" y1="11" x2="18" y2="11" />
-          <line x1="16" y1="11" x2="16" y2="22" />
-          <!-- M -->
-          <polyline points="20,22 20,11 23,17 26,11 26,22" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
-        <!-- Bold White ATM Text -->
-        <g stroke="${c.secondary}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="9,11 6.5,22 11.5,22" />
-          <line x1="7.8" y1="18" x2="10.2" y2="18" />
-          <line x1="13.5" y1="11" x2="18.5" y2="11" />
-          <line x1="16" y1="11" x2="16" y2="22" />
-          <polyline points="20,22 20,11 23,17 26,11 26,22" />
-        </g>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="19.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="9">ATM</text>
       </g>`;
     },
   },
@@ -308,37 +398,83 @@ export const buildingsPlacesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['hotel', 'resort', 'motel', 'stay', 'vacation', 'lodging', 'room', 'travel', 'h', '🏨'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#64748B', fillAccent: '#FBBF24', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#2563EB',
+        fillSecondary: '#E2E8F0',
+        fillAccent: '#FBBF24',
+        stroke: '#1E293B',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="6" y="5" width="20" height="23" rx="1.5" />
-          <!-- H Sign -->
-          <line x1="13" y1="8" x2="13" y2="13" />
-          <line x1="19" y1="8" x2="19" y2="13" />
-          <line x1="13" y1="10.5" x2="19" y2="10.5" />
-          <!-- Windows & Canopy -->
-          <rect x="9" y="16" width="3.5" height="3" />
-          <rect x="19.5" y="16" width="3.5" height="3" />
-          <rect x="12" y="22" width="8" height="6" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="5.5" y="6.5" width="21" height="21.5" rx="1.2" />
+          <rect x="11.5" y="3.5" width="9" height="5" rx="0.8" />
+          <path d="M14.2 5.0 V7.2 M17.8 5.0 V7.2 M14.2 6.1 H17.8" stroke-width="${fine}" />
+          <!-- Multi-floor Windows -->
+          <rect x="8.2" y="11" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="14.4" y="11" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="20.6" y="11" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="8.2" y="15.8" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="14.4" y="15.8" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="20.6" y="15.8" width="3.2" height="2.6" stroke-width="${fine}" />
+          <!-- Canopy Entrance -->
+          <polygon points="10.5,21.5 21.5,21.5 22.5,23.2 9.5,23.2" stroke-width="${fine}" />
+          <rect x="12.5" y="23.2" width="7" height="4.8" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.5" y="6.5" width="21" height="21.5" rx="1.4" fill="${c.primary}" />
+          <rect x="11.2" y="3.5" width="9.6" height="5.2" rx="1" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.6" />
+          <path d="M14.0 4.9 V7.3 M18.0 4.9 V7.3 M14.0 6.1 H18.0" stroke="#FFFFFF" stroke-width="1.0" />
+          <g fill="#FFFFFF">
+            <rect x="8.2" y="11" width="3.2" height="2.6" rx="0.4" />
+            <rect x="14.4" y="11" width="3.2" height="2.6" rx="0.4" />
+            <rect x="20.6" y="11" width="3.2" height="2.6" rx="0.4" />
+            <rect x="8.2" y="15.8" width="3.2" height="2.6" rx="0.4" />
+            <rect x="14.4" y="15.8" width="3.2" height="2.6" rx="0.4" />
+            <rect x="20.6" y="15.8" width="3.2" height="2.6" rx="0.4" />
+            <rect x="12.5" y="23" width="7" height="5" />
+          </g>
+          <polygon points="10.2,21.5 21.8,21.5 22.6,23.2 9.4,23.2" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.5" />
+        </g>`;
+      }
+
+      const wallFill = isDuotone ? c.secondary : '#94A3B8';
+      const wallStroke = isDuotone ? c.stroke : '#475569';
+      const signFill = c.primary;
+      const windowLight = isDuotone ? c.accent : '#38BDF8';
+      const windowWarm = isDuotone ? c.accent : '#FDE047';
+      const awningFill = isDuotone ? c.accent : '#F59E0B';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="6" y="5" width="20" height="23" rx="1.8" fill="${c.secondary}" stroke="#334155" stroke-width="1.2" />
-        <!-- Hotel H Sign Badge -->
-        <rect x="11" y="7" width="10" height="7" rx="1" fill="${c.primary}" />
-        <g stroke="#FFFFFF" stroke-width="1.8">
-          <line x1="13.5" y1="8.5" x2="13.5" y2="12.5" />
-          <line x1="18.5" y1="8.5" x2="18.5" y2="12.5" />
-          <line x1="13.5" y1="10.5" x2="18.5" y2="10.5" />
-        </g>
-        <!-- Windows -->
-        <rect x="9" y="16" width="3.5" height="3" rx="0.4" fill="#38BDF8" />
-        <rect x="14.25" y="16" width="3.5" height="3" rx="0.4" fill="#38BDF8" />
-        <rect x="19.5" y="16" width="3.5" height="3" rx="0.4" fill="#38BDF8" />
-        <!-- Canopy Entrance -->
-        <rect x="11.5" y="22" width="9" height="6" fill="#1E293B" />
-        <polygon points="10,22 22,22 20.5,23.5 11.5,23.5" fill="${c.accent}" stroke="#D97706" stroke-width="0.6" />
+        <!-- Multi-story Hotel Tower -->
+        <rect x="5.5" y="6.5" width="21" height="21.5" rx="1.4" fill="${wallFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${wallStroke}" stroke-width="0.9" />
+        <rect x="7" y="8" width="18" height="19" fill="#CBD5E1" opacity="0.35" />
+
+        <!-- Rooftop "H" Hotel Sign -->
+        <rect x="11.2" y="3.5" width="9.6" height="5.4" rx="1" fill="${signFill}" stroke="#1E40AF" stroke-width="0.7" />
+        <path d="M14.0 4.9 V7.5 M18.0 4.9 V7.5 M14.0 6.2 H18.0" stroke="#FFFFFF" stroke-width="1.35" />
+
+        <!-- Symmetrical Floor Windows -->
+        <rect x="8.2" y="11" width="3.2" height="2.6" rx="0.4" fill="${windowLight}" />
+        <rect x="14.4" y="11" width="3.2" height="2.6" rx="0.4" fill="${windowWarm}" />
+        <rect x="20.6" y="11" width="3.2" height="2.6" rx="0.4" fill="${windowLight}" />
+        <rect x="8.2" y="15.8" width="3.2" height="2.6" rx="0.4" fill="${windowWarm}" />
+        <rect x="14.4" y="15.8" width="3.2" height="2.6" rx="0.4" fill="${windowLight}" />
+        <rect x="20.6" y="15.8" width="3.2" height="2.6" rx="0.4" fill="${windowLight}" />
+
+        <!-- Canopy Entrance & Glazed Doors -->
+        <rect x="12.5" y="22.8" width="7" height="5.2" fill="#0F172A" />
+        <line x1="16" y1="22.8" x2="16" y2="28" stroke="#38BDF8" stroke-width="0.65" />
+        <polygon points="10.2,21.2 21.8,21.2 22.8,23.0 9.2,23.0" fill="${awningFill}" stroke="#B45309" stroke-width="0.6" />
       </g>`;
     },
   },
@@ -350,26 +486,80 @@ export const buildingsPlacesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['love hotel', 'hotel', 'heart', 'romance', 'pink', 'couple', 'vacation', 'lodging', '🏩'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EC4899', fillSecondary: '#FDF2F8', stroke: '#DB2777' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#EC4899',
+        fillSecondary: '#FCE7F3',
+        fillAccent: '#F43F5E',
+        stroke: '#BE185D',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="6" y="6" width="20" height="22" rx="1.5" />
-          <!-- Heart on Top -->
-          <path d="M16 14s-3.5-2.5-3.5-5a2 2 0 0 1 3.5-1 2 2 0 0 1 3.5 1c0 2.5-3.5 5-3.5 5z" />
-          <rect x="9" y="17" width="3.5" height="3" />
-          <rect x="19.5" y="17" width="3.5" height="3" />
-          <rect x="13" y="22" width="6" height="6" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const heartPath = 'M16 11.6 s-3.2-2.2-3.2-4.4 a1.7 1.7 0 0 1 3.2-0.9 1.7 1.7 0 0 1 3.2 0.9 c0 2.2-3.2 4.4-3.2 4.4 z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M5.5 10 H11.5 M20.5 10 H26.5 M5.5 10 V28 H26.5 V10" />
+          <path d="${heartPath}" fill="${c.stroke}" stroke="none" />
+          <!-- Multi-floor Windows -->
+          <rect x="8.2" y="13.5" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="14.4" y="13.5" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="20.6" y="13.5" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="8.2" y="18.0" width="3.2" height="2.6" stroke-width="${fine}" />
+          <rect x="20.6" y="18.0" width="3.2" height="2.6" stroke-width="${fine}" />
+          <!-- Canopy & Double Door -->
+          <path d="M11 22.5 C12 21 20 21 21 22.5 Z" stroke-width="${fine}" />
+          <rect x="12.8" y="22.5" width="6.4" height="5.5" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5.5" y="9.5" width="21" height="18.5" rx="1.4" fill="${c.primary}" />
+          <path d="M16 12.2 s-3.8-2.6-3.8-5.1 a2.0 2.0 0 0 1 3.8-1.1 2.0 2.0 0 0 1 3.8 1.1 c0 2.5-3.8 5.1-3.8 5.1 z" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <g fill="#FFFFFF">
+            <rect x="8.2" y="14.0" width="3.2" height="2.5" rx="0.4" />
+            <rect x="14.4" y="14.0" width="3.2" height="2.5" rx="0.4" />
+            <rect x="20.6" y="14.0" width="3.2" height="2.5" rx="0.4" />
+            <rect x="8.2" y="18.2" width="3.2" height="2.5" rx="0.4" />
+            <rect x="20.6" y="18.2" width="3.2" height="2.5" rx="0.4" />
+            <rect x="13" y="23" width="6" height="5" />
+          </g>
+        </g>`;
+      }
+
+      const wallFill = isDuotone ? c.secondary : '#FCE7F3';
+      const wallStroke = isDuotone ? c.stroke : '#F472B6';
+      const trimFill = c.primary;
+      const heartFill = isDuotone ? c.accent : '#EF4444';
+      const windowFill = isDuotone ? c.accent : '#F472B6';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="6" y="6" width="20" height="22" rx="1.8" fill="${c.secondary}" stroke="#F472B6" stroke-width="1.2" />
-        <!-- Pink/Red Heart Emblem -->
-        <path d="M16 14.5s-4-2.8-4-5.5a2.2 2.2 0 0 1 4-1.2 2.2 2.2 0 0 1 4 1.2c0 2.7-4 5.5-4 5.5z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <!-- Romantic Pink Hotel Building -->
+        <rect x="5.5" y="9.5" width="21" height="18.5" rx="1.4" fill="${wallFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${wallStroke}" stroke-width="0.9" />
+        <rect x="5.5" y="9.5" width="21" height="2.4" rx="0.8" fill="${trimFill}" />
+
+        <!-- Heart Sign Crest -->
+        <circle cx="16" cy="8.2" r="4.3" fill="#FFFFFF" stroke="${wallStroke}" stroke-width="0.65" />
+        <path d="${heartPath}" fill="${heartFill}" />
+
         <!-- Windows -->
-        <rect x="9" y="17" width="3.5" height="3" rx="0.4" fill="#F472B6" />
-        <rect x="19.5" y="17" width="3.5" height="3" rx="0.4" fill="#F472B6" />
-        <rect x="13" y="22" width="6" height="6" fill="${c.primary}" />
+        <g fill="${windowFill}">
+          <rect x="8.2" y="13.8" width="3.2" height="2.6" rx="0.4" />
+          <rect x="14.4" y="13.8" width="3.2" height="2.6" rx="0.4" />
+          <rect x="20.6" y="13.8" width="3.2" height="2.6" rx="0.4" />
+          <rect x="8.2" y="18.2" width="3.2" height="2.6" rx="0.4" />
+          <rect x="20.6" y="18.2" width="3.2" height="2.6" rx="0.4" />
+        </g>
+
+        <!-- Awning & Entrance Doors -->
+        <rect x="13" y="22.8" width="6" height="5.2" fill="${trimFill}" />
+        <line x1="16" y1="22.8" x2="16" y2="28" stroke="#FFFFFF" stroke-width="0.6" />
+        <path d="M10.5 22.8 C11.5 20.6 20.5 20.6 21.5 22.8 Z" fill="${heartFill}" stroke="#9D174D" stroke-width="0.55" />
       </g>`;
     },
   },
@@ -456,24 +646,96 @@ export const buildingsPlacesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['department store', 'mall', 'shopping', 'store', 'retail', 'plaza', 'center', 'commercial', 'fashion', '🏬'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#64748B', fillAccent: '#38BDF8', stroke: '#1E293B' });
+      const c = resolveColors(opts, { fillPrimary: '#38BDF8', fillSecondary: '#CBD5E1', fillAccent: '#0284C7', stroke: '#334155' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="6" width="24" height="22" rx="1.5" />
-          <rect x="8" y="10" width="16" height="4" rx="0.5" />
-          <rect x="8" y="16" width="16" height="4" rx="0.5" />
-          <rect x="12" y="22" width="8" height="6" />
+      const sw = opts.strokeWidth ?? 2;
+      const thin = Math.max(0.9, sw * 0.55);
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const rooftopLouverXs = [10.5, 13.0, 15.5, 18.0, 20.5, 23.0];
+      const mullionXs = [7.8, 12.0, 16.0, 20.0, 24.2];
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Slatted Rooftop Pavilion -->
+          <rect x="8.5" y="4.5" width="15" height="3.8" rx="0.8" />
+          ${rooftopLouverXs.map((x) => `<line x1="${x}" y1="4.7" x2="${x}" y2="8.1" stroke-width="${thin}" />`).join('\n          ')}
+          <!-- Overhanging Main Glass Curtain-Wall Block -->
+          <rect x="3.5" y="8.3" width="25" height="12.2" rx="1.0" />
+          <line x1="3.7" y1="14.4" x2="28.3" y2="14.4" stroke-width="${thin}" />
+          ${mullionXs.map((x) => `<line x1="${x}" y1="8.5" x2="${x}" y2="20.3" stroke-width="${thin}" />`).join('\n          ')}
+          <!-- Recessed Ground-Floor Storefront Arcade & Columns -->
+          <rect x="5.5" y="20.5" width="21" height="7.5" />
+          <line x1="9.2" y1="20.7" x2="9.2" y2="27.8" stroke-width="${thin}" />
+          <line x1="22.8" y1="20.7" x2="22.8" y2="27.8" stroke-width="${thin}" />
+          <rect x="13.4" y="22.4" width="5.2" height="5.6" stroke-width="${thin}" />
+          <line x1="16.0" y1="22.5" x2="16.0" y2="27.9" stroke-width="${thin}" />
+          <!-- Ground Line -->
+          <line x1="2.5" y1="28" x2="29.5" y2="28" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <!-- Rooftop Pavilion -->
+          <rect x="8.5" y="4.5" width="15" height="4.0" rx="0.8" fill="${c.primary}" />
+          <!-- Wide Overhanging Main Block -->
+          <rect x="3.5" y="8.3" width="25" height="12.2" rx="1.0" fill="${c.primary}" />
+          <!-- Recessed Ground-Floor Arcade -->
+          <rect x="5.5" y="20.3" width="21" height="7.7" fill="${c.primary}" />
+          <!-- White Architectural Cutout Grid & Louvers -->
+          <g stroke="#FFFFFF" stroke-width="0.95">
+            ${rooftopLouverXs.map((x) => `<line x1="${x}" y1="5.1" x2="${x}" y2="7.8" />`).join('\n            ')}
+            <line x1="4.4" y1="14.4" x2="27.6" y2="14.4" />
+            ${mullionXs.map((x) => `<line x1="${x}" y1="9.2" x2="${x}" y2="19.6" />`).join('\n            ')}
+            <line x1="5.0" y1="20.6" x2="27.0" y2="20.6" stroke-width="1.2" />
+            <line x1="9.2" y1="21.2" x2="9.2" y2="27.6" />
+            <line x1="22.8" y1="21.2" x2="22.8" y2="27.6" />
+          </g>
+          <rect x="13.6" y="22.4" width="4.8" height="5.6" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const frameCol = isDuotone ? c.secondary : '#E2E8F0';
+      const darkStruct = isDuotone ? c.stroke : '#334155';
+      const glassCol = isDuotone ? c.primary : '#7DD3FC';
+      const glassDeep = isDuotone ? c.primary : '#38BDF8';
+      const arcadeBg = isDuotone ? c.stroke : '#1E293B';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="6" width="24" height="22" rx="1.8" fill="${c.secondary}" stroke="#334155" stroke-width="1.2" />
-        <!-- Multi-floor Panoramic Window Ribbons -->
-        <rect x="7" y="9.5" width="18" height="4.5" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.8" />
-        <rect x="7" y="15.5" width="18" height="4.5" rx="0.8" fill="${c.accent}" stroke="#0284C7" stroke-width="0.8" />
-        <!-- Grand Mall Glass Atrium Entrance -->
-        <rect x="11.5" y="22" width="9" height="6" fill="${c.primary}" stroke="#1E40AF" stroke-width="0.8" />
-        <line x1="16" y1="22" x2="16" y2="28" stroke="#FFFFFF" stroke-width="0.8" />
+        <!-- Slatted Glass Rooftop Penthouse -->
+        <rect x="8.5" y="4.5" width="15" height="4.0" rx="0.8" fill="${glassDeep}" stroke="${darkStruct}" stroke-width="1.0" />
+        ${rooftopLouverXs.map((x) => `<line x1="${x}" y1="4.8" x2="${x}" y2="8.2" stroke="${darkStruct}" stroke-width="0.95" />`).join('\n        ')}
+        <!-- Recessed Ground-Floor Storefront Arcade -->
+        <rect x="5.5" y="20.4" width="21" height="7.6" fill="${arcadeBg}" stroke="${darkStruct}" stroke-width="1.0" />
+        <!-- Ground-Floor Display Glass Bays -->
+        <rect x="6.5" y="21.4" width="6.2" height="5.8" fill="${glassCol}" fill-opacity="0.85" />
+        <rect x="19.3" y="21.4" width="6.2" height="5.8" fill="${glassCol}" fill-opacity="0.85" />
+        <!-- Central Double Glass Entrance -->
+        <rect x="13.4" y="22.0" width="5.2" height="6.0" fill="${isDuotone ? c.secondary : '#BAE6FD'}" stroke="${darkStruct}" stroke-width="0.85" />
+        <line x1="16.0" y1="22.1" x2="16.0" y2="27.9" stroke="${darkStruct}" stroke-width="0.85" />
+        <!-- Ground Piloti Columns -->
+        <rect x="5.4" y="20.5" width="1.4" height="7.5" fill="${frameCol}" stroke="${darkStruct}" stroke-width="0.7" />
+        <rect x="12.2" y="20.5" width="1.2" height="7.5" fill="${frameCol}" stroke="${darkStruct}" stroke-width="0.7" />
+        <rect x="18.6" y="20.5" width="1.2" height="7.5" fill="${frameCol}" stroke="${darkStruct}" stroke-width="0.7" />
+        <rect x="25.2" y="20.5" width="1.4" height="7.5" fill="${frameCol}" stroke="${darkStruct}" stroke-width="0.7" />
+        <!-- Under-Overhang Shadow Strip -->
+        <rect x="5.6" y="20.5" width="20.8" height="1.3" fill="${darkStruct}" opacity="0.55" />
+        <!-- Overhanging Main Modernist Glass Curtain-Wall Block -->
+        <rect x="3.5" y="8.3" width="25" height="12.2" rx="0.9" fill="${glassCol}" stroke="${darkStruct}" stroke-width="1.15" />
+        <!-- Diagonal Glass Reflection Sheen -->
+        <polygon points="5.5,9.3 11.5,9.3 7.5,19.5 4.2,19.5" fill="#FFFFFF" opacity="0.28" />
+        <polygon points="14.5,9.3 18.0,9.3 14.0,19.5 10.5,19.5" fill="#FFFFFF" opacity="0.18" />
+        <!-- Curtain-Wall Mullion Grid -->
+        <line x1="3.8" y1="14.4" x2="28.2" y2="14.4" stroke="${darkStruct}" stroke-width="0.95" />
+        ${mullionXs.map((x) => `<line x1="${x}" y1="8.6" x2="${x}" y2="20.2" stroke="${darkStruct}" stroke-width="0.9" />`).join('\n        ')}
+        <!-- Top & Bottom Structural Fascia Bands -->
+        <rect x="3.5" y="8.2" width="25" height="1.4" rx="0.4" fill="${frameCol}" stroke="${darkStruct}" stroke-width="0.85" />
+        <rect x="3.5" y="19.3" width="25" height="1.3" rx="0.4" fill="${frameCol}" stroke="${darkStruct}" stroke-width="0.85" />
+        <!-- Sidewalk Baseline -->
+        <line x1="2.5" y1="28.0" x2="29.5" y2="28.0" stroke="${darkStruct}" stroke-width="1.2" />
       </g>`;
     },
   },

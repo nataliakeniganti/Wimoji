@@ -12,68 +12,43 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     tags: ['khanda', 'sikh', 'sikhism', 'sword', 'faith', 'religion', 'chakkar', 'kirpan', 'punjab', '🪯'],
     renderContent: (opts) => {
       const c = resolveColors(opts, {
-        fillPrimary: '#F59E0B',
-        fillSecondary: '#D97706',
-        fillAccent: '#FDE68A',
-        stroke: '#B45309',
+        fillPrimary: '#7C3AED',
+        fillSecondary: '#C4B5FD',
+        stroke: '#5B21B6',
       });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Central double-edged khanda sword -->
-          <path d="M16 2.5 L17.5 5 C18.5 9 18.5 15 18 19 H14 C13.5 15 13.5 9 14.5 5 Z" />
-          <line x1="16" y1="3" x2="16" y2="19" />
-          <rect x="12" y="19" width="8" height="2" rx="0.5" />
-          <line x1="16" y1="21" x2="16" y2="26.5" />
-          <circle cx="16" cy="27.5" r="1.5" />
-          <!-- Chakkar (circular quoit ring) -->
-          <circle cx="16" cy="13.5" r="5.5" />
-          <circle cx="16" cy="13.5" r="3.6" />
-          <!-- Left curved kirpan dagger -->
-          <path d="M14.5 28 C9.5 28 5.5 23.5 6.5 16 C7 12 9 7.5 10 6 C8.5 9.5 7.5 14 8 18 C8.5 21 11 24.5 14 25.5" />
-          <!-- Right curved kirpan dagger -->
-          <path d="M17.5 28 C22.5 28 26.5 23.5 25.5 16 C25 12 23 7.5 22 6 C23.5 9.5 24.5 14 24 18 C23.5 21 21 24.5 18 25.5" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
+      if (o) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${Math.max(1.2, sw * 0.7)}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="6" stroke-width="${sw}" />
           <!-- Central sword -->
-          <path d="M16 2.5 L17.5 5 C18.5 9 18.5 15 18 19 H14 C13.5 15 13.5 9 14.5 5 Z" />
-          <rect x="12" y="19" width="8" height="2" rx="0.5" />
-          <rect x="15.2" y="21" width="1.6" height="5.5" />
-          <circle cx="16" cy="27.5" r="1.5" />
-          <!-- Chakkar quoit ring -->
-          <path d="M16 8 C13 8 10.5 10.5 10.5 13.5 C10.5 16.5 13 19 16 19 C19 19 21.5 16.5 21.5 13.5 C21.5 10.5 19 8 16 8 Z M16 10 C18 10 19.6 11.6 19.6 13.5 C19.6 15.4 18 17 16 17 C14 17 12.4 15.4 12.4 13.5 C12.4 11.6 14 10 16 10 Z" fill-rule="evenodd" />
-          <!-- Flanking kirpans -->
-          <path d="M14.5 28.5 C9.5 28.5 5.5 23.8 6.5 16 C7 11.8 9 7.2 10 6 C8.5 9.5 7.5 14 8 18 C8.5 21.5 11 25 14 26 L14.5 28.5 Z" />
-          <path d="M17.5 28.5 C22.5 28.5 26.5 23.8 25.5 16 C25 11.8 23 7.2 22 6 C23.5 9.5 24.5 14 24 18 C23.5 21.5 21 25 18 26 L17.5 28.5 Z" />
+          <path d="M16 7 L17.1 9.5 C17.7 12.2 17.6 15.8 17.3 18.6 H14.7 C14.4 15.8 14.3 12.2 14.9 9.5 Z" />
+          <line x1="13.2" y1="19.2" x2="18.8" y2="19.2" />
+          <line x1="16" y1="19.2" x2="16" y2="23.5" />
+          <circle cx="16" cy="24.5" r="1" />
+          <!-- Chakkar ring -->
+          <circle cx="16" cy="14.5" r="3.4" />
+          <!-- Left and right kirpans -->
+          <path d="M14.7 24.8 C11 24.8 8 21.6 8.8 16 C9.2 13 10.6 9.8 11.4 8.6 C10.3 11.2 9.6 14.4 10 17.4 C10.4 19.8 12.2 22.2 14.5 23" />
+          <path d="M17.3 24.8 C21 24.8 24 21.6 23.2 16 C22.8 13 21.4 9.8 20.6 8.6 C21.7 11.2 22.4 14.4 22 17.4 C21.6 19.8 19.8 22.2 17.5 23" />
         </g>`;
       }
-
-      // Color / Duotone
-      const pColor = c.primary;
-      const sColor = opts.style === 'duotone' ? c.secondary : '#D97706';
-      const aColor = opts.style === 'duotone' ? c.primary : '#FDE68A';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
         <!-- Chakkar quoit ring -->
-        <circle cx="16" cy="13.5" r="5.6" fill="${sColor}" />
-        <circle cx="16" cy="13.5" r="3.7" fill="#FFFFFF" />
-        <!-- Central double-edged blade -->
-        <path d="M16 2.5 L17.5 5.5 C18.3 9.5 18.2 15 17.8 19 H14.2 C13.8 15 13.7 9.5 14.5 5.5 Z" fill="${pColor}" stroke="${sColor}" stroke-width="0.8" />
-        <!-- Blade fuller / center ridge gleam -->
-        <line x1="16" y1="3.2" x2="16" y2="18.5" stroke="${aColor}" stroke-width="0.9" />
-        <!-- Sword crossguard & hilt -->
-        <rect x="12" y="19" width="8" height="2" rx="0.6" fill="${sColor}" />
-        <rect x="15" y="21" width="2" height="5.5" rx="0.4" fill="${pColor}" stroke="${sColor}" stroke-width="0.6" />
-        <circle cx="16" cy="27.5" r="1.5" fill="${sColor}" />
-        <circle cx="16" cy="27.5" r="0.6" fill="${aColor}" />
-        <!-- Left curved kirpan -->
-        <path d="M14.5 28.2 C9.5 28.2 5.5 23.5 6.5 16 C7 11.8 9 7.2 10 6 C8.5 9.5 7.5 14 8 18 C8.5 21.5 11 25 14 26 L14.5 28.2 Z" fill="${pColor}" stroke="${sColor}" stroke-width="0.8" />
-        <!-- Right curved kirpan -->
-        <path d="M17.5 28.2 C22.5 28.2 26.5 23.5 25.5 16 C25 11.8 23 7.2 22 6 C23.5 9.5 24.5 14 24 18 C23.5 21.5 21 25 18 26 L17.5 28.2 Z" fill="${pColor}" stroke="${sColor}" stroke-width="0.8" />
+        <circle cx="16" cy="14.5" r="3.4" fill="none" stroke="${ink}" stroke-width="1.5" />
+        <!-- Central double-edged blade & hilt -->
+        <path d="M16 7 L17.1 9.5 C17.7 12.2 17.6 15.8 17.3 18.6 H14.7 C14.4 15.8 14.3 12.2 14.9 9.5 Z" fill="${ink}" />
+        <rect x="13" y="18.6" width="6" height="1.4" rx="0.4" fill="${ink}" />
+        <rect x="15.3" y="20" width="1.4" height="3.6" rx="0.3" fill="${ink}" />
+        <circle cx="16" cy="24.5" r="1.1" fill="${ink}" />
+        <!-- Left and right curved kirpans -->
+        <path d="M14.7 25 C11 25 8 21.6 8.8 16 C9.2 13 10.6 9.8 11.4 8.6 C10.3 11.2 9.6 14.4 10 17.4 C10.4 19.8 12.2 22.2 14.5 23 Z" fill="${ink}" />
+        <path d="M17.3 25 C21 25 24 21.6 23.2 16 C22.8 13 21.4 9.8 20.6 8.6 C21.7 11.2 22.4 14.4 22 17.4 C21.6 19.8 19.8 22.2 17.5 23 Z" fill="${ink}" />
       </g>`;
     },
   },
@@ -87,37 +62,13 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['equals', 'heavy', 'math', 'equal sign', 'equality', 'is', 'equivalent', '🟰'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#4F46E5',
-        fillSecondary: '#3B82F6',
-        stroke: '#3730A3',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#64748B', stroke: '#334155' });
       const badge = getBadgeMarkup(opts);
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth + 0.6}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="8" width="24" height="6" rx="3" />
-          <rect x="4" y="18" width="24" height="6" rx="3" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <rect x="4" y="8" width="24" height="6" rx="3" />
-          <rect x="4" y="18" width="24" height="6" rx="3" />
-        </g>`;
-      }
-
-      const pColor = c.primary;
-      const sColor = opts.style === 'duotone' ? c.secondary : c.primary;
-
-      return `${badge}<g>
-        <!-- Top bar -->
-        <rect x="4" y="8" width="24" height="6" rx="3" fill="${pColor}" />
-        <rect x="6.5" y="9.2" width="19" height="1.6" rx="0.8" fill="#FFFFFF" opacity="0.3" />
-        <!-- Bottom bar -->
-        <rect x="4" y="18" width="24" height="6" rx="3" fill="${sColor}" />
-        <rect x="6.5" y="19.2" width="19" height="1.6" rx="0.8" fill="#FFFFFF" opacity="0.3" />
+      const topStroke = opts.style === 'outline' ? c.stroke : c.primary;
+      const bottomStroke = opts.style === 'outline' ? c.stroke : (opts.style === 'duotone' ? c.secondary : c.primary);
+      return `${badge}<g stroke-width="${opts.strokeWidth + 2}" stroke-linecap="round" fill="none">
+        <path d="M6 11h20" stroke="${topStroke}" />
+        <path d="M6 21h20" stroke="${bottomStroke}" />
       </g>`;
     },
   },
@@ -263,41 +214,12 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['blue diamond', 'large', 'rhombus', 'gem', 'jewel', 'blue', 'geometric', '🔷'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#3B82F6',
-        fillSecondary: '#2563EB',
-        fillAccent: '#93C5FD',
-        stroke: '#1D4ED8',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#2563EB' });
       const badge = getBadgeMarkup(opts);
-
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="16,2.5 28.5,16 16,29.5 3.5,16" />
-          <line x1="16" y1="2.5" x2="16" y2="29.5" />
-          <line x1="3.5" y1="16" x2="28.5" y2="16" />
-          <polygon points="16,8 23,16 16,24 9,16" />
-        </g>`;
+        return `${badge}<rect x="6.5" y="6.5" width="19" height="19" rx="2" transform="rotate(45 16 16)" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
       }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <polygon points="16,2.5 28.5,16 16,29.5 3.5,16" />
-        </g>`;
-      }
-
-      return `${badge}<g stroke-linejoin="round">
-        <!-- Top Left facet -->
-        <polygon points="16,2.5 3.5,16 16,16" fill="#60A5FA" />
-        <!-- Top Right facet -->
-        <polygon points="16,2.5 28.5,16 16,16" fill="#3B82F6" />
-        <!-- Bottom Left facet -->
-        <polygon points="3.5,16 16,29.5 16,16" fill="#2563EB" />
-        <!-- Bottom Right facet -->
-        <polygon points="28.5,16 16,29.5 16,16" fill="#1D4ED8" />
-        <!-- Inner diamond table -->
-        <polygon points="16,7.5 24.5,16 16,24.5 7.5,16" fill="#93C5FD" opacity="0.35" stroke="#FFFFFF" stroke-width="0.6" />
-      </g>`;
+      return `${badge}<rect x="6.5" y="6.5" width="19" height="19" rx="2.5" transform="rotate(45 16 16)" fill="${c.primary}" />`;
     },
   },
 
@@ -310,33 +232,12 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['blue diamond', 'small', 'rhombus', 'gem', 'jewel', 'blue', 'geometric', '🔹'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#3B82F6',
-        fillSecondary: '#2563EB',
-        stroke: '#1D4ED8',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#2563EB' });
       const badge = getBadgeMarkup(opts);
-
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="16,7 25,16 16,25 7,16" />
-          <line x1="16" y1="7" x2="16" y2="25" />
-        </g>`;
+        return `${badge}<rect x="9.5" y="9.5" width="13" height="13" rx="1.5" transform="rotate(45 16 16)" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
       }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <polygon points="16,7 25,16 16,25 7,16" />
-        </g>`;
-      }
-
-      return `${badge}<g stroke-linejoin="round">
-        <!-- Left highlight facet -->
-        <polygon points="16,7 7,16 16,25" fill="#60A5FA" />
-        <!-- Right deeper facet -->
-        <polygon points="16,7 25,16 16,25" fill="#2563EB" />
-        <polygon points="16,10 22,16 16,22 10,16" fill="#93C5FD" opacity="0.35" />
-      </g>`;
+      return `${badge}<rect x="9.5" y="9.5" width="13" height="13" rx="2" transform="rotate(45 16 16)" fill="${c.primary}" />`;
     },
   },
 
@@ -349,33 +250,13 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['red triangle down', 'down', 'triangle', 'arrow', 'negative', 'decrease', 'red', '🔻'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#EF4444',
-        fillSecondary: '#DC2626',
-        stroke: '#B91C1C',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#EA580C' });
       const badge = getBadgeMarkup(opts);
-      const d = 'M5 7.5 H27 C27.6 7.5 28 8.1 27.7 8.6 L16.7 26.6 C16.4 27.1 15.6 27.1 15.3 26.6 L4.3 8.6 C4 8.1 4.4 7.5 5 7.5 Z';
-
+      const d = 'M6.3 6.2 L25.7 6.2 Q27.9 6.2 26.8 8.1 L17.1 24.9 Q16 26.8 14.9 24.9 L5.2 8.1 Q4.1 6.2 6.3 6.2 Z';
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="${d}" />
-        </g>`;
+        return `${badge}<path d="${d}" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
       }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <path d="${d}" />
-        </g>`;
-      }
-
-      return `${badge}<g stroke-linejoin="round">
-        <path d="${d}" fill="${c.primary}" stroke="#B91C1C" stroke-width="0.8" />
-        <!-- Top bevel reflection -->
-        <polygon points="6,9 26,9 22,12 10,12" fill="#F87171" opacity="0.7" />
-        <!-- Right shadow bevel -->
-        <polygon points="27,9 16,25 16,12 22,12" fill="#DC2626" opacity="0.5" />
-      </g>`;
+      return `${badge}<path d="${d}" fill="${c.primary}" />`;
     },
   },
 
@@ -388,33 +269,13 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['red triangle up', 'up', 'triangle', 'arrow', 'positive', 'increase', 'red', '🔺'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#EF4444',
-        fillSecondary: '#DC2626',
-        stroke: '#B91C1C',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#EA580C' });
       const badge = getBadgeMarkup(opts);
-      const d = 'M15.3 5.4 C15.6 4.9 16.4 4.9 16.7 5.4 L27.7 23.4 C28 23.9 27.6 24.5 27 24.5 H5 C4.4 24.5 4 23.9 4.3 23.4 Z';
-
+      const d = 'M14.9 7.1 Q16 5.2 17.1 7.1 L26.8 23.9 Q27.9 25.8 25.7 25.8 L6.3 25.8 Q4.1 25.8 5.2 23.9 Z';
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="${d}" />
-        </g>`;
+        return `${badge}<path d="${d}" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
       }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <path d="${d}" />
-        </g>`;
-      }
-
-      return `${badge}<g stroke-linejoin="round">
-        <path d="${d}" fill="${c.primary}" stroke="#B91C1C" stroke-width="0.8" />
-        <!-- Left highlight bevel -->
-        <polygon points="16,7 16,21 7,23 5,23" fill="#F87171" opacity="0.7" />
-        <!-- Right shadow bevel -->
-        <polygon points="16,7 27,23 16,21" fill="#DC2626" opacity="0.5" />
-      </g>`;
+      return `${badge}<path d="${d}" fill="${c.primary}" />`;
     },
   },
 
@@ -427,40 +288,12 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['orange diamond', 'large', 'rhombus', 'amber', 'gem', 'orange', 'geometric', '🔶'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#F59E0B',
-        fillSecondary: '#EA580C',
-        stroke: '#C2410C',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#F97316', stroke: '#C2410C' });
       const badge = getBadgeMarkup(opts);
-
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="16,2.5 28.5,16 16,29.5 3.5,16" />
-          <line x1="16" y1="2.5" x2="16" y2="29.5" />
-          <line x1="3.5" y1="16" x2="28.5" y2="16" />
-          <polygon points="16,8 23,16 16,24 9,16" />
-        </g>`;
+        return `${badge}<rect x="6.5" y="6.5" width="19" height="19" rx="2" transform="rotate(45 16 16)" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
       }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <polygon points="16,2.5 28.5,16 16,29.5 3.5,16" />
-        </g>`;
-      }
-
-      return `${badge}<g stroke-linejoin="round">
-        <!-- Top Left facet -->
-        <polygon points="16,2.5 3.5,16 16,16" fill="#FBBF24" />
-        <!-- Top Right facet -->
-        <polygon points="16,2.5 28.5,16 16,16" fill="#F59E0B" />
-        <!-- Bottom Left facet -->
-        <polygon points="3.5,16 16,29.5 16,16" fill="#EA580C" />
-        <!-- Bottom Right facet -->
-        <polygon points="28.5,16 16,29.5 16,16" fill="#C2410C" />
-        <!-- Inner diamond table -->
-        <polygon points="16,7.5 24.5,16 16,24.5 7.5,16" fill="#FDE68A" opacity="0.4" stroke="#FFFFFF" stroke-width="0.6" />
-      </g>`;
+      return `${badge}<rect x="6.5" y="6.5" width="19" height="19" rx="2.5" transform="rotate(45 16 16)" fill="${c.primary}" />`;
     },
   },
 
@@ -473,31 +306,12 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['orange diamond', 'small', 'rhombus', 'amber', 'gem', 'orange', 'geometric', '🔸'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, {
-        fillPrimary: '#F59E0B',
-        fillSecondary: '#EA580C',
-        stroke: '#C2410C',
-      });
+      const c = resolveColors(opts, { fillPrimary: '#F97316', stroke: '#C2410C' });
       const badge = getBadgeMarkup(opts);
-
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="16,7 25,16 16,25 7,16" />
-          <line x1="16" y1="7" x2="16" y2="25" />
-        </g>`;
+        return `${badge}<rect x="9.5" y="9.5" width="13" height="13" rx="1.5" transform="rotate(45 16 16)" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
       }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <polygon points="16,7 25,16 16,25 7,16" />
-        </g>`;
-      }
-
-      return `${badge}<g stroke-linejoin="round">
-        <polygon points="16,7 7,16 16,25" fill="#FBBF24" />
-        <polygon points="16,7 25,16 16,25" fill="#EA580C" />
-        <polygon points="16,10 22,16 16,22 10,16" fill="#FDE68A" opacity="0.4" />
-      </g>`;
+      return `${badge}<rect x="9.5" y="9.5" width="13" height="13" rx="2" transform="rotate(45 16 16)" fill="${c.primary}" />`;
     },
   },
 
@@ -638,41 +452,24 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     tags: ['repeat', 'loop', 'media', 'player', 'arrows', 'circle', 'cycle', 'music', '🔁'],
     renderContent: (opts) => {
       const c = resolveColors(opts, {
-        fillPrimary: '#10B981',
-        fillSecondary: '#059669',
-        stroke: '#047857',
+        fillPrimary: '#3B82F6',
+        fillSecondary: '#93C5FD',
+        stroke: '#1D4ED8',
       });
       const badge = getBadgeMarkup(opts);
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth + 0.3}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Top arrow loop track -->
-          <path d="M8 15 V11 C8 9 9.5 7.5 11.5 7.5 H23.5" />
-          <polyline points="20.5,4.5 24.5,7.5 20.5,10.5" />
-          <!-- Bottom arrow loop track -->
-          <path d="M24 17 V21 C24 23 22.5 24.5 20.5 24.5 H8.5" />
-          <polyline points="11.5,21.5 7.5,24.5 11.5,27.5" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g stroke="${c.primary}" stroke-width="${opts.strokeWidth + 0.6}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M8 15 V11 C8 9 9.5 7.5 11.5 7.5 H23.5" />
-          <polygon points="20.5,4.5 25,7.5 20.5,10.5" fill="${c.primary}" stroke="none" />
-          <path d="M24 17 V21 C24 23 22.5 24.5 20.5 24.5 H8.5" />
-          <polygon points="11.5,21.5 7,24.5 11.5,27.5" fill="${c.primary}" stroke="none" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
         <!-- Rounded Button Backdrop Badge -->
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
         <!-- Top clockwise loop arrow -->
-        <path d="M8.5 14.5 V11.5 C8.5 10 9.8 8.8 11.5 8.8 H21" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <polygon points="19.5,5.5 24.5,8.8 19.5,12" fill="#FFFFFF" />
+        <path d="M8.5 14.5 V11.5 C8.5 10 9.8 8.8 11.5 8.8 H20.5" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <polygon points="19.5,5.8 24.2,8.8 19.5,11.8" fill="${ink}" />
         <!-- Bottom clockwise loop arrow -->
-        <path d="M23.5 17.5 V20.5 C23.5 22 22.2 23.2 20.5 23.2 H11" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <polygon points="12.5,20 7.5,23.2 12.5,26.5" fill="#FFFFFF" />
+        <path d="M23.5 17.5 V20.5 C23.5 22 22.2 23.2 20.5 23.2 H11.5" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <polygon points="12.5,20.2 7.8,23.2 12.5,26.2" fill="${ink}" />
       </g>`;
     },
   },
@@ -687,44 +484,23 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     tags: ['repeat single', 'repeat one', 'loop once', 'media', 'player', 'music', 'track', '1', '🔂'],
     renderContent: (opts) => {
       const c = resolveColors(opts, {
-        fillPrimary: '#10B981',
-        fillSecondary: '#059669',
-        stroke: '#047857',
+        fillPrimary: '#3B82F6',
+        fillSecondary: '#93C5FD',
+        stroke: '#1D4ED8',
       });
       const badge = getBadgeMarkup(opts);
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth + 0.3}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M7.5 15 V11 C7.5 9 9 7.5 11 7.5 H24.5" />
-          <polyline points="21.5,4.5 25.5,7.5 21.5,10.5" />
-          <path d="M24.5 17 V21 C24.5 23 23 24.5 21 24.5 H7.5" />
-          <polyline points="10.5,21.5 6.5,24.5 10.5,27.5" />
-          <!-- Center 1 -->
-          <polyline points="14.2,14.2 16.5,12.5 16.5,19.5" />
-          <line x1="14" y1="19.5" x2="19" y2="19.5" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g stroke="${c.primary}" stroke-width="${opts.strokeWidth + 0.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M7.5 15 V11 C7.5 9 9 7.5 11 7.5 H24.5" />
-          <polygon points="21.5,4.5 26,7.5 21.5,10.5" fill="${c.primary}" stroke="none" />
-          <path d="M24.5 17 V21 C24.5 23 23 24.5 21 24.5 H7.5" />
-          <polygon points="10.5,21.5 6,24.5 10.5,27.5" fill="${c.primary}" stroke="none" />
-          <!-- Center 1 -->
-          <polyline points="14.2,14.2 16.5,12.5 16.5,19.5" />
-          <line x1="14" y1="19.5" x2="19" y2="19.5" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <path d="M8.5 14.5 V11.5 C8.5 10 9.8 8.8 11.5 8.8 H21" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <polygon points="19.5,5.5 24.5,8.8 19.5,12" fill="#FFFFFF" />
-        <path d="M23.5 17.5 V20.5 C23.5 22 22.2 23.2 20.5 23.2 H11" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <polygon points="12.5,20 7.5,23.2 12.5,26.5" fill="#FFFFFF" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M8.5 14.5 V11.5 C8.5 10 9.8 8.8 11.5 8.8 H20.5" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <polygon points="19.5,5.8 24.2,8.8 19.5,11.8" fill="${ink}" />
+        <path d="M23.5 17.5 V20.5 C23.5 22 22.2 23.2 20.5 23.2 H11.5" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <polygon points="12.5,20.2 7.8,23.2 12.5,26.2" fill="${ink}" />
         <!-- Center Numeral '1' -->
-        <g stroke="#FFFFFF" stroke-width="2.2" fill="none">
+        <g stroke="${ink}" stroke-width="${o ? sw : 2.1}" fill="none">
           <polyline points="14.5,14 16.5,12.5 16.5,19.5" />
           <line x1="14.2" y1="19.5" x2="18.8" y2="19.5" />
         </g>
@@ -742,43 +518,24 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     tags: ['shuffle', 'twisted arrows', 'random', 'music', 'media', 'cross', 'tracks', 'player', '🔀'],
     renderContent: (opts) => {
       const c = resolveColors(opts, {
-        fillPrimary: '#10B981',
-        fillSecondary: '#059669',
-        stroke: '#047857',
+        fillPrimary: '#3B82F6',
+        fillSecondary: '#93C5FD',
+        stroke: '#1D4ED8',
       });
       const badge = getBadgeMarkup(opts);
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth + 0.3}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Top to Bottom Crossing Arrow -->
-          <path d="M5 10 H9 C12 10 14 14 16 16 C18 18 20 22 23 22" />
-          <polyline points="20,19 24,22 20,25" />
-          <!-- Bottom to Top Crossing Arrow -->
-          <path d="M5 22 H9 C11.5 22 13 19 14.5 17" />
-          <path d="M17.5 15 C19 13 20.5 10 23 10" />
-          <polyline points="20,7 24,10 20,13" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g stroke="${c.primary}" stroke-width="${opts.strokeWidth + 0.6}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M5 10 H9 C12 10 14 14 16 16 C18 18 20 22 23 22" />
-          <polygon points="20,19 25,22 20,25" fill="${c.primary}" stroke="none" />
-          <path d="M5 22 H9 C11.5 22 13 19 14.5 17" />
-          <path d="M17.5 15 C19 13 20.5 10 23 10" />
-          <polygon points="20,7 25,10 20,13" fill="${c.primary}" stroke="none" />
-        </g>`;
-      }
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
         <!-- Bottom-left to top-right path -->
-        <path d="M6 21 H10 C12.5 21 14 18 15 16.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <path d="M17 15.5 C18 14 19.5 11 22 11" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <polygon points="19.5,7.5 24.5,11 19.5,14.5" fill="#FFFFFF" />
-        <!-- Top-left to bottom-right path (smooth continuous bridge) -->
-        <path d="M6 11 H10 C12.5 11 14.5 15 16 17 C17.5 19 19.5 21 22 21" stroke="#FFFFFF" stroke-width="2.2" fill="none" />
-        <polygon points="19.5,17.5 24.5,21 19.5,24.5" fill="#FFFFFF" />
+        <path d="M6.5 21 H10 C12.5 21 14 18 15 16.5" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <path d="M17 15.5 C18 14 19.5 11 21.5 11" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <polygon points="19.5,7.8 24.2,11 19.5,14.2" fill="${ink}" />
+        <!-- Top-left to bottom-right path -->
+        <path d="M6.5 11 H10 C12.5 11 14.5 15 16 17 C17.5 19 19.5 21 21.5 21" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
+        <polygon points="19.5,17.8 24.2,21 19.5,24.2" fill="${ink}" />
       </g>`;
     },
   },
@@ -793,34 +550,18 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     tags: ['up-pointing small red triangle', 'up button', 'triangle', 'arrow', 'up', 'button', 'red', '🔼'],
     renderContent: (opts) => {
       const c = resolveColors(opts, {
-        fillPrimary: '#EF4444',
-        fillSecondary: '#334155',
-        stroke: '#B91C1C',
+        fillPrimary: '#3B82F6',
+        fillSecondary: '#93C5FD',
+        stroke: '#1D4ED8',
       });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3.5" y="3.5" width="25" height="25" rx="5" />
-          <polygon points="16,9.5 23,21.5 9,21.5" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <rect x="3.5" y="3.5" width="25" height="25" rx="5" />
-          <polygon points="16,9.5 23,21.5 9,21.5" fill="#FFFFFF" />
-        </g>`;
-      }
-
-      const btnBg = opts.style === 'duotone' ? c.secondary : '#1E293B';
-
-      return `${badge}<g stroke-linejoin="round">
-        <rect x="3.5" y="3.5" width="25" height="25" rx="5" fill="${btnBg}" stroke="#0F172A" stroke-width="0.8" />
-        <!-- Red up triangle -->
-        <polygon points="16,9.5 23.5,21.5 8.5,21.5" fill="#EF4444" stroke="#DC2626" stroke-width="0.8" />
-        <!-- Triangle highlight facet -->
-        <polygon points="16,10.5 16,20.5 10,20.5" fill="#F87171" opacity="0.6" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <polygon points="16,9.5 23,21.5 9,21.5" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
       </g>`;
     },
   },
@@ -835,34 +576,18 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
     tags: ['down-pointing small red triangle', 'down button', 'triangle', 'arrow', 'down', 'button', 'red', '🔽'],
     renderContent: (opts) => {
       const c = resolveColors(opts, {
-        fillPrimary: '#EF4444',
-        fillSecondary: '#334155',
-        stroke: '#B91C1C',
+        fillPrimary: '#3B82F6',
+        fillSecondary: '#93C5FD',
+        stroke: '#1D4ED8',
       });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3.5" y="3.5" width="25" height="25" rx="5" />
-          <polygon points="8.5,10.5 23.5,10.5 16,22.5" />
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <rect x="3.5" y="3.5" width="25" height="25" rx="5" />
-          <polygon points="8.5,10.5 23.5,10.5 16,22.5" fill="#FFFFFF" />
-        </g>`;
-      }
-
-      const btnBg = opts.style === 'duotone' ? c.secondary : '#1E293B';
-
-      return `${badge}<g stroke-linejoin="round">
-        <rect x="3.5" y="3.5" width="25" height="25" rx="5" fill="${btnBg}" stroke="#0F172A" stroke-width="0.8" />
-        <!-- Red down triangle -->
-        <polygon points="8.5,10.5 23.5,10.5 16,22.5" fill="#EF4444" stroke="#DC2626" stroke-width="0.8" />
-        <!-- Triangle highlight facet -->
-        <polygon points="9.5,11.5 22.5,11.5 16,15.5" fill="#F87171" opacity="0.6" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <polygon points="9,10.5 23,10.5 16,22.5" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
       </g>`;
     },
   },
@@ -879,49 +604,62 @@ export const symbolsShapesPlantsIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, {
         fillPrimary: '#9F1239',
         fillSecondary: '#4D7C0F',
+        fillAccent: '#BE123C',
         stroke: '#881337',
       });
       const badge = getBadgeMarkup(opts);
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
 
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Drooping bent stem -->
-          <path d="M17 29 C18 22 16 17 12 14" />
-          <!-- Drooping wilted leaf -->
-          <path d="M16 22 C19 21 22 23 21 26 C18 26.5 16.5 24.5 16 22 Z" />
-          <!-- Drooping rose blossom -->
-          <path d="M12 14 C10 13 8 13.5 7 15 C5.5 14 5 12 6.5 10 C8 8 11 9 12 11" />
-          <path d="M6 14 C4.5 16 6 19 9 19 C11 19 12.5 17 12 14" />
-          <path d="M7 11 C8 12.5 10 13 11 12" />
+      const stemPath = 'M17.2 29.0 C18.8 22.8 20.0 15.6 18.6 9.8 C17.8 6.6 13.8 6.4 11.4 10.6';
+      const wiltedLeaf = 'M18.8 18.8 C22.2 19.2 24.4 21.8 23.6 25.0 C20.8 24.6 19.0 22.2 18.8 18.8 Z';
+      const outerBloom = 'M11.6 10.6 C8.4 10.2 6.2 12.2 5.8 15.2 C5.5 17.8 7.0 20.0 9.6 20.6 C12.0 21.2 14.0 19.4 14.2 16.8 C14.4 14.2 13.2 12.0 11.6 10.6 Z';
+      const fallingPetal = 'M6.0 24.6 C7.4 24.0 9.0 25.0 9.2 26.6 C7.8 27.2 6.2 26.4 6.0 24.6 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Bent Drooping Stem & Wilted Leaf -->
+          <path d="${stemPath}" />
+          <path d="${wiltedLeaf}" />
+          <!-- Wilted Calyx & Hanging Rose Petals -->
+          <path d="M11.4 10.6 C10.4 9.2 9.2 9.2 8.4 10.0 M11.4 10.6 C12.8 9.8 13.8 10.4 14.2 11.6" stroke-width="${fine}" />
+          <path d="${outerBloom}" />
+          <path d="M7.6 14.2 C7.8 16.4 9.6 17.8 11.4 17.2 C12.4 16.8 12.8 15.2 11.8 14.2" stroke-width="${fine}" />
+          <!-- Fallen Petal -->
+          <path d="${fallingPetal}" stroke-width="${fine}" />
         </g>`;
       }
 
-      if (opts.style === 'silhouette') {
-        return `${badge}<g fill="${c.primary}">
-          <!-- Stem -->
-          <path d="M16 29 C17 22 15 17.5 11.5 14.5 L12.5 13.5 C16.5 17 18.5 22 17.5 29 Z" />
-          <!-- Wilted leaf -->
-          <path d="M16.5 21.5 C19.5 20.5 22.5 22.5 21.5 25.5 C18.5 26 17 24 16.5 21.5 Z" />
-          <!-- Drooping rose blossom -->
-          <path d="M12 13 C9.5 12 7.5 13 6.5 14.5 C5 14 4.5 11.5 6 9.5 C8 7.5 11.5 8.5 12.5 10.5 C13 11.5 12.5 12.5 12 13 Z" />
-          <path d="M6 14 C4 16.5 5.5 19.5 9 19.5 C11.5 19.5 13 17 12 14 C10 16 7.5 16 6 14 Z" />
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${stemPath}" stroke="${c.primary}" stroke-width="2.0" fill="none" />
+          <path d="${wiltedLeaf}" fill="${c.primary}" />
+          <path d="${outerBloom}" fill="${c.primary}" />
+          <path d="M7.6 14.2 C7.8 16.4 9.6 17.8 11.4 17.2 C12.4 16.8 12.8 15.2 11.8 14.2" stroke="#FFFFFF" stroke-width="0.95" fill="none" />
+          <path d="${fallingPetal}" fill="${c.primary}" />
         </g>`;
       }
 
-      const petalColor = opts.style === 'duotone' ? c.primary : '#9F1239';
-      const stemColor = opts.style === 'duotone' ? c.secondary : '#4D7C0F';
+      const petalDark = c.primary;
+      const petalMid = isDuotone ? c.primary : c.accent;
+      const stemCol = isDuotone ? c.secondary : c.secondary;
+      const leafCol = isDuotone ? c.secondary : '#65A30D';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Bent drooping stem -->
-        <path d="M17 29 C18 22 16 17 11.8 14" stroke="${stemColor}" stroke-width="2" fill="none" />
-        <!-- Drooping wilted leaf on stem -->
-        <path d="M16 22 C19.5 21 22.5 23 21.5 26 C18.5 26.5 16.5 24.5 16 22 Z" fill="#65A30D" stroke="${stemColor}" stroke-width="0.8" />
-        <!-- Sepal/calyx -->
-        <path d="M12 14 C11 12.5 9 13 8 14.5" stroke="${stemColor}" stroke-width="1.2" fill="none" />
-        <!-- Limp overlapping wilted rose petals -->
-        <path d="M6 14 C4 16.5 5.5 19.5 9 19.5 C11.5 19.5 13 17 12 14 C10 16 7.5 16 6 14 Z" fill="${petalColor}" stroke="#881337" stroke-width="0.8" />
-        <path d="M12 13 C9.5 12 7.5 13 6.5 14.5 C5 14 4.5 11.5 6 9.5 C8 7.5 11.5 8.5 12.5 10.5 C13 11.5 12.5 12.5 12 13 Z" fill="#BE123C" stroke="#881337" stroke-width="0.8" />
-        <path d="M7.5 11 C8.5 12.5 10.5 13 11.5 12" stroke="#881337" stroke-width="0.8" fill="none" />
+        <!-- Bent Snapped Stem & Drooping Olive Leaf -->
+        <path d="${stemPath}" stroke="${stemCol}" stroke-width="2.0" fill="none" />
+        <path d="${wiltedLeaf}" fill="${leafCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${stemCol}" stroke-width="${fine}" />
+        <!-- Wilted Calyx Sepals -->
+        <path d="M11.4 10.6 C10.0 9.0 8.8 9.2 8.2 10.4 M11.4 10.6 C13.0 9.8 14.0 10.4 14.4 11.8" stroke="${stemCol}" stroke-width="1.15" fill="none" />
+        <!-- Limp Hanging Rose Blossom -->
+        <path d="${outerBloom}" fill="${petalDark}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.85" />
+        <path d="M7.4 13.8 C6.8 16.2 8.0 18.6 10.2 19.4 C11.8 19.8 13.0 18.4 12.6 16.2 C12.2 14.2 10.0 13.0 7.4 13.8 Z" fill="${petalMid}" stroke="${c.stroke}" stroke-width="0.7" />
+        <path d="M8.6 14.8 C8.8 16.2 10.0 17.0 11.0 16.4" stroke="${c.stroke}" stroke-width="0.9" fill="none" />
+        <!-- Detached Fallen Petal -->
+        <path d="${fallingPetal}" fill="${petalMid}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.7" />
       </g>`;
     },
   },

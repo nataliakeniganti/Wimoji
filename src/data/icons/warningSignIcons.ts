@@ -113,13 +113,21 @@ export const warningSignIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#FFFFFF' : c.primary);
-      const bg = opts.style === 'color' ? `<rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" />` : '';
-
-      return `${badge}${bg}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="17" cy="9.5" r="1.5" fill="${stroke}" />
-        <path d="M12 14h5v6h5" />
-        <path d="M12.5 19a5 5 0 1 0 4.5 4.8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      const figureSw = o ? Math.max(1.6, sw) : 2.3;
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <!-- Standard Right-Facing International Symbol of Access -->
+        <circle cx="13.6" cy="8.4" r="1.85" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1.4, sw * 0.85) : 0}" />
+        <g stroke="${ink}" stroke-width="${figureSw}" fill="none">
+          <!-- Torso, Arm & Bent Leg -->
+          <path d="M13.6 11.4 V17.8 H19.6 L21.4 23.4 L22.6 23.0" />
+          <path d="M13.6 14.0 H18.5" />
+          <!-- Large Wheel Arc -->
+          <path d="M11.35 15.56 A4.8 4.8 0 1 0 17.98 21.75" />
+        </g>
       </g>`;
     },
   },
@@ -173,10 +181,14 @@ export const warningSignIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#FFFFFF' : c.primary);
-      const bg = opts.style === 'color' ? `<circle cx="16" cy="16" r="12" fill="${c.primary}" />` : `<circle cx="16" cy="16" r="12" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
-      return `${badge}${bg}<path d="M10 21V11l6 7 6-7v10" stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.5}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="16" cy="16" r="13" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M10 21V11l6 7 6-7v10" stroke="${ink}" stroke-width="${sw + 0.5}" fill="none" />
+      </g>`;
     },
   },
   {
@@ -291,14 +303,19 @@ export const warningSignIcons: WimojiIconDef[] = [
     category: 'warnings',
     tags: ['transgender', 'gender', 'pride', 'identity', 'symbol', 'equality'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#38BDF8', fillSecondary: '#F472B6', stroke: '#0284C7' });
+      const c = resolveColors(opts, { fillPrimary: '#0EA5E9', stroke: '#0284C7' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="16" cy="18" r="5.5" />
-        <path d="M16 23.5v5M13.5 26.5h5" />
-        <path d="M20 14l6-6M20 8h6v6" />
-        <path d="M12 14L6 8M12 8H6v6M8 12l3-3" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 1.9}" fill="none">
+          <circle cx="16" cy="17" r="4.2" />
+          <path d="M16 21.2v4.5M14 23.8h4" />
+          <path d="M19 14l4.5-4.5M19.5 9.5h4v4" />
+          <path d="M13 14L8.5 9.5M12.5 9.5h-4v4M10 13l2.4-2.4" />
+        </g>
       </g>`;
     },
   },
@@ -447,30 +464,85 @@ export const warningSignIcons: WimojiIconDef[] = [
     category: 'warnings',
     tags: ['ring buoy', 'lifebuoy', 'life preserver', 'safety', 'marine', 'rescue', 'water', 'lifesaver', 'swimming', '🛟'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EA580C', fillSecondary: '#F8FAFC', stroke: '#C2410C' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#EF4444',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#E2E8F0',
+        stroke: '#B91C1C',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="16" cy="16" r="11" />
-          <circle cx="16" cy="16" r="5" />
-          <line x1="16" y1="5" x2="16" y2="11" />
-          <line x1="16" y1="21" x2="16" y2="27" />
-          <line x1="5" y1="16" x2="11" y2="16" />
-          <line x1="21" y1="16" x2="27" y2="16" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // True even-odd hollow torus (rOut = 10.2, rIn = 4.9) + 4 scalloped outer grab-rope loops
+      const torusPath =
+        'M16 5.8 A10.2 10.2 0 1 1 16 26.2 A10.2 10.2 0 1 1 16 5.8 Z M16 11.1 A4.9 4.9 0 1 0 16 20.9 A4.9 4.9 0 1 0 16 11.1 Z';
+      const redBandsPath =
+        'M25.39 19.99 A10.2 10.2 0 0 1 19.99 25.39 L17.91 20.51 A4.9 4.9 0 0 0 20.51 17.91 Z ' +
+        'M12.01 25.39 A10.2 10.2 0 0 1 6.61 19.99 L11.49 17.91 A4.9 4.9 0 0 0 14.09 20.51 Z ' +
+        'M6.61 12.01 A10.2 10.2 0 0 1 12.01 6.61 L14.09 11.49 A4.9 4.9 0 0 0 11.49 14.09 Z ' +
+        'M19.99 6.61 A10.2 10.2 0 0 1 25.39 12.01 L20.51 14.09 A4.9 4.9 0 0 0 17.91 11.49 Z';
+      const grabRope =
+        'M16 5.5 Q28.0 4.0 26.5 16 Q28.0 28.0 16 26.5 Q4.0 28.0 5.5 16 Q4.0 4.0 16 5.5 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Torus Outer & Inner Rings -->
+          <circle cx="16" cy="16" r="10.2" />
+          <circle cx="16" cy="16" r="4.9" />
+          <!-- 4 Red-White Band Dividers -->
+          <path d="M20.51 17.91 L25.39 19.99 M17.91 20.51 L19.99 25.39" stroke-width="${fine}" />
+          <path d="M14.09 20.51 L12.01 25.39 M11.49 17.91 L6.61 19.99" stroke-width="${fine}" />
+          <path d="M11.49 14.09 L6.61 12.01 M14.09 11.49 L12.01 6.61" stroke-width="${fine}" />
+          <path d="M17.91 11.49 L19.99 6.61 M20.51 14.09 L25.39 12.01" stroke-width="${fine}" />
+          <!-- Scalloped Grab Rope -->
+          <path d="${grabRope}" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${grabRope}" fill="none" stroke="${c.primary}" stroke-width="1.25" />
+          <path d="${torusPath}" fill="${c.primary}" fill-rule="evenodd" />
+          <!-- Cutout Separator Lines Matching the 4 Red/White Bands -->
+          <path d="M20.51 17.91 L25.39 19.99 M17.91 20.51 L19.99 25.39 M14.09 20.51 L12.01 25.39 M11.49 17.91 L6.61 19.99 M11.49 14.09 L6.61 12.01 M14.09 11.49 L12.01 6.61 M17.91 11.49 L19.99 6.61 M20.51 14.09 L25.39 12.01" stroke="#FFFFFF" stroke-width="1.05" fill="none" />
+        </g>`;
+      }
+
+      const redCol = c.primary;
+      const whiteCol = isDuotone ? c.secondary : '#FFFFFF';
+      const ropeCol = isDuotone ? c.secondary : '#E2E8F0';
+      const ringStroke = isDuotone ? c.stroke : '#64748B';
+      const clampCol = isDuotone ? c.stroke : '#475569';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Main Torus Body (Orange) -->
-        <circle cx="16" cy="16" r="11" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
-        <!-- White Quadrant Straps -->
-        <path d="M16 5a11 11 0 0 1 7.8 3.2L20.2 11.8A6 6 0 0 0 16 10z" fill="${c.secondary}" />
-        <path d="M16 27a11 11 0 0 1-7.8-3.2l3.6-3.6A6 6 0 0 0 16 22z" fill="${c.secondary}" />
-        <path d="M5 16a11 11 0 0 1 3.2-7.8l3.6 3.6A6 6 0 0 0 10 16z" fill="${c.secondary}" />
-        <path d="M27 16a11 11 0 0 1-3.2 7.8l-3.6-3.6A6 6 0 0 0 22 16z" fill="${c.secondary}" />
-        <!-- Center Cutout Hole -->
-        <circle cx="16" cy="16" r="5" fill="${opts.style === 'color' ? '#18181B' : '#0F172A'}" stroke="${c.stroke}" stroke-width="1" />
-        <!-- Grab Rope Straps -->
-        <circle cx="16" cy="16" r="13" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="2 3" fill="none" />
+        <!-- Outer Scalloped Grab Rope -->
+        <path d="${grabRope}" fill="none" stroke="#94A3B8" stroke-width="2.0" />
+        <path d="${grabRope}" fill="none" stroke="${ropeCol}" stroke-width="1.05" />
+
+        <!-- Crisp White Lifebuoy Torus Base -->
+        <path d="${torusPath}" fill="${whiteCol}" fill-rule="evenodd" />
+
+        <!-- Subtle Torus Depth & Lower Rim Shading on White Buoy -->
+        <circle cx="16" cy="16" r="8.2" fill="none" stroke="#CBD5E1" stroke-width="1.5" opacity="0.35" />
+        <circle cx="15.4" cy="15.4" r="7.4" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.65" />
+
+        <!-- 4 Bold Red Quadrant Panels -->
+        <path d="${redBandsPath}" fill="${redCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <path d="${redBandsPath}" fill="none" stroke="${c.stroke}" stroke-width="0.55" opacity="0.7" />
+
+        <!-- Outer & Inner Torus Borders -->
+        <circle cx="16" cy="16" r="10.2" fill="none" stroke="${ringStroke}" stroke-width="0.9" />
+        <circle cx="16" cy="16" r="4.9" fill="none" stroke="${ringStroke}" stroke-width="0.9" />
+
+        <!-- 4 Rope Anchor Straps at N / E / S / W -->
+        <rect x="14.9" y="4.9" width="2.2" height="1.5" rx="0.5" fill="${clampCol}" />
+        <rect x="14.9" y="25.6" width="2.2" height="1.5" rx="0.5" fill="${clampCol}" />
+        <rect x="4.9" y="14.9" width="1.5" height="2.2" rx="0.5" fill="${clampCol}" />
+        <rect x="25.6" y="14.9" width="1.5" height="2.2" rx="0.5" fill="${clampCol}" />
       </g>`;
     },
   },
@@ -543,17 +615,13 @@ export const warningSignIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#2563EB', stroke: '#1E40AF' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <circle cx="16" cy="10" r="1.5" />
-          <path d="M14 15h2v6h2" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
-        <circle cx="16" cy="10" r="1.6" fill="#FFFFFF" />
-        <path d="M14.5 15.5h2.2v5.5h2.2" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <circle cx="16" cy="10" r="${o ? 1.5 : 1.6}" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+        <path d="M14.5 15.5h2.2v5.5h2.2" stroke="${ink}" stroke-width="${o ? sw : 2.2}" fill="none" />
       </g>`;
     },
   },

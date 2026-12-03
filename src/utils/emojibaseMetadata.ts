@@ -215,6 +215,7 @@ export const EMOJIBASE_GROUP_ORDER: EmojibaseGroupSlug[] = [
   'objects',
   'symbols',
   'flags',
+  'extras-unicode',
 ];
 
 const GROUP_RANK: Record<EmojibaseGroupSlug, number> = {
@@ -228,133 +229,18 @@ const GROUP_RANK: Record<EmojibaseGroupSlug, number> = {
   objects: 7,
   symbols: 8,
   flags: 9,
+  'extras-unicode': 10,
 };
-
-const ACTIVITY_IDS = new Set([
-  'black-rosette',
-  'white-shogi-piece',
-  'black-shogi-piece',
-  'turned-white-shogi-piece',
-  'turned-black-shogi-piece',
-  'white-chess-king',
-  'white-chess-queen',
-  'white-chess-rook',
-  'white-chess-bishop',
-  'white-chess-knight',
-  'white-chess-pawn',
-  'black-chess-king',
-  'black-chess-queen',
-  'black-chess-rook',
-  'black-chess-bishop',
-  'black-chess-knight',
-  'white-heart-suit',
-  'white-diamond-suit',
-  'white-spade-suit',
-  'white-club-suit',
-  'die-face-1',
-  'die-face-2',
-  'die-face-3',
-  'die-face-4',
-  'die-face-5',
-  'die-face-6',
-  'white-draughts-man',
-  'white-draughts-king',
-  'black-draughts-man',
-  'black-draughts-king',
-]);
-
-const TRAVEL_PLACE_IDS = new Set([
-  'shibuya-109',
-  'japanese-castle-symbol',
-  'historic-site',
-  'japanese-bank-symbol',
-  'headstone-graveyard-symbol',
-  'map-symbol-for-lighthouse',
-  'cup-on-black-square',
-  'disabled-car',
-  'black-truck',
-  'up-pointing-military-airplane',
-  'up-pointing-airplane',
-  'up-pointing-small-airplane',
-  'northeast-pointing-airplane',
-]);
-
-const OBJECT_IDS = new Set([
-  '1fa91-200d-27a1',
-  'keyboard-jacks',
-  'beamed-ascending-notes',
-  'beamed-descending-notes',
-  'old-personal-computer',
-  'portable-stereo',
-  'white-telephone',
-  'squared-key',
-  'black-safety-scissors',
-  'stock-chart',
-  'gear-without-hub',
-  'gear-with-handles',
-]);
-
-const FLAG_IDS = new Set([
-  'white-flag',
-  'black-flag',
-  'white-pennant',
-  'black-pennant',
-  'white-flag-with-horizontal-middle-black-stripe',
-]);
-
-const SMILEY_IDS = new Set([
-  'black-smiling-face',
-  'heart-tip-left',
-  'right-speech-bubble',
-  'two-speech-bubbles',
-  'three-speech-bubbles',
-  'left-thought-bubble',
-  'right-thought-bubble',
-  'left-anger-bubble',
-  'mood-bubble',
-  'lightning-mood-bubble',
-  'lightning-mood',
-]);
-
-const PEOPLE_BODY_IDS = new Set([
-  'black-left-pointing-index',
-  'black-right-pointing-index',
-  'white-left-pointing-index',
-  'white-right-pointing-index',
-  'white-down-pointing-index',
-]);
-
-const ANIMAL_NATURE_IDS = new Set([
-  'bouquet-of-flowers',
-  'flower-symbol',
-  'hedera-leaf',
-]);
 
 export function resolveEmojibaseCategory(icon: WimojiIconDef): EmojibaseGroupSlug {
   const meta = getEmojibaseMeta(icon);
-  if (meta) {
-    if (meta.groupSlug) return meta.groupSlug;
-    // Regional indicator letters (U+1F1E6–U+1F1FF) have group === undefined in emojibase-data
-    return 'flags';
+  if (meta?.groupSlug) {
+    return meta.groupSlug;
   }
 
-  if (SMILEY_IDS.has(icon.id)) return 'smileys-emotion';
-  if (PEOPLE_BODY_IDS.has(icon.id)) return 'people-body';
-  if (ANIMAL_NATURE_IDS.has(icon.id)) return 'animals-nature';
-  if (TRAVEL_PLACE_IDS.has(icon.id)) return 'travel-places';
-  if (ACTIVITY_IDS.has(icon.id)) return 'activities';
-  if (OBJECT_IDS.has(icon.id)) return 'objects';
-  if (FLAG_IDS.has(icon.id)) return 'flags';
-
-  const legacy = icon.category as string;
-  if (legacy === 'weather' || legacy === 'transport-maps' || legacy === 'sports-travel') {
-    return 'travel-places';
-  }
-  if (legacy === 'tools') return 'objects';
-  if (legacy === 'regional') return 'flags';
-  if (legacy === 'faces-hands') return 'people-body';
-
-  return 'symbols';
+  // Non-RGI emojis (custom ZWJs like chair-facing-right, PUA/extra Unicode symbols,
+  // and standalone regional indicator letters with group === undefined) live in Extras-Unicode.
+  return 'extras-unicode';
 }
 
 export function sortAndCategorizeWithEmojibase(icons: WimojiIconDef[]): WimojiIconDef[] {

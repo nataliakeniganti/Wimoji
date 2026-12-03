@@ -1,5 +1,6 @@
 import React from 'react';
-import { Download } from 'lucide-react';
+import { Download, Star } from 'lucide-react';
+import { WIMOJI_VENDOR_URLS } from '../data/constants';
 
 export type AppTab = 'home' | 'library' | 'picker' | 'skintones' | 'playground' | 'docs' | 'changelog';
 
@@ -26,7 +27,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-neutral-800 bg-neutral-950/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Brand wordmark, single element */}
         <button
           onClick={() => {
@@ -65,8 +66,19 @@ export const Header: React.FC<HeaderProps> = ({
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action */}
-        <div className="flex items-center shrink-0">
+        {/* Zone 3: Actions */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <a
+            href={WIMOJI_VENDOR_URLS.githubRepo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Star Wimoji on GitHub"
+            title="View & star Wimoji on GitHub"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-neutral-800 bg-neutral-900/70 px-3 py-2 text-xs font-medium text-neutral-200 hover:border-neutral-700 hover:bg-neutral-900 hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            <Star className="h-3.5 w-3.5 text-amber-400" />
+            <span>GitHub</span>
+          </a>
           <button
             onClick={onOpenBulkExport}
             className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-neutral-950 hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"

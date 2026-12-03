@@ -84,23 +84,82 @@ export const timeMediaIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['alarm clock', 'time', 'wake', 'morning', 'bell', 'alert'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#FEE2E2', stroke: '#B91C1C' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#EF4444',
+        fillSecondary: '#FEF08A',
+        fillAccent: '#94A3B8',
+        stroke: '#B91C1C',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <circle cx="16" cy="17" r="9" />
-          <path d="M16 12v5l3 2" />
-          <path d="M7 6l3 3M25 6l-3 3" />
-          <path d="M9 25l-2 3M23 25l2 3" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.6);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const leftBellPath = 'M5.2 10.6 A3.4 3.4 0 0 1 10.6 5.2 Z';
+      const rightBellPath = 'M26.8 10.6 A3.4 3.4 0 0 0 21.4 5.2 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Twin Bell Domes & Stems -->
+          <path d="${leftBellPath}" />
+          <path d="${rightBellPath}" />
+          <line x1="8.0" y1="8.0" x2="9.8" y2="9.8" stroke-width="${fine}" />
+          <line x1="24.0" y1="8.0" x2="22.2" y2="9.8" stroke-width="${fine}" />
+          <!-- Top Hammer Knob -->
+          <path d="M16 7.5 V4.8 M14.2 4.8 H17.8" stroke-width="${fine}" />
+          <!-- Feet -->
+          <path d="M9.6 25.0 L7.6 28.2 M22.4 25.0 L24.4 28.2" />
+          <!-- Clock Body & Dial -->
+          <circle cx="16" cy="17" r="9.5" />
+          <circle cx="16" cy="17" r="7.0" stroke-width="${fine}" />
+          <!-- Hands -->
+          <path d="M16 12.2 V17 L19.4 19.0" />
         </g>`;
       }
-      return `${badge}<g>
-        <path d="M7 6l3 3M25 6l-3 3" stroke="${c.primary}" stroke-width="2.5" stroke-linecap="round" />
-        <path d="M9 25l-2 3M23 25l2 3" stroke="${c.primary}" stroke-width="2.5" stroke-linecap="round" />
-        <circle cx="16" cy="17" r="9.5" fill="${c.primary}" />
-        <circle cx="16" cy="17" r="7" fill="#FFFFFF" />
-        <path d="M16 13v4l2.5 1.5" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <circle cx="16" cy="17" r="1" fill="#1E293B" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.0 8.0 L9.8 9.8 M24.0 8.0 L22.2 9.8 M16 7.5 V4.8 M14.2 4.8 H17.8" stroke="${c.primary}" stroke-width="1.6" />
+          <path d="M9.6 25.0 L7.6 28.2 M22.4 25.0 L24.4 28.2" stroke="${c.primary}" stroke-width="2.1" />
+          <path d="${leftBellPath}" fill="${c.primary}" />
+          <path d="${rightBellPath}" fill="${c.primary}" />
+          <circle cx="16" cy="17" r="9.5" fill="${c.primary}" />
+          <circle cx="16" cy="17" r="6.8" fill="#FFFFFF" />
+          <path d="M16 12.2 V17 L19.4 19.0" fill="none" stroke="${c.primary}" stroke-width="1.7" />
+          <circle cx="16" cy="17" r="1.0" fill="${c.primary}" />
+        </g>`;
+      }
+
+      const casingFill = c.primary;
+      const casingStroke = isDuotone ? c.stroke : '#B91C1C';
+      const metalColor = isDuotone ? c.stroke : '#94A3B8';
+      const bellFill = isDuotone ? c.secondary : '#EF4444';
+      const handColor = isDuotone ? c.stroke : '#0F172A';
+      const secondHand = isDuotone ? c.accent : '#EF4444';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Stand Legs & Top Hammer -->
+        <path d="M9.6 25.0 L7.6 28.2 M22.4 25.0 L24.4 28.2" stroke="${metalColor}" stroke-width="2.2" />
+        <path d="M8.0 8.0 L9.8 9.8 M24.0 8.0 L22.2 9.8" stroke="${metalColor}" stroke-width="1.6" />
+        <path d="M16 7.5 V4.6 M14.0 4.6 H18.0" stroke="${metalColor}" stroke-width="1.5" />
+
+        <!-- Twin Bell Domes -->
+        <path d="${leftBellPath}" fill="${bellFill}" stroke="${casingStroke}" stroke-width="0.9" />
+        <path d="${rightBellPath}" fill="${bellFill}" stroke="${casingStroke}" stroke-width="0.9" />
+
+        <!-- Clock Casing & White Face -->
+        <circle cx="16" cy="17" r="9.5" fill="${casingFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${casingStroke}" stroke-width="1.0" />
+        <circle cx="16" cy="17" r="7.0" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.7" />
+
+        <!-- Cardinal Dial Ticks -->
+        <path d="M16 11.0 V12.0 M16 22.0 V23.0 M10.0 17 H11.0 M21.0 17 H22.0" stroke="#94A3B8" stroke-width="0.9" />
+
+        <!-- Clock Hands -->
+        <path d="M16 12.2 V17 L19.4 19.0" fill="none" stroke="${handColor}" stroke-width="1.65" />
+        <line x1="16" y1="17" x2="12.8" y2="15.0" stroke="${secondHand}" stroke-width="0.9" />
+        <circle cx="16" cy="17" r="1.05" fill="${handColor}" />
       </g>`;
     },
   },
@@ -248,27 +307,80 @@ export const timeMediaIcons: WimojiIconDef[] = [
     name: 'Keyboard',
     unicodeHex: 'U+2328',
     category: 'time-media',
-    tags: ['keyboard', 'type', 'computer', 'input', 'tech', 'keys'],
+    tags: ['keyboard', 'type', 'computer', 'input', 'tech', 'keys', '⌨'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#334155', fillSecondary: '#94A3B8', stroke: '#1E293B' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#CBD5E1',
+        fillSecondary: '#475569',
+        fillAccent: '#F8FAFC',
+        stroke: '#334155',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <rect x="5" y="8" width="22" height="16" rx="3" />
-          <circle cx="9" cy="13" r="0.8" fill="${c.stroke}" />
-          <circle cx="13" cy="13" r="0.8" fill="${c.stroke}" />
-          <circle cx="17" cy="13" r="0.8" fill="${c.stroke}" />
-          <circle cx="21" cy="13" r="0.8" fill="${c.stroke}" />
-          <path d="M10 19h12" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const keysRow1 =
+        '<rect x="4.6" y="10.2" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="8.1" y="10.2" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="11.6" y="10.2" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="15.1" y="10.2" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="18.6" y="10.2" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="22.1" y="10.2" width="5.3" height="2.6" rx="0.5" />';
+      const keysRow2 =
+        '<rect x="4.6" y="14.1" width="3.2" height="2.6" rx="0.5" />' +
+        '<rect x="8.7" y="14.1" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="12.2" y="14.1" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="15.7" y="14.1" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="19.2" y="14.1" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="22.7" y="14.1" width="4.7" height="2.6" rx="0.5" />';
+      const keysRow3 =
+        '<rect x="4.6" y="18.0" width="2.8" height="2.6" rx="0.5" />' +
+        '<rect x="8.3" y="18.0" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="11.8" y="18.0" width="8.4" height="2.6" rx="0.5" />' +
+        '<rect x="21.1" y="18.0" width="2.6" height="2.6" rx="0.5" />' +
+        '<rect x="24.6" y="18.0" width="2.8" height="2.6" rx="0.5" />';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Keyboard Frame -->
+          <rect x="2.4" y="7.8" width="27.2" height="15.6" rx="2.4" />
+          <g stroke-width="${fine}">
+            ${keysRow1}
+            ${keysRow2}
+            ${keysRow3}
+          </g>
         </g>`;
       }
-      return `${badge}<g>
-        <rect x="4" y="8" width="24" height="16" rx="3.5" fill="${c.primary}" />
-        <circle cx="8.5" cy="12.5" r="1.2" fill="${c.secondary}" />
-        <circle cx="13.5" cy="12.5" r="1.2" fill="${c.secondary}" />
-        <circle cx="18.5" cy="12.5" r="1.2" fill="${c.secondary}" />
-        <circle cx="23.5" cy="12.5" r="1.2" fill="${c.secondary}" />
-        <rect x="9" y="17" width="14" height="3" rx="1" fill="${c.secondary}" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.4" y="7.8" width="27.2" height="15.6" rx="2.4" fill="${c.primary}" />
+          <g fill="#FFFFFF">
+            ${keysRow1}
+            ${keysRow2}
+            ${keysRow3}
+          </g>
+        </g>`;
+      }
+
+      const chassisCol = c.primary;
+      const keyCol = isDuotone ? c.secondary : c.secondary;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Aluminum Keyboard Base & Subtle Lower Lip Shadow -->
+        <rect x="2.4" y="8.6" width="27.2" height="15.2" rx="2.4" fill="#64748B" opacity="0.45" />
+        <rect x="2.4" y="7.6" width="27.2" height="15.2" rx="2.4" fill="${chassisCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.95" />
+        <!-- Recessed Keywell -->
+        <rect x="3.8" y="9.2" width="24.4" height="12.2" rx="1.2" fill="#94A3B8" opacity="0.35" />
+        <!-- Keycap Rows -->
+        <g fill="${keyCol}" stroke="${c.stroke}" stroke-width="0.35">
+          ${keysRow1}
+          ${keysRow2}
+          ${keysRow3}
+        </g>
       </g>`;
     },
   },
@@ -282,12 +394,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<path d="M6 8l10 8-10 8V8zM16 8l10 8-10 8V8z" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none" />`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M6 8l9 8-9 8V8z" />
-        <path d="M16 8l9 8-9 8V8z" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M8 10l7.5 6L8 22V10z" />
+          <path d="M16 10l7.5 6-7.5 6V10z" />
+        </g>
       </g>`;
     },
   },
@@ -301,15 +416,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <path d="M16 8l-9 8 9 8V8z" />
-          <path d="M26 8l-9 8 9 8V8z" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M16 8l-9 8 9 8V8z" />
-        <path d="M26 8l-9 8 9 8V8z" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M16 10l-7.5 6 7.5 6V10z" />
+          <path d="M24 10l-7.5 6 7.5 6V10z" />
+        </g>
       </g>`;
     },
   },
@@ -323,12 +438,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<path d="M8 16l8-10 8 10H8zM8 26l8-10 8 10H8z" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none" />`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M8 16l8-9 8 9H8z" />
-        <path d="M8 26l8-9 8 9H8z" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M10 15.5l6-7.5 6 7.5H10z" />
+          <path d="M10 23.5l6-7.5 6 7.5H10z" />
+        </g>
       </g>`;
     },
   },
@@ -342,12 +460,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<path d="M8 6l8 10 8-10H8zM8 16l8 10 8-10H8z" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none" />`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M8 6l8 9 8-9H8z" />
-        <path d="M8 16l8 9 8-9H8z" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M10 8.5l6 7.5 6-7.5H10z" />
+          <path d="M10 16.5l6 7.5 6-7.5H10z" />
+        </g>
       </g>`;
     },
   },
@@ -361,15 +482,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <path d="M7 8l11 8-11 8V8z" />
-          <path d="M22 8v16" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M7 8l11 8-11 8V8z" />
-        <rect x="21" y="8" width="3.5" height="16" rx="1" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M9 10l9.5 6L9 22V10z" />
+          <rect x="20" y="10" width="3" height="12" rx="1" />
+        </g>
       </g>`;
     },
   },
@@ -383,15 +504,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <path d="M25 8l-11 8 11 8V8z" />
-          <path d="M10 8v16" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M25 8l-11 8 11 8V8z" />
-        <rect x="7.5" y="8" width="3.5" height="16" rx="1" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M23 10l-9.5 6 9.5 6V10z" />
+          <rect x="9" y="10" width="3" height="12" rx="1" />
+        </g>
       </g>`;
     },
   },
@@ -403,18 +524,18 @@ export const timeMediaIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['play', 'pause', 'toggle', 'audio', 'video', 'player'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <path d="M6 8l9 8-9 8V8z" />
-          <path d="M20 8v16M24 8v16" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M6 8l9 8-9 8V8z" />
-        <rect x="19" y="8" width="2.5" height="16" rx="1" />
-        <rect x="23.5" y="8" width="2.5" height="16" rx="1" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M8 10l8 6-8 6V10z" />
+          <rect x="18" y="10" width="2.4" height="12" rx="0.8" />
+          <rect x="22" y="10" width="2.4" height="12" rx="0.8" />
+        </g>
       </g>`;
     },
   },
@@ -428,15 +549,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <rect x="8" y="7" width="5" height="18" rx="1.5" />
-          <rect x="19" y="7" width="5" height="18" rx="1.5" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <rect x="8" y="7" width="5" height="18" rx="1.5" />
-        <rect x="19" y="7" width="5" height="18" rx="1.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <rect x="10" y="9.5" width="4.2" height="13" rx="1.2" />
+          <rect x="17.8" y="9.5" width="4.2" height="13" rx="1.2" />
+        </g>
       </g>`;
     },
   },
@@ -448,12 +569,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['stop', 'end', 'media', 'square', 'player'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<rect x="7" y="7" width="18" height="18" rx="2" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none" />`;
-      }
-      return `${badge}<rect x="7" y="7" width="18" height="18" rx="3" fill="${c.primary}" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <rect x="9.5" y="9.5" width="13" height="13" rx="2" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+      </g>`;
     },
   },
   {
@@ -464,12 +588,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     category: 'time-media',
     tags: ['record', 'rec', 'recording', 'circle', 'media', 'mic', 'camera'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<circle cx="16" cy="16" r="10" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
-      }
-      return `${badge}<circle cx="16" cy="16" r="10" fill="${c.primary}" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <circle cx="16" cy="16" r="6.5" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+      </g>`;
     },
   },
   {
@@ -482,15 +609,15 @@ export const timeMediaIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M16 7l9 10H7l9-10z" />
-          <rect x="7" y="20.5" width="18" height="4" rx="1.2" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="M16 7l9 10H7l9-10z" stroke="${c.primary}" stroke-width="1.2" stroke-linejoin="round" />
-        <rect x="7" y="20.5" width="18" height="4.2" rx="1.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}">
+          <path d="M16 9.5l6.5 7.5h-13l6.5-7.5z" />
+          <rect x="9.5" y="19.5" width="13" height="3" rx="1" />
+        </g>
       </g>`;
     },
   },

@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
 } from './flagsCountryAIcons';
 
 export const flagsCountryNOIcons: WimojiIconDef[] = [
@@ -301,7 +302,8 @@ export const flagsCountryNOIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="28" height="6.67" fill="${c.primary}" />
           <rect x="2" y="12.67" width="28" height="6.66" fill="#FFFFFF" />
           <rect x="2" y="19.33" width="28" height="6.67" fill="${c.primary}" />
-          <polygon points="16,13.8 18.2,17.8 13.8,17.8" fill="${c.primary}" />
+          <polygon points="16,13.6 17.9,17.2 14.1,17.2" fill="${c.primary}" />
+          <text x="16" y="19.0" font-size="0.64" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="${c.primary}">NICARAGUA</text>
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
       }
@@ -313,9 +315,10 @@ export const flagsCountryNOIcons: WimojiIconDef[] = [
         <rect x="2" y="6" width="28" height="6.67" fill="${blueCol}" />
         <rect x="2" y="12.67" width="28" height="6.66" fill="#FFFFFF" />
         <rect x="2" y="19.33" width="28" height="6.67" fill="${blueCol}" />
-        <circle cx="16" cy="16" r="2.55" fill="none" stroke="${goldCol}" stroke-width="0.6" />
-        <polygon points="16,14 17.8,17.3 14.2,17.3" fill="#38BDF8" stroke="${goldCol}" stroke-width="0.4" />
-        <polygon points="14.6,17.3 17.4,17.3 16,16.1" fill="#16A34A" />
+        <circle cx="16" cy="15.7" r="2.25" fill="none" stroke="${goldCol}" stroke-width="0.55" />
+        <polygon points="16,13.9 17.6,17.0 14.4,17.0" fill="#38BDF8" stroke="${goldCol}" stroke-width="0.35" />
+        <polygon points="14.7,17.0 17.3,17.0 16,15.8" fill="#16A34A" />
+        <text x="16" y="19.02" font-size="0.64" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="#B45309">NICARAGUA</text>
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -434,31 +437,37 @@ export const flagsCountryNOIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
-      const outerPts = '5.5,4.2 25.5,14.6 14.5,14.6 26.5,27.8 5.5,27.8';
+      // Constitutional height:width = 1.2190103378 : 1 (W=20.50, H=24.989712)
+      const outerPts = '5.75,3.5103 25.35,13.80 14.35,13.80 26.25,28.50 5.75,28.50';
+      const npCrescent = crescentPath(10.8, 10.6, 2.25, 1.85, 0.72, -90);
+      const npMoonStar = starNPoints(10.8, 10.05, 8, 1.22, 0.58);
+      const npSun = starNPoints(11.0, 22.8, 12, 2.85, 1.62);
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <polygon points="${outerPts}" />
-          <path d="M9.2 11.4 A2.1 2.1 0 0 0 13.4 11.4 A1.8 1.4 0 0 1 9.2 11.4 Z" stroke-width="${Math.max(0.85, sw * 0.42)}" />
-          <circle cx="11.3" cy="22.4" r="2.1" stroke-width="${Math.max(0.85, sw * 0.42)}" />
+          <path d="${npCrescent}" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <circle cx="10.8" cy="10.05" r="0.55" fill="${c.stroke}" stroke="none" />
+          <circle cx="11.0" cy="22.8" r="2.1" stroke-width="${Math.max(0.85, sw * 0.42)}" />
         </g>`;
       }
 
       if (s) {
         return `${badge}<g>
           <polygon points="${outerPts}" fill="${c.primary}" stroke="${c.primary}" stroke-width="1.2" stroke-linejoin="round" />
-          <path d="M9.1 11.4 A2.2 2.2 0 0 0 13.5 11.4 A1.9 1.3 0 0 1 9.1 11.4 Z" fill="#FFFFFF" />
-          <polygon points="${starNPoints(11.3, 22.4, 12, 2.7, 1.5)}" fill="#FFFFFF" />
+          <path d="${npCrescent}" fill="#FFFFFF" />
+          <polygon points="${npMoonStar}" fill="#FFFFFF" />
+          <polygon points="${npSun}" fill="#FFFFFF" />
         </g>`;
       }
 
       const redCol = d ? c.primary : '#DC143C';
       const blueCol = d ? c.secondary : '#003893';
       return `${badge}<g>
-        <polygon points="${outerPts}" fill="${redCol}" stroke="${blueCol}" stroke-width="1.6" stroke-linejoin="round" />
-        <path d="M9.1 11.6 A2.2 2.2 0 0 0 13.5 11.6 A1.9 1.25 0 0 1 9.1 11.6 Z" fill="#FFFFFF" />
-        <polygon points="${starNPoints(11.3, 11.3, 8, 1.25, 0.65)}" fill="#FFFFFF" />
-        <polygon points="${starNPoints(11.3, 22.3, 12, 2.7, 1.55)}" fill="#FFFFFF" />
+        <polygon points="${outerPts}" fill="${redCol}" stroke="${blueCol}" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="${npCrescent}" fill="#FFFFFF" />
+        <polygon points="${npMoonStar}" fill="#FFFFFF" />
+        <polygon points="${npSun}" fill="#FFFFFF" />
       </g>`;
     },
   },

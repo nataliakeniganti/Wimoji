@@ -1,5 +1,31 @@
-import { WimojiIconDef } from '../../types/wimoji';
+import { WimojiIconDef, WimojiStyleOptions } from '../../types/wimoji';
 import { getBadgeMarkup, resolveColors } from './svgHelpers';
+
+function renderSideFist(opts: WimojiStyleOptions, facingRight: boolean): string {
+  const c = resolveColors(opts, { fillPrimary: '#FBBF24', fillSecondary: '#F59E0B', stroke: '#78350F' });
+  const badge = getBadgeMarkup(opts);
+  const sw = opts.strokeWidth ?? 2;
+  const isOutline = opts.style === 'outline';
+  const isDuotone = opts.style === 'duotone';
+  const isSilhouette = opts.style === 'silhouette';
+  const stroke = isSilhouette ? 'none' : c.stroke;
+  const fill = isOutline ? 'none' : c.primary;
+  const thumbFill = isOutline ? 'none' : (isDuotone ? c.secondary : c.primary);
+  const creaseColor = isSilhouette ? '#FFFFFF' : c.stroke;
+  const creaseSw = isSilhouette ? Math.max(1, sw * 0.55) : Math.max(1.1, sw * 0.78);
+  const transformAttr = facingRight ? ' transform="translate(32, 0) scale(-1, 1)"' : '';
+
+  return `${badge}<g${transformAttr} stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
+    ${isOutline ? '' : `<path d="M10.5 8.8 C12.6 7.8 16.2 7.8 18.6 9.6 C19.8 10.2 21.2 10.9 22.8 11.4 L26.8 12.4 C28.2 12.8 28.6 14.4 28.6 17.4 C28.6 20.4 28.2 21.9 26.8 22.2 L23.2 22.8 C21.5 23.6 19.5 24.8 16.5 24.8 L8.4 24.8 C5.0 24.6 4.8 21.1 6.6 20.8 C4.2 20.4 4.2 17.1 6.4 16.8 C3.8 16.5 4.0 13.1 6.6 12.8 C4.4 12.2 4.8 8.8 7.2 8.8 Z" fill="${fill}" stroke="none" />`}
+    ${isDuotone ? `<path d="M18.6 9.6 C16.2 7.8 12.6 7.8 10.5 8.8 C9.0 9.6 8.8 12.4 10.6 13.6 C12.4 14.8 15.6 14.4 17.6 13.0 Z" fill="${thumbFill}" stroke="none" />` : ''}
+    <!-- Outer fist contour (stops cleanly where thumb arch begins so outline has zero crossing lines) -->
+    <path d="M10.5 8.8 L7.2 8.8 C4.8 8.8 4.4 12.2 6.6 12.8 C4.0 13.1 3.8 16.5 6.4 16.8 C4.2 17.1 4.2 20.4 6.6 20.8 C4.8 21.1 5.0 24.6 8.4 24.8 L16.5 24.8 C19.5 24.8 21.5 23.6 23.2 22.8 L26.8 22.2 C28.2 21.9 28.6 20.4 28.6 17.4 C28.6 14.4 28.2 12.8 26.8 12.4 L22.8 11.4 C21.2 10.9 19.8 10.2 18.6 9.6" fill="none" stroke="${stroke}" />
+    <!-- Thumb folded across upper-front knuckles -->
+    <path d="M18.6 9.6 C16.2 7.8 12.6 7.8 10.5 8.8 C9.0 9.6 8.8 12.4 10.6 13.6 C12.4 14.8 15.6 14.4 17.6 13.0" fill="none" stroke="${isSilhouette ? creaseColor : stroke}" stroke-width="${isSilhouette ? creaseSw : sw}" />
+    <!-- Curled finger & palm-heel creases -->
+    <path d="M6.6 12.8 C7.8 13.0 8.8 12.9 9.5 12.6 M6.4 16.8 C9.2 17.0 11.8 16.8 13.8 16.2 M6.6 20.8 C9.0 21.0 11.4 20.8 13.2 20.2 M17.2 13.3 C18.2 15.2 18.0 17.8 16.8 19.6" fill="none" stroke="${creaseColor}" stroke-width="${creaseSw}" />
+  </g>`;
+}
 
 export const handGesturesIcons: WimojiIconDef[] = [
   // 1. Sign of the Horns (U+1F918)
@@ -119,7 +145,7 @@ export const handGesturesIcons: WimojiIconDef[] = [
     },
   },
 
-  // 4. Left-Facing Fist (U+1F91B)
+  // 4. Left-Facing Fist (U+1F91B) & 5. Right-Facing Fist (U+1F91C)
   {
     id: 'left-facing-fist',
     char: '🤛',
@@ -127,25 +153,9 @@ export const handGesturesIcons: WimojiIconDef[] = [
     unicodeHex: 'U+1F91B',
     category: 'faces-hands',
     tags: ['left-facing fist', 'fist', 'punch', 'fist bump', 'left', 'power', 'hit', 'strike', 'strength', '🤛'],
-    renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#FBBF24', fillSecondary: '#F59E0B', stroke: '#78350F' });
-      const badge = getBadgeMarkup(opts);
-      const sw = opts.strokeWidth ?? 2;
-      const stroke = opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#78350F' : c.primary);
-      const fill = opts.style === 'outline' ? 'none' : c.primary;
-
-      return `${badge}<g stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="${fill}">
-        <!-- Four clenched knuckles facing left with wrist extending right -->
-        <path d="M28 12.5 H20 C16 10 12 10.5 8 11.5 C6.5 12.2 6.5 14.5 8 15.2 C6.2 15.8 5.8 18 7.5 19 C6 19.8 6 22 7.8 23 C6.5 24 7.5 26 10 26 H20 C23.5 26 25.5 25 28 23 Z" />
-        <!-- Thumb folded over the front/top knuckles -->
-        <path d="M16 10.8 C13.5 11.2 11.8 13 12 15 C12.2 17.2 14.2 18.5 16.5 18.5 C18.2 18.5 19.5 17.2 19.5 15.5 C19.5 13.2 18.2 11.2 16 10.8 Z" fill="${opts.style === 'duotone' ? c.secondary : fill}" />
-        <!-- Knuckle separation dividers -->
-        <path d="M8 15.2 L12 15.2 M7.5 19 L12.5 19 M7.8 23 L13 23" fill="none" stroke-width="${Math.max(1, sw * 0.75)}" />
-      </g>`;
-    },
+    renderContent: (opts) => renderSideFist(opts, false),
   },
 
-  // 5. Right-Facing Fist (U+1F91C)
   {
     id: 'right-facing-fist',
     char: '🤜',
@@ -153,22 +163,7 @@ export const handGesturesIcons: WimojiIconDef[] = [
     unicodeHex: 'U+1F91C',
     category: 'faces-hands',
     tags: ['right-facing fist', 'fist', 'punch', 'fist bump', 'right', 'power', 'hit', 'strike', 'strength', '🤜'],
-    renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#FBBF24', fillSecondary: '#F59E0B', stroke: '#78350F' });
-      const badge = getBadgeMarkup(opts);
-      const sw = opts.strokeWidth ?? 2;
-      const stroke = opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#78350F' : c.primary);
-      const fill = opts.style === 'outline' ? 'none' : c.primary;
-
-      return `${badge}<g transform="scale(-1, 1) translate(-32, 0)" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="${fill}">
-        <!-- Mirrored clenched knuckles facing right -->
-        <path d="M28 12.5 H20 C16 10 12 10.5 8 11.5 C6.5 12.2 6.5 14.5 8 15.2 C6.2 15.8 5.8 18 7.5 19 C6 19.8 6 22 7.8 23 C6.5 24 7.5 26 10 26 H20 C23.5 26 25.5 25 28 23 Z" />
-        <!-- Thumb folded over the front/top knuckles -->
-        <path d="M16 10.8 C13.5 11.2 11.8 13 12 15 C12.2 17.2 14.2 18.5 16.5 18.5 C18.2 18.5 19.5 17.2 19.5 15.5 C19.5 13.2 18.2 11.2 16 10.8 Z" fill="${opts.style === 'duotone' ? c.secondary : fill}" />
-        <!-- Knuckle separation dividers -->
-        <path d="M8 15.2 L12 15.2 M7.5 19 L12.5 19 M7.8 23 L13 23" fill="none" stroke-width="${Math.max(1, sw * 0.75)}" />
-      </g>`;
-    },
+    renderContent: (opts) => renderSideFist(opts, true),
   },
 
   // 6. Handshake (U+1F91D)
@@ -395,26 +390,37 @@ export const handGesturesIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, { fillPrimary: '#FBBF24', fillSecondary: '#F59E0B', stroke: '#78350F' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      const stroke = opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#78350F' : c.primary);
-      const fill = opts.style === 'outline' ? 'none' : c.primary;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+      const stroke = isSilhouette ? 'none' : c.stroke;
+      const handSw = Math.max(1.2, sw * 0.85);
+      const leftFill = isOutline ? 'none' : c.primary;
+      const rightFill = isOutline ? 'none' : (isDuotone ? c.secondary : c.primary);
+      const cutSw = Math.max(1, sw * 0.55);
 
-      return `${badge}<g stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Left cupped hand (tilted inward) -->
-        <g transform="translate(1.5, 5) rotate(7 16 23) scale(0.68)" fill="${fill}">
-          <path d="M11 15v-9a1.5 1.5 0 0 1 3 0v7" />
-          <path d="M14 13V4a1.5 1.5 0 0 1 3 0v9" />
-          <path d="M17 13V5a1.5 1.5 0 0 1 3 0v8" />
-          <path d="M20 13V8a1.5 1.5 0 0 1 3 0v9c0 6-3 9-7 9s-7-3-7-8v-3a1.5 1.5 0 0 1 3 0v3" />
-        </g>
-        <!-- Right cupped hand (mirrored, tilted inward) -->
-        <g transform="translate(30.5, 5) scale(-1, 1) rotate(7 16 23) scale(0.68)" fill="${opts.style === 'duotone' ? c.secondary : fill}">
-          <path d="M11 15v-9a1.5 1.5 0 0 1 3 0v7" />
-          <path d="M14 13V4a1.5 1.5 0 0 1 3 0v9" />
-          <path d="M17 13V5a1.5 1.5 0 0 1 3 0v8" />
-          <path d="M20 13V8a1.5 1.5 0 0 1 3 0v9c0 6-3 9-7 9s-7-3-7-8v-3a1.5 1.5 0 0 1 3 0v3" />
-        </g>
-        <!-- Prayer cupping center crease / aura line -->
-        <path d="M16 19.5 V25" fill="none" stroke="${opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#F59E0B' : c.primary)}" stroke-width="${Math.max(1, sw * 0.75)}" />
+      const handPaths = (fill: string) => `
+        ${isOutline ? '' : `<path d="M4.8 15.0 L6.0 14.5 H16.0 V25.0 C16.0 26.5 14.8 27.2 11.8 27.2 C7.2 27.2 4.6 24.4 4.6 20.4 Z" fill="${fill}" stroke="none" />`}
+        <path d="M4.8 15.1 V7.6 a1.4 1.4 0 0 1 2.8 0 V14.5" fill="${fill}" />
+        <path d="M7.6 14.5 V5.6 a1.4 1.4 0 0 1 2.8 0 V14.5" fill="${fill}" />
+        <path d="M10.4 14.5 V6.6 a1.4 1.4 0 0 1 2.8 0 V14.5" fill="${fill}" />
+        <path d="M13.2 14.5 V8.8 a1.4 1.4 0 0 1 2.8 0 V25.0 C16.0 26.5 14.8 27.2 11.8 27.2 C7.2 27.2 4.6 24.4 4.6 20.4 L2.2 16.0 A1.365 1.365 0 0 1 4.6 14.7 L6.4 17.8" fill="${fill}" />
+      `;
+
+      const silhouetteCuts = isSilhouette
+        ? `<g stroke="#FFFFFF" stroke-width="${cutSw}" stroke-linecap="round" fill="none">
+            <path d="M7.6 8.2 V14.5 M10.4 7.2 V14.5 M13.2 9.2 V14.5 M4.6 14.7 L6.4 17.8" />
+            <path d="M16 8.6 V25.0" />
+            <path d="M24.4 8.2 V14.5 M21.6 7.2 V14.5 M18.8 9.2 V14.5 M27.4 14.7 L25.6 17.8" />
+          </g>`
+        : '';
+
+      return `${badge}<g stroke="${stroke}" stroke-width="${handSw}" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Left cupped hand modeled on raised-hand (✋) -->
+        <g>${handPaths(leftFill)}</g>
+        <!-- Right cupped hand (mirrored cleanly along center seam x=16) -->
+        <g transform="translate(32, 0) scale(-1, 1)">${handPaths(rightFill)}</g>
+        ${silhouetteCuts}
       </g>`;
     },
   },

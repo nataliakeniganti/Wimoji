@@ -749,78 +749,141 @@ export const mapDraughtsTransitIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['headstone graveyard symbol', 'graveyard', 'cemetery', 'crescent moon', 'night', 'cross', 'headstone', 'tombstone', 'japanese map symbol', 'arib', '墓地', '⛼'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#0C4A6E', fillSecondary: '#064E3B', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#0F172A',
+        fillSecondary: '#15803D',
+        fillAccent: '#94A3B8',
+        stroke: '#0F172A',
+      });
       const badge = getBadgeMarkup(opts);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
 
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      const moonPath = 'M8.2 5.4 a2.6 2.6 0 1 0 3.0 3.2 A2.1 2.1 0 0 1 8.2 5.4 Z';
+      const hillPath = 'M3 18.6 Q16 15.8 29 18.6 V29 H3 Z';
+      const leftStonePath = 'M5.6 15.0 A3.1 2.2 0 0 1 11.8 15.0 V25.2 H5.6 Z';
+      const leftBasePath = 'M4.8 25.2 H12.6 V26.8 H4.8 Z';
+      const midStonePath = 'M14.0 16.4 A1.8 1.5 0 0 1 17.6 16.4 V22.4 H14.0 Z';
+      const rightBackPath = 'M18.6 11.8 A2.5 1.8 0 0 1 23.6 11.8 V19.5 H18.6 Z';
+      const rightFrontPath = 'M21.0 15.0 V13.6 H25.2 V15.0 H26.6 V25.2 H19.6 V15.0 Z';
+      const rightBasePath = 'M18.8 25.2 H27.4 V26.8 H18.8 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <defs>
+            <clipPath id="wimoji-graveyard-clip-outline">
+              <rect x="3" y="3" width="26" height="26" rx="5" />
+            </clipPath>
+            <mask id="wimoji-graveyard-horizon-mask" maskUnits="userSpaceOnUse" x="3" y="3" width="26" height="26">
+              <rect x="3" y="3" width="26" height="26" fill="#FFFFFF" />
+              <path d="${leftStonePath}" fill="#000000" />
+              <path d="${midStonePath}" fill="#000000" />
+              <path d="${rightFrontPath}" fill="#000000" />
+            </mask>
+            <mask id="wimoji-graveyard-backstone-mask" maskUnits="userSpaceOnUse" x="3" y="3" width="26" height="26">
+              <rect x="3" y="3" width="26" height="26" fill="#FFFFFF" />
+              <path d="${rightFrontPath}" fill="#000000" />
+            </mask>
+          </defs>
+          <g clip-path="url(#wimoji-graveyard-clip-outline)">
+            <path d="${moonPath}" stroke-width="${fine}" />
+            <circle cx="16.0" cy="6.6" r="0.5" fill="${c.stroke}" stroke="none" />
+            <circle cx="25.0" cy="8.2" r="0.5" fill="${c.stroke}" stroke="none" />
+            <g mask="url(#wimoji-graveyard-horizon-mask)">
+              <path d="M3 18.6 Q16 15.8 29 18.6" stroke-width="${fine}" />
+            </g>
+            <!-- Distant right stone -->
+            <g mask="url(#wimoji-graveyard-backstone-mask)">
+              <path d="${rightBackPath}" stroke-width="${fine}" />
+            </g>
+            <!-- Center distant stone -->
+            <path d="${midStonePath}" stroke-width="${fine}" />
+            <!-- Left stone + cross -->
+            <path d="M8.7 10.0 V13.0 M7.2 11.4 H10.2" stroke-width="${fine}" />
+            <path d="${leftStonePath}" />
+            <path d="${leftBasePath}" stroke-width="${fine}" />
+            <!-- Right foreground stepped stone -->
+            <path d="${rightFrontPath}" />
+            <path d="${rightBasePath}" stroke-width="${fine}" />
+            <path d="M21.4 17.5 H24.8 M21.8 19.6 H24.4" stroke-width="${fine}" />
+          </g>
           <rect x="3" y="3" width="26" height="26" rx="5" />
-          <path d="M8 5.5a3 3 0 1 0 3.2 3.5A2.4 2.4 0 0 1 8 5.5z" />
-          <line x1="3" y1="18" x2="29" y2="18" opacity="0.6" />
-          <!-- Left headstone with cross -->
-          <path d="M9 10.5v3.5M7.5 12h3" />
-          <rect x="5.5" y="14" width="6.5" height="11" rx="0.8" />
-          <rect x="7" y="16" width="3.5" height="7" rx="0.5" />
-          <!-- Center distant headstone -->
-          <rect x="14" y="16.5" width="3.5" height="5" rx="0.5" />
-          <!-- Right background headstone -->
-          <rect x="19" y="11" width="5.5" height="5.5" rx="0.5" />
-          <!-- Right foreground stepped headstone -->
-          <path d="M21.5 15v-1.5h4V15H27v10h-7V15z" />
-          <rect x="21.5" y="17" width="4" height="6.5" rx="0.5" />
         </g>`;
       }
 
-      if (opts.style === 'silhouette') {
+      if (isSilhouette) {
         return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="wimoji-graveyard-clip-silhouette">
+              <rect x="3" y="3" width="26" height="26" rx="5" />
+            </clipPath>
+          </defs>
           <rect x="3" y="3" width="26" height="26" rx="5" fill="${c.primary}" />
-          <!-- Moon -->
-          <path d="M8 5.5a3 3 0 1 0 3.2 3.5A2.4 2.4 0 0 1 8 5.5z" fill="#FFFFFF" />
-          <!-- Distant & foreground headstones -->
-          <rect x="19" y="11" width="5.5" height="5.5" rx="0.5" fill="#000000" opacity="0.35" />
-          <rect x="14" y="16" width="3.5" height="5.5" rx="0.5" fill="#000000" opacity="0.5" />
-          <rect x="5.5" y="14" width="6.5" height="11.5" rx="0.8" fill="#000000" opacity="0.7" />
-          <path d="M8.75 10.5h1v3.5h-1zM7.25 11.75h4v1h-4z" fill="#000000" opacity="0.7" />
-          <path d="M21.5 15v-1.5h4V15H27v10.5h-7V15z" fill="#000000" opacity="0.7" />
+          <g clip-path="url(#wimoji-graveyard-clip-silhouette)">
+            <path d="${moonPath}" fill="#FFFFFF" />
+            <circle cx="16.0" cy="6.6" r="0.55" fill="#FFFFFF" />
+            <circle cx="25.0" cy="8.2" r="0.55" fill="#FFFFFF" />
+            <path d="M3 18.6 Q16 15.8 29 18.6" fill="none" stroke="#FFFFFF" stroke-width="0.7" opacity="0.6" />
+            <path d="${rightBackPath}" fill="#FFFFFF" opacity="0.5" />
+            <path d="${midStonePath}" fill="#FFFFFF" opacity="0.7" />
+            <path d="M8.3 10.0 H9.1 V13.2 H8.3 Z M7.1 11.1 H10.3 V11.9 H7.1 Z" fill="#FFFFFF" />
+            <path d="${leftStonePath}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.6" />
+            <path d="${leftBasePath}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.5" />
+            <path d="${rightFrontPath}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.6" />
+            <path d="${rightBasePath}" fill="#FFFFFF" stroke="${c.primary}" stroke-width="0.5" />
+            <path d="M21.4 17.6 H24.8 M21.8 19.8 H24.4" stroke="${c.primary}" stroke-width="0.75" />
+          </g>
         </g>`;
       }
 
-      if (opts.style === 'duotone') {
-        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="26" height="26" rx="5" fill="${c.primary}" opacity="${c.duotoneOpacity}" />
-          <path d="M3 18h26v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="${c.primary}" />
-          <path d="M8 5.5a3 3 0 1 0 3.2 3.5A2.4 2.4 0 0 1 8 5.5z" fill="#FFFFFF" />
-          <rect x="19" y="11" width="5.5" height="5.5" rx="0.5" fill="${c.stroke}" opacity="0.4" />
-          <rect x="14" y="16" width="3.5" height="5.5" rx="0.5" fill="${c.stroke}" opacity="0.6" />
-          <rect x="5.5" y="14" width="6.5" height="11.5" rx="0.8" fill="${c.stroke}" />
-          <path d="M8.75 10.5h1v3.5h-1zM7.25 11.75h4v1h-4z" fill="${c.stroke}" />
-          <path d="M21.5 15v-1.5h4V15H27v10.5h-7V15z" fill="${c.stroke}" />
-          <rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="${c.stroke}" stroke-width="1.2" />
-        </g>`;
-      }
+      const skyTop = isDuotone ? c.primary : '#090E1F';
+      const skyBot = isDuotone ? c.accent : '#1E3A8A';
+      const hillFill = isDuotone ? c.secondary : '#14532D';
+      const hillStroke = isDuotone ? c.stroke : '#16A34A';
+      const moonFill = isDuotone ? c.secondary : '#FEF08A';
+      const stoneBack = isDuotone ? c.accent : '#64748B';
+      const stoneFront = isDuotone ? '#F8FAFC' : '#CBD5E1';
+      const stoneShade = isDuotone ? c.secondary : '#94A3B8';
+      const stoneStroke = isDuotone ? c.stroke : '#334155';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Sky & Ground Badge -->
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="#0C4A6E" />
-        <path d="M3 18h26v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#064E3B" />
-        <!-- Crescent Moon & Stars in Night Sky -->
-        <path d="M8 5.5a3 3 0 1 0 3.2 3.5A2.4 2.4 0 0 1 8 5.5z" fill="#F0FDFA" />
-        <circle cx="16" cy="6.5" r="0.4" fill="#F0FDFA" opacity="0.8" />
-        <circle cx="25" cy="8.5" r="0.4" fill="#F0FDFA" opacity="0.8" />
-        <!-- Distant tombstone right -->
-        <rect x="19" y="11" width="5.5" height="5.5" rx="0.5" fill="#064E3B" stroke="#022C22" stroke-width="0.8" />
-        <!-- Distant tombstone center -->
-        <rect x="14" y="16" width="3.5" height="5.5" rx="0.5" fill="#042F2E" stroke="#022C22" stroke-width="0.8" />
-        <!-- Left foreground tombstone with cross -->
-        <rect x="5.5" y="14" width="6.5" height="11.5" rx="0.8" fill="#134E4A" stroke="#042F2E" stroke-width="1" />
-        <rect x="7" y="16" width="3.5" height="7.5" rx="0.5" fill="#042F2E" />
-        <!-- Cross on top of left tombstone -->
-        <path d="M8.75 10.5h1v3.5h-1zM7.25 11.75h4v1h-4z" fill="#134E4A" stroke="#042F2E" stroke-width="0.8" />
-        <!-- Right foreground stepped tombstone -->
-        <path d="M21.5 15v-1.5h4V15H27v10.5h-7V15z" fill="#134E4A" stroke="#042F2E" stroke-width="1" />
-        <rect x="21.5" y="17" width="4" height="6.5" rx="0.5" fill="#042F2E" />
-        <!-- Tile Border -->
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="none" stroke="${c.stroke}" stroke-width="1.2" />
+        <defs>
+          <clipPath id="wimoji-graveyard-clip-${opts.style}">
+            <rect x="3" y="3" width="26" height="26" rx="5" />
+          </clipPath>
+          <linearGradient id="wimoji-graveyard-sky-${opts.style}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${skyTop}" />
+            <stop offset="100%" stop-color="${skyBot}" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#wimoji-graveyard-clip-${opts.style})">
+          <!-- Night Sky & Grassy Hill -->
+          <rect x="3" y="3" width="26" height="26" fill="url(#wimoji-graveyard-sky-${opts.style})" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+          <path d="${moonPath}" fill="${moonFill}" />
+          <circle cx="16.0" cy="6.6" r="0.5" fill="${moonFill}" opacity="0.85" />
+          <circle cx="25.0" cy="8.2" r="0.5" fill="#FFFFFF" opacity="0.75" />
+          <path d="${hillPath}" fill="${hillFill}" fill-opacity="${isDuotone ? '0.65' : '1'}" />
+          <path d="M3 18.6 Q16 15.8 29 18.6" fill="none" stroke="${hillStroke}" stroke-width="0.65" opacity="0.55" />
+
+          <!-- Distant Stones -->
+          <path d="${rightBackPath}" fill="${stoneBack}" stroke="${stoneStroke}" stroke-width="0.65" />
+          <path d="${midStonePath}" fill="${stoneShade}" stroke="${stoneStroke}" stroke-width="0.65" />
+
+          <!-- Left Foreground Stone & Cross -->
+          <path d="M8.3 10.0 H9.1 V13.2 H8.3 Z M7.1 11.1 H10.3 V11.9 H7.1 Z" fill="${stoneShade}" stroke="${stoneStroke}" stroke-width="0.5" />
+          <path d="${leftStonePath}" fill="${stoneFront}" stroke="${stoneStroke}" stroke-width="0.8" />
+          <rect x="6.9" y="16.2" width="3.6" height="7.4" rx="0.4" fill="${stoneShade}" opacity="0.55" />
+          <path d="${leftBasePath}" fill="${stoneShade}" stroke="${stoneStroke}" stroke-width="0.7" />
+
+          <!-- Right Foreground Stepped Stone -->
+          <path d="${rightFrontPath}" fill="${stoneFront}" stroke="${stoneStroke}" stroke-width="0.8" />
+          <rect x="21.0" y="16.6" width="4.2" height="7.2" rx="0.4" fill="${stoneShade}" opacity="0.45" />
+          <path d="M21.8 18.2 H24.4 M22.0 20.1 H24.2" stroke="${stoneStroke}" stroke-width="0.65" opacity="0.7" />
+          <path d="${rightBasePath}" fill="${stoneShade}" stroke="${stoneStroke}" stroke-width="0.7" />
+        </g>
       </g>`;
     },
   },

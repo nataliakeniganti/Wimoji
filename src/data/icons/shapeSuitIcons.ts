@@ -105,10 +105,12 @@ export const shapeSuitIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['square', 'white', 'small', 'hollow', 'bullet', 'geometric', 'shape'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#64748B' });
+      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#94A3B8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<rect x="12" y="12" width="8" height="8" rx="1.5" stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.3}" fill="none" />`;
+      if (opts.style === 'outline') {
+        return `${badge}<rect x="12" y="12" width="8" height="8" rx="1.5" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
+      }
+      return `${badge}<rect x="12" y="12" width="8" height="8" rx="2" fill="${c.primary}" stroke="#94A3B8" stroke-width="1.2" />`;
     },
   },
   {
@@ -121,10 +123,13 @@ export const shapeSuitIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<path d="M10 7l15 9-15 9V7z" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
-      }
-      return `${badge}<path d="M10 7l15 9-15 9V7z" fill="${c.primary}" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M11.5 9l12 7-12 7V9z" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+      </g>`;
     },
   },
   {
@@ -137,10 +142,13 @@ export const shapeSuitIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<path d="M22 7l-15 9 15 9V7z" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
-      }
-      return `${badge}<path d="M22 7l-15 9 15 9V7z" fill="${c.primary}" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M20.5 9l-12 7 12 7V9z" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? sw : 0}" />
+      </g>`;
     },
   },
   {
@@ -151,10 +159,12 @@ export const shapeSuitIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['square', 'medium', 'white', 'hollow', 'geometric', 'outline'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#64748B' });
+      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#94A3B8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<rect x="8" y="8" width="16" height="16" rx="2.5" stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.3}" fill="none" />`;
+      if (opts.style === 'outline') {
+        return `${badge}<rect x="8" y="8" width="16" height="16" rx="2.5" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
+      }
+      return `${badge}<rect x="8" y="8" width="16" height="16" rx="3" fill="${c.primary}" stroke="#94A3B8" stroke-width="1.2" />`;
     },
   },
   {
@@ -181,10 +191,12 @@ export const shapeSuitIcons: WimojiIconDef[] = [
     category: 'shapes-suits',
     tags: ['square', 'medium small', 'white', 'hollow', 'shape', 'box'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#64748B' });
+      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#94A3B8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<rect x="10" y="10" width="12" height="12" rx="2" stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.3}" fill="none" />`;
+      if (opts.style === 'outline') {
+        return `${badge}<rect x="10" y="10" width="12" height="12" rx="2" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
+      }
+      return `${badge}<rect x="10" y="10" width="12" height="12" rx="2.5" fill="${c.primary}" stroke="#94A3B8" stroke-width="1.2" />`;
     },
   },
   {
@@ -213,8 +225,10 @@ export const shapeSuitIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#F8FAFC', stroke: '#94A3B8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<circle cx="16" cy="16" r="10" stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.5}" fill="${opts.style === 'color' ? '#F8FAFC' : 'none'}" />`;
+      if (opts.style === 'outline') {
+        return `${badge}<circle cx="16" cy="16" r="10" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
+      }
+      return `${badge}<circle cx="16" cy="16" r="10.5" fill="${c.primary}" stroke="#94A3B8" stroke-width="1.2" />`;
     },
   },
   {

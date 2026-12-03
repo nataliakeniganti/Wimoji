@@ -79,8 +79,8 @@ function getGlyphPath(
   );
 }
 
-function formatNumber(value: number): string {
-  return `${Number(value.toFixed(3))}`;
+function formatNumber(value: number, decimals = 3): string {
+  return `${Number(value.toFixed(decimals))}`;
 }
 
 function convertTextElement(attributesText: string, rawText: string): string {
@@ -120,7 +120,7 @@ function convertTextElement(attributesText: string, rawText: string): string {
   });
   const fill = escapeXmlAttribute(attributes.get('fill') ?? '#000000');
 
-  return `<g fill="${fill}" stroke="none" transform="translate(${formatNumber(startX)} ${formatNumber(baseline)}) scale(${formatNumber(scale)} ${formatNumber(-scale)})">${paths.join('')}</g>`;
+  return `<g fill="${fill}" stroke="none" transform="translate(${formatNumber(startX)} ${formatNumber(baseline)}) scale(${formatNumber(scale, 6)} ${formatNumber(-scale, 6)})">${paths.join('')}</g>`;
 }
 
 export function convertSvgTextToPaths(svg: string): string {

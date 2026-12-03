@@ -10,14 +10,19 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['peace', 'harmony', 'hippie', 'love', 'anti-war', 'tranquility'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', stroke: '#6D28D9' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : (opts.style === 'color' ? '#FFFFFF' : c.primary);
-      const bg = opts.style === 'color' ? `<circle cx="16" cy="16" r="12" fill="${c.primary}" />` : `<circle cx="16" cy="16" r="12" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
-      return `${badge}${bg}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.5}" stroke-linecap="round" fill="none">
-        <path d="M16 4v24" />
-        <path d="M16 16l-8.5 8.5M16 16l8.5 8.5" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="16" cy="16" r="8" />
+          <path d="M16 8v16" />
+          <path d="M16 16l-5.6 5.6M16 16l5.6 5.6" />
+        </g>
       </g>`;
     },
   },
@@ -29,21 +34,27 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['yin yang', 'taoism', 'balance', 'zen', 'harmony', 'philosophy', 'dualism'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#1E293B', fillSecondary: '#F8FAFC', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#FFFFFF', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" fill="none">
-          <circle cx="16" cy="16" r="12" />
-          <path d="M16 4a6 6 0 0 1 0 12 6 6 0 0 0 0 12" />
-          <circle cx="16" cy="10" r="1.5" fill="${c.stroke}" />
-          <circle cx="16" cy="22" r="1.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const d = opts.style === 'duotone';
+      const light = d ? c.secondary : '#FFFFFF';
+      if (o) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="6" />
+          <circle cx="16" cy="16" r="8" />
+          <path d="M16 8a4 4 0 0 1 0 8 4 4 0 0 0 0 8" />
+          <circle cx="16" cy="12" r="1.1" fill="${c.stroke}" />
+          <circle cx="16" cy="20" r="1.1" />
         </g>`;
       }
-      return `${badge}<g>
-        <circle cx="16" cy="16" r="12.5" fill="${c.secondary}" stroke="${c.primary}" stroke-width="1" />
-        <path d="M16 3.5a12.5 12.5 0 0 1 0 25 6.25 6.25 0 0 1 0-12.5 6.25 6.25 0 0 0 0-12.5z" fill="${c.primary}" />
-        <circle cx="16" cy="9.75" r="2" fill="${c.secondary}" />
-        <circle cx="16" cy="22.25" r="2" fill="${c.primary}" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
+        <circle cx="16" cy="16" r="8.2" fill="${c.primary}" stroke="${light}" stroke-width="1.2" />
+        <path d="M16 7.8a8.2 8.2 0 0 0 0 16.4 4.1 4.1 0 0 1 0-8.2 4.1 4.1 0 0 0 0-8.2z" fill="${light}" />
+        <circle cx="16" cy="11.9" r="1.4" fill="${light}" />
+        <circle cx="16" cy="20.1" r="1.4" fill="${c.primary}" />
       </g>`;
     },
   },
@@ -55,14 +66,19 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['dharma', 'wheel', 'buddhism', 'spiritual', 'enlightenment', 'noble path'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" fill="none">
-        <circle cx="16" cy="16" r="11.5" />
-        <circle cx="16" cy="16" r="3.5" fill="${opts.style === 'color' ? c.primary : 'none'}" />
-        <path d="M16 4.5v8M16 19.5v8M4.5 16h8M19.5 16h8" />
-        <path d="M8 8l5.5 5.5M18.5 18.5L24 24M8 24l5.5-5.5M18.5 13.5L24 8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.4, sw * 0.8) : 1.7}" fill="none">
+          <circle cx="16" cy="16" r="7" />
+          <circle cx="16" cy="16" r="2.2" />
+          <path d="M16 7.2v6.6M16 18.2v6.6M7.2 16h6.6M18.2 16h6.6" />
+          <path d="M9.8 9.8l4.6 4.6M17.6 17.6l4.6 4.6M9.8 22.2l4.6-4.6M17.6 14.4l4.6-4.6" />
+        </g>
       </g>`;
     },
   },
@@ -74,14 +90,19 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['orthodox', 'cross', 'christian', 'church', 'faith', 'religion'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.6}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M16 4v24" />
-        <path d="M12 8h8" />
-        <path d="M9 14h14" />
-        <path d="M12 20l8 3" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw + 0.2 : 2.2}" fill="none">
+          <path d="M16 7.5v17" />
+          <path d="M13 10.5h6" />
+          <path d="M10.5 14h11" />
+          <path d="M13 19.5l6 2.2" />
+        </g>
       </g>`;
     },
   },
@@ -93,19 +114,19 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['crescent', 'star', 'islam', 'muslim', 'moon', 'faith', 'religion'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const crescent = 'M22 7.5A11 11 0 1 0 22 24.5A9 9 0 1 1 22 7.5z';
-      const star = 'M24 13l1 2.5 2.5.5-2 1.5.5 2.5-2-1.5-2 1.5.5-2.5-2-1.5 2.5-.5z';
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      const crescent = 'M19.5 9.5A7.2 7.2 0 1 0 19.5 22.5A5.8 5.8 0 1 1 19.5 9.5z';
+      const star = 'M21 13.5l.8 1.8 1.9.3-1.4 1.3.3 1.9-1.6-1-1.6 1 .3-1.9-1.4-1.3 1.9-.3z';
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1.4, sw * 0.8) : 0}">
           <path d="${crescent}" />
           <path d="${star}" />
-        </g>`;
-      }
-      return `${badge}<g fill="${c.primary}">
-        <path d="${crescent}" />
-        <path d="${star}" />
+        </g>
       </g>`;
     },
   },
@@ -115,18 +136,63 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     name: 'Fleur-de-lis',
     unicodeHex: 'U+269C',
     category: 'symbols',
-    tags: ['fleur-de-lis', 'scout', 'lily', 'royal', 'french', 'heraldry', 'emblem'],
+    tags: ['fleur-de-lis', 'scout', 'lily', 'royal', 'french', 'heraldry', 'emblem', '⚜'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#F59E0B',
+        fillSecondary: '#FDE047',
+        stroke: '#B45309',
+      });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M16 4c-2 4-2 9 0 12 2-3 2-8 0-12z" fill="${opts.style === 'color' ? c.primary : 'none'}" />
-        <path d="M16 16c-3-2-8-3-8 2 0 4 5 5 7 2" />
-        <path d="M16 16c3-2 8-3 8 2 0 4-5 5-7 2" />
-        <path d="M10 20h12" />
-        <path d="M16 20v6" />
-        <path d="M13 26c1.5 1 4.5 1 6 0" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Symmetric heraldic Fleur-de-lis components
+      const centerPetal = 'M16.0 3.4 C13.2 8.2 12.7 13.6 14.3 18.6 H17.7 C19.3 13.6 18.8 8.2 16.0 3.4 Z';
+      const leftPetal = 'M14.3 18.6 C13.2 14.8 10.6 12.4 7.6 12.8 C5.0 13.2 4.6 16.4 6.6 17.6 C7.8 18.4 9.0 17.6 8.6 16.2 C8.2 15.0 9.6 14.6 10.8 16.0 C11.8 17.2 12.2 18.0 12.6 18.6 Z';
+      const rightPetal = 'M17.7 18.6 C18.8 14.8 21.4 12.4 24.4 12.8 C27.0 13.2 27.4 16.4 25.4 17.6 C24.2 18.4 23.0 17.6 23.4 16.2 C23.8 15.0 22.4 14.6 21.2 16.0 C20.2 17.2 19.8 18.0 19.4 18.6 Z';
+      const lowerBase = 'M14.2 20.8 C13.8 23.4 12.2 25.0 10.4 25.4 C12.4 26.8 14.8 26.6 16.0 28.6 C17.2 26.6 19.6 26.8 21.6 25.4 C19.8 25.0 18.2 23.4 17.8 20.8 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${centerPetal}" />
+          <path d="${leftPetal}" />
+          <path d="${rightPetal}" />
+          <rect x="10.0" y="18.4" width="12.0" height="2.4" rx="1.0" />
+          <path d="${lowerBase}" />
+          <line x1="16.0" y1="7.4" x2="16.0" y2="16.2" stroke-width="${fine}" />
+        </g>`;
+      }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${centerPetal}" fill="${c.primary}" />
+          <path d="${leftPetal}" fill="${c.primary}" />
+          <path d="${rightPetal}" fill="${c.primary}" />
+          <path d="${lowerBase}" fill="${c.primary}" />
+          <rect x="10.0" y="18.4" width="12.0" height="2.4" rx="1.0" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
+          <line x1="16.0" y1="7.6" x2="16.0" y2="16.2" stroke="#FFFFFF" stroke-width="0.9" />
+        </g>`;
+      }
+
+      const mainGold = c.primary;
+      const highlightGold = isDuotone ? c.secondary : c.secondary;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Symmetrical Heraldic Petals & Lower Base -->
+        <path d="${leftPetal}" fill="${mainGold}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="${rightPetal}" fill="${mainGold}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="${lowerBase}" fill="${mainGold}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <path d="${centerPetal}" fill="${mainGold}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="0.95" />
+
+        <!-- Center Spear Ridge Highlight -->
+        <path d="M16.0 5.6 L14.8 14.0 L16.0 17.6 Z" fill="${highlightGold}" opacity="0.65" />
+
+        <!-- Cinching Heraldic Tie Bar -->
+        <rect x="10.0" y="18.4" width="12.0" height="2.4" rx="1.1" fill="${highlightGold}" stroke="${c.stroke}" stroke-width="0.9" />
       </g>`;
     },
   },
@@ -176,14 +242,19 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['atom', 'science', 'physics', 'nuclear', 'quantum', 'chemistry', 'react'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#38BDF8', stroke: '#0284C7' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth}" fill="none">
-        <circle cx="16" cy="16" r="2.5" fill="${stroke}" />
-        <ellipse cx="16" cy="16" rx="12" ry="4.5" />
-        <ellipse cx="16" cy="16" rx="12" ry="4.5" transform="rotate(60 16 16)" />
-        <ellipse cx="16" cy="16" rx="12" ry="4.5" transform="rotate(120 16 16)" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.3, sw * 0.75) : 1.6}" fill="none">
+          <circle cx="16" cy="16" r="1.8" fill="${ink}" stroke="none" />
+          <ellipse cx="16" cy="16" rx="9" ry="3.3" />
+          <ellipse cx="16" cy="16" rx="9" ry="3.3" transform="rotate(60 16 16)" />
+          <ellipse cx="16" cy="16" rx="9" ry="3.3" transform="rotate(120 16 16)" />
+        </g>
       </g>`;
     },
   },
@@ -197,10 +268,15 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#EC4899', stroke: '#DB2777' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.6}" stroke-linecap="round" fill="none">
-        <circle cx="16" cy="12" r="7" />
-        <path d="M16 19v9M12 24h8" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw + 0.2 : 2.3}" fill="none">
+          <circle cx="16" cy="13" r="5" />
+          <path d="M16 18v6.5M13 21.8h6" />
+        </g>
       </g>`;
     },
   },
@@ -214,11 +290,16 @@ export const symbolFaithIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.6}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="13" cy="19" r="7" />
-        <path d="M18 14L26 6" />
-        <path d="M19 6h7v7" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw + 0.2 : 2.3}" fill="none">
+          <circle cx="13.5" cy="18.5" r="4.8" />
+          <path d="M17 15l5.5-5.5" />
+          <path d="M17.5 9.5h5v5" />
+        </g>
       </g>`;
     },
   },

@@ -552,21 +552,75 @@ export const toolIcons: WimojiIconDef[] = [
     name: 'Fuel Pump',
     unicodeHex: 'U+26FD',
     category: 'tools',
-    tags: ['fuel pump', 'gas', 'petrol', 'station', 'energy', 'refuel', 'car'],
+    tags: ['fuel pump', 'gas', 'petrol', 'station', 'energy', 'refuel', 'car', '⛽'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#3B82F6', stroke: '#B91C1C' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#EF4444',
+        fillSecondary: '#334155',
+        fillAccent: '#E0F2FE',
+        stroke: '#B91C1C',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="${opts.strokeLinecap}" stroke-linejoin="${opts.strokeLinejoin}" fill="none">
-          <rect x="5" y="7" width="14" height="20" rx="3" />
-          <rect x="8" y="10" width="8" height="6" rx="1" />
-          <path d="M19 12h2a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2h-1v-4" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const pumpBody = 'M6.2 7.2 C6.2 5.4 7.4 4.4 9.2 4.4 H15.8 C17.6 4.4 18.8 5.4 18.8 7.2 V25.2 H6.2 Z';
+      const hosePath = 'M18.8 11.4 H20.8 C22.5 11.4 23.6 12.6 23.6 14.4 V22.2 C23.6 23.8 24.8 24.6 26.0 24.4 C27.2 24.2 27.8 23.0 27.8 21.4 V11.2';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Main Pump Housing & Base Plinth -->
+          <path d="${pumpBody}" />
+          <rect x="4.5" y="25.2" width="16.0" height="2.6" rx="0.8" />
+          <!-- Meter Screen -->
+          <rect x="8.4" y="7.4" width="8.2" height="5.6" rx="0.9" stroke-width="${fine}" />
+          <line x1="10.0" y1="10.2" x2="15.0" y2="10.2" stroke-width="${fine}" />
+          <!-- Fuel Drop Emblem -->
+          <path d="M12.5 16.0 C12.5 16.0 10.4 18.4 10.4 19.8 A2.1 2.1 0 0 0 14.6 19.8 C14.6 18.4 12.5 16.0 12.5 16.0 Z" stroke-width="${fine}" />
+          <!-- Hose & Dispensing Nozzle -->
+          <path d="${hosePath}" />
+          <path d="M27.8 11.2 L25.0 7.8 M27.8 11.2 L28.4 9.2" stroke-width="${fine}" />
         </g>`;
       }
-      return `${badge}<g>
-        <rect x="5" y="7" width="14" height="20" rx="3.5" fill="${c.primary}" />
-        <rect x="8" y="10" width="8" height="6" rx="1" fill="#FFFFFF" />
-        <path d="M19 12h2a3 3 0 0 1 3 3v7a2 2 0 0 1-2 2h-1v-4" stroke="${c.secondary}" stroke-width="${opts.strokeWidth + 0.5}" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <path d="${pumpBody}" fill="${c.primary}" />
+          <rect x="4.5" y="25.2" width="16.0" height="2.6" rx="0.8" fill="${c.primary}" />
+          <rect x="8.4" y="7.4" width="8.2" height="5.6" rx="0.9" fill="#FFFFFF" />
+          <path d="M12.5 16.0 C12.5 16.0 10.4 18.4 10.4 19.8 A2.1 2.1 0 0 0 14.6 19.8 C14.6 18.4 12.5 16.0 12.5 16.0 Z" fill="#FFFFFF" />
+          <path d="${hosePath}" stroke="${c.primary}" stroke-width="2.0" fill="none" />
+          <path d="M28.2 11.6 L24.6 7.4" stroke="${c.primary}" stroke-width="2.4" />
+        </g>`;
+      }
+
+      const bodyCol = c.primary;
+      const darkTrim = isDuotone ? c.stroke : c.secondary;
+      const screenCol = isDuotone ? c.secondary : c.accent;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Flexible Fuel Hose & Nozzle -->
+        <path d="${hosePath}" stroke="${darkTrim}" stroke-width="2.1" fill="none" />
+        <path d="M27.8 12.0 L27.8 9.2 L24.6 6.8" stroke="#64748B" stroke-width="2.2" fill="none" />
+        <rect x="26.2" y="9.8" width="2.8" height="3.4" rx="0.7" fill="${darkTrim}" />
+
+        <!-- Pump Housing -->
+        <path d="${pumpBody}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="1.0" />
+        <path d="M16.8 5.2 C17.8 5.6 18.2 6.4 18.2 7.4 V24.6" fill="none" stroke="${c.stroke}" stroke-width="0.9" opacity="0.3" />
+
+        <!-- Meter Display Window -->
+        <rect x="8.2" y="7.2" width="8.6" height="5.8" rx="1.0" fill="${screenCol}" stroke="${darkTrim}" stroke-width="0.85" />
+        <line x1="9.8" y1="9.2" x2="15.2" y2="9.2" stroke="${darkTrim}" stroke-width="0.85" />
+        <line x1="9.8" y1="11.2" x2="13.4" y2="11.2" stroke="${darkTrim}" stroke-width="0.75" opacity="0.6" />
+
+        <!-- Lower White Emblem Panel -->
+        <path d="M12.5 16.0 C12.5 16.0 10.3 18.5 10.3 20.0 A2.2 2.2 0 0 0 14.7 20.0 C14.7 18.5 12.5 16.0 12.5 16.0 Z" fill="#FFFFFF" opacity="0.92" />
+
+        <!-- Heavy Base Plinth -->
+        <rect x="4.5" y="25.0" width="16.0" height="2.8" rx="0.8" fill="${darkTrim}" stroke="#0F172A" stroke-width="0.7" />
       </g>`;
     },
   },
@@ -661,21 +715,61 @@ export const toolIcons: WimojiIconDef[] = [
     category: 'tools',
     tags: ['old key', 'key', 'antique', 'vintage', 'lock', 'unlock', 'brass', 'skeleton key', 'secret', '🗝'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', fillSecondary: '#D97706', stroke: '#78350F' });
+      const c = resolveColors(opts, { fillPrimary: '#B45309', fillSecondary: '#D97706', fillAccent: '#F59E0B', stroke: '#451A03' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="10" cy="10" r="6" />
-          <circle cx="10" cy="10" r="2.5" />
-          <line x1="14.5" y1="14.5" x2="26" y2="26" />
-          <path d="M23 23l3-3M26 26l2-2" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      // Ornate horizontal skeleton key: trefoil clover bow on left, collar ribs, barrel shaft, notched warded bit
+      const trefoilOuter =
+        'M11.8 14.4 C12.4 10.6 9.8 7.8 6.8 8.4 C4.6 8.8 3.6 10.8 4.4 12.6 C2.2 13.6 2.2 18.4 4.4 19.4 C3.6 21.2 4.6 23.2 6.8 23.6 C9.8 24.2 12.4 21.4 11.8 17.6 Z';
+      const trefoilHoles =
+        'M8.6 11.6 A1.6 1.6 0 1 0 5.4 11.6 A1.6 1.6 0 1 0 8.6 11.6 Z ' +
+        'M8.6 20.4 A1.6 1.6 0 1 0 5.4 20.4 A1.6 1.6 0 1 0 8.6 20.4 Z ' +
+        'M6.2 16.0 A1.4 1.4 0 1 0 3.4 16.0 A1.4 1.4 0 1 0 6.2 16.0 Z';
+      const wardBit = 'M20.2 17.2 H26.2 V22.8 H24.2 V19.6 H22.2 V22.8 H20.2 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${trefoilOuter}" />
+          <circle cx="7.0" cy="11.6" r="1.5" stroke-width="${Math.max(1, sw * 0.75)}" />
+          <circle cx="7.0" cy="20.4" r="1.5" stroke-width="${Math.max(1, sw * 0.75)}" />
+          <circle cx="4.8" cy="16.0" r="1.3" stroke-width="${Math.max(1, sw * 0.75)}" />
+          <!-- Shaft Collar & Cylindrical Barrel -->
+          <line x1="13.5" y1="13.2" x2="13.5" y2="18.8" />
+          <path d="M11.8 14.8 H27.2 A1.4 1.4 0 0 1 27.2 17.2 H11.8" />
+          <!-- Warded Skeleton Bit -->
+          <path d="${wardBit}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}" fill-rule="evenodd">
+          <path d="${trefoilOuter} ${trefoilHoles}" />
+          <rect x="12.2" y="13.2" width="2.2" height="5.6" rx="1.1" />
+          <path d="M11.5 14.6 H27.4 A1.4 1.4 0 0 1 27.4 17.4 H11.5 Z" />
+          <path d="${wardBit}" />
+        </g>`;
+      }
+
+      const bronzeMain = c.primary;
+      const bronzeLight = isDuotone ? c.secondary : '#D97706';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="10" cy="10" r="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
-        <circle cx="10" cy="10" r="2.5" fill="#0A0A0A" stroke="${c.stroke}" stroke-width="1" />
-        <line x1="14.2" y1="14.2" x2="25.5" y2="25.5" stroke="${c.primary}" stroke-width="3" />
-        <path d="M22 22l3.5-3.5M25 25l2.5-2.5" stroke="${c.primary}" stroke-width="2.5" />
+        <!-- Ornate Warded Skeleton Bit -->
+        <path d="${wardBit}" fill="${bronzeLight}" stroke="${c.stroke}" stroke-width="1.1" />
+        <!-- Cylindrical Barrel Shaft & Tip Knob -->
+        <path d="M11.5 14.6 H27.4 A1.4 1.4 0 0 1 27.4 17.4 H11.5 Z" fill="${bronzeMain}" stroke="${c.stroke}" stroke-width="1.1" />
+        <circle cx="27.8" cy="16.0" r="1.7" fill="${bronzeLight}" stroke="${c.stroke}" stroke-width="1.0" />
+        <!-- Decorative Shaft Collar Rings -->
+        <rect x="12.0" y="13.0" width="1.9" height="6.0" rx="0.9" fill="${bronzeLight}" stroke="${c.stroke}" stroke-width="1.0" />
+        <rect x="14.4" y="13.8" width="1.4" height="4.4" rx="0.7" fill="${bronzeLight}" stroke="${c.stroke}" stroke-width="0.9" />
+        <!-- Ornate Trefoil Clover Bow with Transparent Filigree Holes -->
+        <path d="${trefoilOuter} ${trefoilHoles}" fill="${bronzeMain}" fill-rule="evenodd" stroke="${c.stroke}" stroke-width="1.1" />
+        <!-- Subtle Aged Brass Highlight Along Shaft -->
+        <line x1="16.5" y1="15.5" x2="26.0" y2="15.5" stroke="${isDuotone ? c.secondary : '#FCD34D'}" stroke-width="0.85" opacity="0.65" />
       </g>`;
     },
   },

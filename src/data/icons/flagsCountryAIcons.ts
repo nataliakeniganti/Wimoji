@@ -72,6 +72,36 @@ export function starNPoints(cx: number, cy: number, n: number, outerR: number, i
   return pts.join(' ');
 }
 
+export function crescentPath(
+  cx: number,
+  cy: number,
+  rOuter: number,
+  rInner: number,
+  offset: number,
+  angleDeg = 0
+): string {
+  const r1 = rOuter;
+  const dx = Math.max(0.05, Math.abs(offset));
+  const r2 = Math.min(Math.max(rInner, Math.abs(r1 - dx) + 0.05), r1 + dx - 0.05);
+  const xLocal = (r1 * r1 - r2 * r2 + dx * dx) / (2 * dx);
+  const yLocal = Math.sqrt(Math.max(0.0001, r1 * r1 - xLocal * xLocal));
+
+  const rad = (angleDeg * Math.PI) / 180;
+  const cosA = Math.cos(rad);
+  const sinA = Math.sin(rad);
+  const rot = (x: number, y: number): [string, string] => [
+    (cx + x * cosA - y * sinA).toFixed(3),
+    (cy + x * sinA + y * cosA).toFixed(3),
+  ];
+
+  const [x1, y1] = rot(xLocal, -yLocal);
+  const [x2, y2] = rot(xLocal, yLocal);
+  const la1 = xLocal >= 0 ? 1 : 0;
+  const la2 = xLocal >= dx ? 1 : 0;
+
+  return `M${x1} ${y1} A${r1.toFixed(3)} ${r1.toFixed(3)} 0 ${la1} 0 ${x2} ${y2} A${r2.toFixed(3)} ${r2.toFixed(3)} 0 ${la2} 1 ${x1} ${y1} Z`;
+}
+
 export function renderHorizontalTriband(
   opts: WimojiStyleOptions,
   clipId: string,
@@ -302,7 +332,8 @@ export const flagsCountryAIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} />
           <line x1="${x1.toFixed(2)}" y1="${FLAG_Y}" x2="${x1.toFixed(2)}" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(1, sw * 0.55)}" />
           <line x1="${x2.toFixed(2)}" y1="${FLAG_Y}" x2="${x2.toFixed(2)}" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(1, sw * 0.55)}" />
-          <circle cx="16" cy="16" r="2.8" stroke-width="${Math.max(0.9, sw * 0.5)}" />
+          <circle cx="16" cy="16" r="2.9" stroke-width="${Math.max(0.85, sw * 0.45)}" />
+          <path d="M14.7 17.0 V15.5 C14.7 14.6 17.3 14.6 17.3 15.5 V17.0 Z M14.4 13.9 H17.6 M14.6 18.4 H17.4" stroke-width="${Math.max(0.7, sw * 0.35)}" />
         </g>`;
       }
 
@@ -311,8 +342,9 @@ export const flagsCountryAIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <line x1="${x1.toFixed(2)}" y1="${FLAG_Y + 0.6}" x2="${x1.toFixed(2)}" y2="${FLAG_Y + FLAG_H - 0.6}" stroke="#FFFFFF" stroke-width="1.0" />
           <line x1="${x2.toFixed(2)}" y1="${FLAG_Y + 0.6}" x2="${x2.toFixed(2)}" y2="${FLAG_Y + FLAG_H - 0.6}" stroke="#FFFFFF" stroke-width="1.0" />
-          <circle cx="16" cy="16" r="2.7" fill="none" stroke="#FFFFFF" stroke-width="1.1" />
-          <path d="M14.7 16.8 V15.4 C14.7 14.7 17.3 14.7 17.3 15.4 V16.8 Z" fill="#FFFFFF" />
+          <circle cx="16" cy="16" r="2.8" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-dasharray="11.5 4.5" stroke-dashoffset="-2" />
+          <path d="M14.7 17.0 V15.4 C14.7 14.6 17.3 14.6 17.3 15.4 V17.0 Z" fill="#FFFFFF" />
+          <path d="M14.3 13.7 H17.7 M14.5 18.5 H17.5" stroke="#FFFFFF" stroke-width="0.7" />
         </g>`;
       }
 
@@ -321,10 +353,12 @@ export const flagsCountryAIcons: WimojiIconDef[] = [
         <rect x="${FLAG_X}" y="${FLAG_Y}" width="9.6" height="${FLAG_H}" fill="${d ? c.stroke : '#111827'}" />
         <rect x="${x1.toFixed(2)}" y="${FLAG_Y}" width="9.6" height="${FLAG_H}" fill="${d ? c.primary : '#BF0000'}" />
         <rect x="${x2.toFixed(2)}" y="${FLAG_Y}" width="9.6" height="${FLAG_H}" fill="${d ? c.secondary : '#007A36'}" />
-        <!-- National Emblem -->
-        <circle cx="16" cy="16" r="2.9" fill="none" stroke="#FFFFFF" stroke-width="0.75" stroke-dasharray="12 4" stroke-dashoffset="-2" />
-        <path d="M14.6 17.2 V15.3 C14.6 14.4 17.4 14.4 17.4 15.3 V17.2 Z" fill="#FFFFFF" />
-        <path d="M16 13.7 V14.6" stroke="#FFFFFF" stroke-width="0.7" />
+        <!-- National Emblem with Shahada Crest & Scroll -->
+        <circle cx="16" cy="16" r="3.0" fill="none" stroke="#FFFFFF" stroke-width="0.72" stroke-dasharray="12 4.5" stroke-dashoffset="-2" />
+        <path d="M14.2 13.6 Q16 12.6 17.8 13.6" fill="none" stroke="#FFFFFF" stroke-width="0.65" stroke-dasharray="0.9 0.4" stroke-linecap="round" />
+        <path d="M14.6 17.2 V15.4 C14.6 14.5 17.4 14.5 17.4 15.4 V17.2 Z" fill="#FFFFFF" />
+        <path d="M16 13.9 V14.6" stroke="#FFFFFF" stroke-width="0.65" />
+        <path d="M14.3 18.5 Q16 19.3 17.7 18.5" fill="none" stroke="#FFFFFF" stroke-width="0.68" stroke-linecap="round" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -832,9 +866,8 @@ export const flagsCountryAIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const strokeCol = opts.strokeColor || opts.primaryColor || '#1E293B';
       const thinSw = Math.max(0.85, (opts.strokeWidth ?? 2) * 0.45);
-      const crescent =
-        'M16.5 13.6 A2.4 2.4 0 1 0 16.5 18.4 A1.95 1.95 0 1 1 16.5 13.6 Z';
-      const star8 = starNPoints(18.0, 16.0, 8, 1.25, 0.55);
+      const crescent = crescentPath(15.2, 16.0, 2.45, 1.98, 0.68, 0);
+      const star8 = starNPoints(18.1, 16.0, 8, 1.25, 0.55);
 
       return renderHorizontalTriband(
         opts,

@@ -227,7 +227,7 @@ export const peopleExtendedIcons: WimojiIconDef[] = [
       }
 
       const featureColor = isDuotone ? c.secondary : '#37474F';
-      const browColor = isDuotone ? c.secondary : '#78350F';
+      const browColor = isDuotone ? c.secondary : '#37474F';
       const rimColor = isDuotone ? c.stroke : '#D97706';
 
       return `${badge}<g>

@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useCallback, useDeferredValue } from 'react';
 import { ALL_WIMOJI_ICONS, ICONS_BY_ID, ICONS_BY_CHAR } from './data/wimojiIcons';
 import { matchesEmojibaseQuery } from './utils/emojibaseMetadata';
-import { CATEGORIES, DEFAULT_STYLE_OPTIONS } from './data/constants';
+import { CATEGORIES, DEFAULT_STYLE_OPTIONS, WIMOJI_VENDOR_URLS } from './data/constants';
 import { WimojiStyleOptions, WimojiCategory, WimojiIconDef } from './types/wimoji';
 import { Header, AppTab } from './components/Header';
 import { Toolbar } from './components/Toolbar';
@@ -45,6 +45,7 @@ export default function App() {
       objects: 0,
       symbols: 0,
       flags: 0,
+      'extras-unicode': 0,
     };
 
     for (const icon of ALL_WIMOJI_ICONS) {
@@ -205,7 +206,10 @@ export default function App() {
           }}
         />
       ) : activeTab === 'playground' ? (
-        <PlaygroundView options={options} setOptions={setOptions} />
+        <PlaygroundView
+          options={options}
+          setOptions={setOptions}
+        />
       ) : (
         <main className="flex-1 flex flex-col">
           {/* Hero Branding & Description (Clean, anti-slop, no code comments) */}
@@ -407,6 +411,23 @@ export default function App() {
             >
               Developer Specs
             </button>
+            <a
+              href={WIMOJI_VENDOR_URLS.githubRepo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-amber-300 transition-colors"
+            >
+              GitHub
+            </a>
+            <a
+              href={WIMOJI_VENDOR_URLS.emojipediaVendor}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={WIMOJI_VENDOR_URLS.statusNote}
+              className="hover:text-amber-300 transition-colors"
+            >
+              Emojipedia (Upcoming)
+            </a>
             <button
               onClick={() => setIsBulkExportOpen(true)}
               className="hover:text-neutral-300 transition-colors"

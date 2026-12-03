@@ -3,6 +3,14 @@
   "version": "1.0.1",
   "description": "Open vector emoji library and SVG command-line exporter",
   "license": "CC-BY-4.0",
+  "homepage": "https://nataliakeniganti.github.io/Wimoji/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nataliakeniganti/Wimoji.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nataliakeniganti/Wimoji/issues"
+  },
   "type": "module",
   "bin": {
     "wimoji": "dist-cli/wimoji.js"

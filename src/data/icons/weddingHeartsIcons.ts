@@ -121,45 +121,85 @@ export const weddingHeartsIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['wedding', 'chapel', 'church', 'marriage', 'romance', 'love', 'heart', 'ceremony', 'bride', 'groom', '💒'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F8FAFC', fillSecondary: '#EF4444', stroke: '#64748B' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#F8FAFC',
+        fillSecondary: '#F43F5E',
+        fillAccent: '#FBBF24',
+        stroke: '#64748B',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.6);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const heartPath = 'M16 19.6 s-2.8-1.9-2.8-3.8 a1.5 1.5 0 0 1 2.8-0.8 1.5 1.5 0 0 1 2.8 0.8 c0 1.9-2.8 3.8-2.8 3.8 z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <!-- Steeple tower & cross -->
-          <line x1="16" y1="2" x2="16" y2="6" />
-          <line x1="14.5" y1="3.5" x2="17.5" y2="3.5" />
-          <polygon points="14,12 16,6 18,12" />
-          <!-- Chapel facade and roof -->
-          <polygon points="7,16 16,11 25,16" />
-          <rect x="7" y="16" width="18" height="11" />
-          <!-- Heart emblem on front -->
-          <path d="M16 19.5 s-3-2-3-4.2 a1.6 1.6 0 0 1 3-0.9 1.6 1.6 0 0 1 3 0.9 c0 2.2-3 4.2-3 4.2 z" fill="${c.stroke}" />
-          <!-- Arched wedding doors -->
-          <path d="M13 27 V23 C13 21 19 21 19 23 V27" />
-          <line x1="16" y1="21" x2="16" y2="27" />
+          <line x1="16" y1="2.2" x2="16" y2="5.6" stroke-width="${fine}" />
+          <line x1="14.6" y1="3.6" x2="17.4" y2="3.6" stroke-width="${fine}" />
+          <polygon points="14,10.8 16,5.6 18,10.8" />
+          <!-- Chapel facade and pitched roof -->
+          <polygon points="6.5,15.6 16,10.4 25.5,15.6" />
+          <path d="M7.5 15.6 V27.2 H24.5 V15.6" />
+          <!-- Heart emblem -->
+          <path d="${heartPath}" fill="${c.stroke}" stroke="none" />
+          <!-- Arched wedding doors & steps -->
+          <path d="M13 27.2 V23.2 C13 21.2 19 21.2 19 23.2 V27.2" />
+          <line x1="16" y1="21.4" x2="16" y2="27.2" stroke-width="${fine}" />
+          <line x1="5" y1="27.2" x2="27" y2="27.2" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <line x1="16" y1="2.2" x2="16" y2="5.8" stroke="${c.primary}" stroke-width="1.3" />
+          <line x1="14.5" y1="3.6" x2="17.5" y2="3.6" stroke="${c.primary}" stroke-width="1.3" />
+          <polygon points="13.8,10.8 16,5.4 18.2,10.8" fill="${c.primary}" />
+          <polygon points="6.0,15.8 16,10.2 26.0,15.8" fill="${c.primary}" />
+          <rect x="7.5" y="15.8" width="17" height="11.4" fill="${c.primary}" />
+          <path d="M7.5 15.8 L16 11.0 L24.5 15.8" fill="none" stroke="#FFFFFF" stroke-width="0.7" />
+          <path d="${heartPath}" fill="#FFFFFF" />
+          <path d="M13 27.2 V23.2 C13 21.2 19 21.2 19 23.2 V27.2 Z" fill="#FFFFFF" />
+          <line x1="16" y1="21.4" x2="16" y2="27.2" stroke="${c.primary}" stroke-width="0.65" />
+          <circle cx="5.2" cy="24.8" r="1.8" fill="${c.primary}" />
+          <circle cx="26.8" cy="24.8" r="1.8" fill="${c.primary}" />
+        </g>`;
+      }
+
+      const wallFill = isDuotone ? c.primary : '#F8FAFC';
+      const roofFill = isDuotone ? c.secondary : '#F43F5E';
+      const roofStroke = isDuotone ? c.stroke : '#BE123C';
+      const goldTrim = isDuotone ? c.accent : '#FBBF24';
+      const heartFill = isDuotone ? c.secondary : '#EF4444';
+      const doorFill = isDuotone ? c.accent : '#A855F7';
+      const bushFill = isDuotone ? c.stroke : '#22C55E';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Golden Cross atop steeple -->
-        <line x1="16" y1="2" x2="16" y2="6" stroke="#FBBF24" stroke-width="1.2" />
-        <line x1="14.5" y1="3.5" x2="17.5" y2="3.5" stroke="#FBBF24" stroke-width="1.2" />
+        <!-- Golden Cross atop Steeple -->
+        <line x1="16" y1="2.2" x2="16" y2="5.6" stroke="${goldTrim}" stroke-width="1.2" />
+        <line x1="14.5" y1="3.6" x2="17.5" y2="3.6" stroke="${goldTrim}" stroke-width="1.2" />
         <!-- Steeple Spire -->
-        <polygon points="14,12 16,6 18,12" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.8" />
-        <rect x="14" y="10" width="4" height="2" fill="#FBBF24" />
-        <!-- Pitched Roof -->
-        <polygon points="6,16 16,10 26,16" fill="#F43F5E" stroke="#BE123C" stroke-width="0.8" />
-        <!-- White Chapel Building Body -->
-        <rect x="7" y="16" width="18" height="11" fill="${c.primary}" stroke="#CBD5E1" stroke-width="0.8" />
-        <!-- Romantic Red Heart directly on chapel facade -->
-        <path d="M16 19.5 s-3-2-3-4.2 a1.6 1.6 0 0 1 3-0.9 1.6 1.6 0 0 1 3 0.9 c0 2.2-3 4.2-3 4.2 z" fill="${opts.style === 'duotone' ? c.secondary : '#EF4444'}" stroke="#991B1B" stroke-width="0.5" />
-        <!-- Arched Purple Stained Glass Wedding Doorway -->
-        <path d="M13 27 V23 C13 21 19 21 19 23 V27 Z" fill="#A855F7" stroke="#7E22CE" stroke-width="0.8" />
-        <line x1="16" y1="21" x2="16" y2="27" stroke="#FDE047" stroke-width="0.8" />
-        <!-- Small flanking floral topiaries -->
-        <circle cx="5" cy="25" r="2" fill="#22C55E" />
-        <rect x="4.5" y="25" width="1" height="2" fill="#78350F" />
-        <circle cx="27" cy="25" r="2" fill="#22C55E" />
-        <rect x="26.5" y="25" width="1" height="2" fill="#78350F" />
+        <polygon points="13.8,10.8 16,5.5 18.2,10.8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.75" />
+        <rect x="13.8" y="9.6" width="4.4" height="1.5" fill="${goldTrim}" />
+        <!-- Pitched Roof & Eaves -->
+        <polygon points="6.0,15.8 16,10.2 26.0,15.8" fill="${roofFill}" stroke="${roofStroke}" stroke-width="0.8" />
+        <!-- White Chapel Body -->
+        <rect x="7.5" y="15.8" width="17" height="11.4" fill="${wallFill}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="#CBD5E1" stroke-width="0.8" />
+        <!-- Romantic Heart Emblem -->
+        <path d="${heartPath}" fill="${heartFill}" stroke="#991B1B" stroke-width="0.45" />
+        <!-- Arched Stained-Glass Doorway -->
+        <path d="M13 27.2 V23.2 C13 21.2 19 21.2 19 23.2 V27.2 Z" fill="${doorFill}" stroke="#7E22CE" stroke-width="0.75" />
+        <line x1="16" y1="21.4" x2="16" y2="27.2" stroke="#FDE047" stroke-width="0.7" />
+        <!-- Stone Threshold Step & Flanking Topiaries -->
+        <rect x="11.5" y="27.2" width="9" height="1.3" rx="0.4" fill="#CBD5E1" />
+        <rect x="4.7" y="25.2" width="1.0" height="2.2" fill="#78350F" />
+        <circle cx="5.2" cy="24.5" r="1.9" fill="${bushFill}" />
+        <rect x="26.3" y="25.2" width="1.0" height="2.2" fill="#78350F" />
+        <circle cx="26.8" cy="24.5" r="1.9" fill="${bushFill}" />
       </g>`;
     },
   },

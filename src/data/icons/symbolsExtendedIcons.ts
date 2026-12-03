@@ -10,11 +10,14 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['cross', 'christian', 'faith', 'religion', 'church'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', stroke: '#7C3AED' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M16 4v24M10 11h12" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M16 7.5v17M11 12.5h10" stroke="${ink}" stroke-width="${o ? sw + 0.5 : 2.6}" fill="none" />
       </g>`;
     },
   },
@@ -26,12 +29,17 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['star of david', 'judaism', 'jewish', 'hexagram', 'israel', 'religion'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 0.4}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <polygon points="16,4 27,23 5,23" />
-        <polygon points="16,28 27,9 5,9" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.5, sw * 0.85) : 1.9}" fill="none">
+          <polygon points="16,7.5 23.4,20.5 8.6,20.5" />
+          <polygon points="16,24.5 23.4,11.5 8.6,11.5" />
+        </g>
       </g>`;
     },
   },
@@ -68,9 +76,12 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.strokeWidth + 1}" stroke-linecap="round" fill="none">
-        <path d="M16 5v22M5 16h22M8 8l16 16M8 24l16-16" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M16 8v16M8 16h16M10.3 10.3l11.4 11.4M10.3 21.7l11.4-11.4" stroke="${ink}" stroke-width="${o ? sw + 0.4 : 2.5}" fill="none" />
       </g>`;
     },
   },
@@ -84,10 +95,14 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#F97316', stroke: '#EA580C' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<polygon points="16,3 19,10 26,6 23,13 29,16 23,19 26,26 19,22 16,29 13,22 6,26 9,19 3,16 9,13 6,6 13,10" stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linejoin="round" fill="none" />`;
-      }
-      return `${badge}<polygon points="16,3 19,10 26,6 23,13 29,16 23,19 26,26 19,22 16,29 13,22 6,26 9,19 3,16 9,13 6,6 13,10" fill="${c.primary}" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      const pts = '16,7 17.6,12.2 22.4,9.6 19.8,14.4 25,16 19.8,17.6 22.4,22.4 17.6,19.8 16,25 14.4,19.8 9.6,22.4 12.2,17.6 7,16 12.2,14.4 9.6,9.6 14.4,12.2';
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <polygon points="${pts}" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1.4, sw * 0.8) : 0}" />
+      </g>`;
     },
   },
   {
@@ -117,12 +132,14 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linejoin="round" fill="none">
-          <path d="M16 4l2 9 8-6-5 8 9 1-9 1 5 8-8-6-2 9-2-9-8 6 5-8-9-1 9-1-5-8 8 6z" />
-        </g>`;
-      }
-      return `${badge}<path d="M16 4l2 9 8-6-5 8 9 1-9 1 5 8-8-6-2 9-2-9-8 6 5-8-9-1 9-1-5-8 8 6z" fill="${c.primary}" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      const d = 'M16 7l1.4 6.5 5.2-4.2-3.2 5.9 5.6.8-5.6.8 3.2 5.9-5.2-4.2L16 25l-1.4-6.5-5.2 4.2 3.2-5.9L7 16l5.6-.8-3.2-5.9 5.2 4.2z';
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="${d}" fill="${o ? 'none' : ink}" stroke="${o ? ink : 'none'}" stroke-width="${o ? Math.max(1.4, sw * 0.8) : 0}" />
+      </g>`;
     },
   },
   {
@@ -151,15 +168,12 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" fill="none">
-          <rect x="4" y="4" width="24" height="24" rx="6" />
-          <path d="M11 11l10 10M21 11L11 21" stroke-width="${opts.strokeWidth + 0.8}" />
-        </g>`;
-      }
-      return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${c.primary}" />
-        <path d="M11 11l10 10M21 11L11 21" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <path d="M11 11l10 10M21 11L11 21" stroke="${ink}" stroke-width="${o ? sw + 0.8 : 2.6}" fill="none" />
       </g>`;
     },
   },
@@ -393,10 +407,15 @@ export const symbolsExtendedIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['alternation', 'mark', 'm', 'zigzag', 'noh', 'singing', 'music'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
+      // Flat yellow zigzag "M" with a curved right leg; no border or gradient
+      const c = resolveColors(opts, { fillPrimary: '#FACC15', stroke: '#CA8A04' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<path d="M5 23L12 8l4 8 4-8 7 15" stroke="${stroke}" stroke-width="${opts.strokeWidth + 1.2}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const stroke = o ? c.stroke : c.primary;
+      const strokeW = o ? 2 : 3.2;
+      // Short left leg, two peaks, then a long right leg that sweeps down in a gentle curve
+      return `${badge}<path d="M4.6 17.4L9 6.2 14.5 13.2 19.6 6.6C21.6 11.8 23.8 19.6 27.4 26" stroke="${stroke}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" fill="none" />`;
     },
   },
   {

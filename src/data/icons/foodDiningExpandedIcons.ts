@@ -1328,41 +1328,41 @@ export const foodDiningExpandedIcons: WimojiIconDef[] = [
       const isDuotone = opts.style === 'duotone';
       const isSilhouette = opts.style === 'silhouette';
 
-      const pretzelOuter = 'M7 11 C4 14 4 20 8 23 C12 26 15 25 16 23 C17 25 20 26 24 23 C28 20 28 14 25 11 C22 8 18 10 16 14 C14 10 10 8 7 11 Z';
+      const ellipseSubpath = (cx: number, cy: number, rx: number, ry: number) =>
+        `M${cx - rx} ${cy} A${rx} ${ry} 0 1 0 ${cx + rx} ${cy} A${rx} ${ry} 0 1 0 ${cx - rx} ${cy} Z`;
+
+      const pretzelOuter =
+        'M7 11 C4 14 4 20 8 23 C12 26 14.8 25.4 16 23.8 C17.2 25.4 20 26 24 23 C28 20 28 14 25 11 C22 8 18 10 16 14 C14 10 10 8 7 11 Z';
+      const holeLeft = ellipseSubpath(10.6, 14.2, 2.2, 1.9);
+      const holeRight = ellipseSubpath(21.4, 14.2, 2.2, 1.9);
+      const holeBottom = ellipseSubpath(16, 20.4, 1.9, 1.35);
+      const pretzelPath = `${pretzelOuter} ${holeLeft} ${holeRight} ${holeBottom}`;
 
       if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="${pretzelOuter}" />
+          <path d="${pretzelPath}" />
           <!-- Inner Knots -->
-          <path d="M10 18 C12 21 15 20 16 17" stroke-width="${Math.max(1, sw * 0.8)}" />
-          <path d="M22 18 C20 21 17 20 16 17" stroke-width="${Math.max(1, sw * 0.8)}" />
+          <path d="M10.2 17.6 C12.5 19.2 14.6 18.4 16 16.4" stroke-width="${Math.max(1, sw * 0.8)}" />
+          <path d="M21.8 17.6 C19.5 19.2 17.4 18.4 16 16.4" stroke-width="${Math.max(1, sw * 0.8)}" />
         </g>`;
       }
 
       if (isSilhouette) {
         return `${badge}<g fill="${c.primary}">
-          <path d="${pretzelOuter}" />
-          <!-- Eye cutouts -->
-          <circle cx="11.5" cy="14" r="2.2" fill="#FFFFFF" />
-          <circle cx="20.5" cy="14" r="2.2" fill="#FFFFFF" />
-          <circle cx="16" cy="20" r="1.8" fill="#FFFFFF" />
+          <path d="${pretzelPath}" fill-rule="evenodd" />
         </g>`;
       }
 
       const pretzelFill = isDuotone ? c.primary : '#B45309';
-      const pretzelOpacity = isDuotone ? ` opacity="${c.duotoneOpacity}"` : '';
+      const pretzelOpacity = isDuotone ? ` fill-opacity="${c.duotoneOpacity}"` : '';
       const borderCol = isDuotone ? c.stroke : '#78350F';
 
       return `${badge}<g>
-        <!-- Baked Bavarian Twisted Knot Pretzel -->
-        <path d="${pretzelOuter}" fill="${pretzelFill}"${pretzelOpacity} stroke="${borderCol}" stroke-width="1.3" stroke-linejoin="round" />
-        <!-- Inner Knot Holes (Negative Space) -->
-        <ellipse cx="11.5" cy="14" rx="2.4" ry="2" fill="#0F172A" opacity="0.05" />
-        <ellipse cx="20.5" cy="14" rx="2.4" ry="2" fill="#0F172A" opacity="0.05" />
-        <ellipse cx="16" cy="20" rx="1.8" ry="1.5" fill="#0F172A" opacity="0.05" />
+        <!-- Baked Bavarian Twisted Knot Pretzel with genuine transparent holes -->
+        <path d="${pretzelPath}" fill="${pretzelFill}"${pretzelOpacity} fill-rule="evenodd" stroke="${borderCol}" stroke-width="1.3" stroke-linejoin="round" />
         <!-- Internal Overlapping Strands -->
-        <path d="M10 18 C12.5 21 15 20 16 17" stroke="${borderCol}" stroke-width="1.3" stroke-linecap="round" fill="none" />
-        <path d="M22 18 C19.5 21 17 20 16 17" stroke="${borderCol}" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        <path d="M10.2 17.6 C12.5 19.2 14.6 18.4 16 16.4" stroke="${borderCol}" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        <path d="M21.8 17.6 C19.5 19.2 17.4 18.4 16 16.4" stroke="${borderCol}" stroke-width="1.3" stroke-linecap="round" fill="none" />
         <!-- Shiny Baked Crust Shading -->
         <path d="M7 11 C8 9.5 11 8.5 13 10 M25 11 C24 9.5 21 8.5 19 10" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.6" />
         <!-- Coarse Sea Salt Granules -->
@@ -1370,7 +1370,7 @@ export const foodDiningExpandedIcons: WimojiIconDef[] = [
         <rect x="13" y="10" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
         <rect x="18" y="10" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
         <rect x="24" y="14" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
-        <rect x="15.5" y="23" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
+        <rect x="15.4" y="14.8" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
         <rect x="9.5" y="21" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
         <rect x="21.5" y="21" width="1.2" height="1.2" rx="0.3" fill="#FFFFFF" />
       </g>`;
@@ -1647,7 +1647,8 @@ export const foodDiningExpandedIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, {
         fillPrimary: '#F59E0B',
         fillSecondary: '#EF4444',
-        stroke: '#B45309',
+        fillAccent: '#16A34A',
+        stroke: '#9A3412',
       });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
@@ -1655,42 +1656,64 @@ export const foodDiningExpandedIcons: WimojiIconDef[] = [
       const isDuotone = opts.style === 'duotone';
       const isSilhouette = opts.style === 'silhouette';
 
-      const mangoBody = 'M16 6 C21 5.5 25.5 8 26.5 13.5 C27.5 20.5 22.5 27 15 27 C8.5 27 5.5 21.5 5.5 16 C5.5 10 11 6.5 16 6 Z';
+      const mangoBody = 'M19.4 6.5 C25.0 7.0 27.2 12.2 24.8 18.0 C22.5 23.6 16.0 27.6 9.8 26.8 C7.1 26.4 5.6 24.2 6.4 21.6 C7.0 19.5 8.4 18.2 8.7 15.0 C9.1 10.1 13.7 6.0 19.4 6.5 Z';
+      const leafPath = 'M19.0 6.5 C15.2 3.8 10.8 4.4 9.0 7.2 C12.4 8.3 16.0 7.9 19.0 6.5 Z';
+      const stemPath = 'M19.3 6.5 C19.8 4.5 21.0 3.3 22.8 2.9';
 
       if (isOutline) {
+        const fine = Math.max(0.8, sw * 0.6);
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Stem -->
-          <path d="M16 6 C16 4 15.5 3 14.5 2.5" />
-          <!-- Mango Body -->
+          <path d="${stemPath}" />
+          <path d="${leafPath}" />
           <path d="${mangoBody}" />
+          <path d="M19.2 10.2 C21.2 10.8 22.2 12.6 21.6 15.0" stroke-width="${fine}" />
         </g>`;
       }
 
       if (isSilhouette) {
-        return `${badge}<g fill="${c.primary}">
-          <path d="M16 6 C16 4 15.5 3 14.5 2.5" stroke="${c.primary}" stroke-width="1.8" fill="none" />
+        return `${badge}<g fill="${c.primary}" stroke-linecap="round" stroke-linejoin="round">
+          <path d="${stemPath}" stroke="${c.primary}" stroke-width="1.8" fill="none" />
+          <path d="${leafPath}" />
           <path d="${mangoBody}" />
-          <!-- Glint cutout -->
-          <ellipse cx="20" cy="11" rx="2.5" ry="1.2" transform="rotate(-30 20 11)" fill="#FFFFFF" opacity="0.4" />
+          <path d="M19.0 6.5 C16.0 7.9 12.4 8.3 9.0 7.2" stroke="#FFFFFF" stroke-width="0.9" fill="none" />
+          <path d="M18.8 9.6 C21.2 10.2 22.6 12.4 21.8 15.2" stroke="#FFFFFF" stroke-width="1.4" fill="none" opacity="0.45" />
         </g>`;
       }
 
-      const mangoFill = isDuotone ? c.primary : '#F59E0B';
-      const mangoOpacity = isDuotone ? ` opacity="${c.duotoneOpacity}"` : '';
-      const blushCol = isDuotone ? c.secondary : '#EF4444';
-      const borderCol = isDuotone ? c.stroke : '#B45309';
+      const borderCol = isDuotone ? c.stroke : '#9A3412';
+      const leafCol = isDuotone ? c.accent : '#16A34A';
 
-      return `${badge}<g>
-        <!-- Little Brown Stem Nub -->
-        <path d="M16 6 C16 4 15.5 3 14.5 2.5" stroke="#78350F" stroke-width="2" stroke-linecap="round" fill="none" />
-        <!-- Tropical Kidney-Shaped Mango Body -->
-        <path d="${mangoBody}" fill="${mangoFill}"${mangoOpacity} stroke="${borderCol}" stroke-width="1.2" stroke-linejoin="round" />
-        <!-- Ruby-Red Sunlit Blush Shoulder -->
-        <path d="M16 6 C21 5.5 25.5 8 26.5 13.5 C27 17 24 19 21 16 C18 13 16 8 16 6 Z" fill="${blushCol}" opacity="0.75" />
-        <!-- Bottom Lime-Yellow Ripeness Glow -->
-        <path d="M7 18 C7 24 11 26.5 16 26.5" stroke="#84CC16" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6" />
-        <!-- Glossy Mango Skin Highlight -->
-        <ellipse cx="20" cy="11" rx="2.8" ry="1.4" transform="rotate(-30 20 11)" fill="#FFFFFF" opacity="0.6" />
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="wimoji-mango-skin" x1="0.85" y1="0.08" x2="0.15" y2="0.95">
+            <stop offset="0%" stop-color="${isDuotone ? c.secondary : '#DC2626'}" />
+            <stop offset="38%" stop-color="${isDuotone ? c.secondary : '#F97316'}" />
+            <stop offset="76%" stop-color="${isDuotone ? c.primary : '#FBBF24'}" />
+            <stop offset="100%" stop-color="${isDuotone ? c.accent : '#84CC16'}" />
+          </linearGradient>
+          <radialGradient id="wimoji-mango-blush" cx="0.65" cy="0.24" r="0.52">
+            <stop offset="0%" stop-color="${isDuotone ? c.secondary : '#EF4444'}" stop-opacity="0.72" />
+            <stop offset="100%" stop-color="${isDuotone ? c.secondary : '#EF4444'}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Leaf Behind Shoulder -->
+        <path d="${leafPath}" fill="${leafCol}" fill-opacity="${isDuotone ? '0.8' : '1'}" stroke="${isDuotone ? c.stroke : '#14532D'}" stroke-width="0.85" />
+        <path d="M17.8 6.4 Q13.8 5.6 10.6 6.8" stroke="#BBF7D0" stroke-width="0.7" fill="none" opacity="0.7" />
+
+        <!-- Mango Body with Smooth Ripening Gradient -->
+        <path d="${mangoBody}" fill="url(#wimoji-mango-skin)" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <path d="${mangoBody}" fill="url(#wimoji-mango-blush)" />
+        <path d="${mangoBody}" fill="none" stroke="${borderCol}" stroke-width="1.1" />
+
+        <!-- Curved Specular Highlight & Subtle Skin Freckles -->
+        <path d="M19.0 9.6 C21.6 10.3 22.8 12.6 22.0 15.6" stroke="#FEF9C3" stroke-width="1.7" fill="none" opacity="0.68" />
+        <circle cx="15.2" cy="18.2" r="0.5" fill="#9A3412" opacity="0.28" />
+        <circle cx="13.4" cy="20.4" r="0.45" fill="#9A3412" opacity="0.24" />
+        <circle cx="17.2" cy="19.8" r="0.4" fill="#9A3412" opacity="0.24" />
+
+        <!-- Short Woody Stem -->
+        <path d="${stemPath}" stroke="${isDuotone ? c.stroke : '#78350F'}" stroke-width="1.9" fill="none" />
       </g>`;
     },
   },
@@ -1785,6 +1808,10 @@ export const foodDiningExpandedIcons: WimojiIconDef[] = [
       const isDuotone = opts.style === 'duotone';
       const isSilhouette = opts.style === 'silhouette';
 
+      const ellipseSubpath = (cx: number, cy: number, rx: number, ry: number) =>
+        `M${cx - rx} ${cy} A${rx} ${ry} 0 1 0 ${cx + rx} ${cy} A${rx} ${ry} 0 1 0 ${cx - rx} ${cy} Z`;
+      const bagelPath = `${ellipseSubpath(16, 16, 11.5, 9)} ${ellipseSubpath(16, 16, 4, 3)}`;
+
       if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <ellipse cx="16" cy="16" rx="11.5" ry="9" />
@@ -1794,20 +1821,17 @@ export const foodDiningExpandedIcons: WimojiIconDef[] = [
 
       if (isSilhouette) {
         return `${badge}<g fill="${c.primary}">
-          <ellipse cx="16" cy="16" rx="11.5" ry="9" />
-          <ellipse cx="16" cy="16" rx="4" ry="3" fill="#FFFFFF" />
+          <path d="${bagelPath}" fill-rule="evenodd" />
         </g>`;
       }
 
       const bagelFill = isDuotone ? c.primary : '#D97706';
-      const bagelOpacity = isDuotone ? ` opacity="${c.duotoneOpacity}"` : '';
+      const bagelOpacity = isDuotone ? ` fill-opacity="${c.duotoneOpacity}"` : '';
       const borderCol = isDuotone ? c.stroke : '#78350F';
 
       return `${badge}<g>
-        <!-- Golden Baked Bagel Torus Ring -->
-        <ellipse cx="16" cy="16" rx="11.5" ry="9" fill="${bagelFill}"${bagelOpacity} stroke="${borderCol}" stroke-width="1.2" />
-        <!-- Bagel Center Hole -->
-        <ellipse cx="16" cy="16" rx="4" ry="3" fill="#0F172A" opacity="0.08" stroke="${borderCol}" stroke-width="1.1" />
+        <!-- Golden Baked Bagel Torus Ring with genuine transparent hole -->
+        <path d="${bagelPath}" fill="${bagelFill}"${bagelOpacity} fill-rule="evenodd" stroke="${borderCol}" stroke-width="1.2" stroke-linejoin="round" />
         <!-- Shiny Crust Highlight Arc -->
         <path d="M8 12 C11 9 21 9 24 12" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.45" />
         <!-- Scattered White Sesame Seeds -->

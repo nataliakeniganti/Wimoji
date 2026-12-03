@@ -204,42 +204,44 @@ export const zwjSequencesIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
-      const leftSpiral =
-        'M11.2 13.0 C11.2 12.2 12.2 12.2 12.2 13.0 C12.2 14.2 10.2 14.2 10.2 12.8 C10.2 11.0 13.0 11.0 13.2 13.0 C13.4 15.2 9.4 15.4 9.0 12.8';
-      const rightSpiral =
-        'M20.8 13.0 C20.8 12.2 21.8 12.2 21.8 13.0 C21.8 14.2 19.8 14.2 19.8 12.8 C19.8 11.0 22.6 11.0 22.8 13.0 C23.0 15.2 19.0 15.4 18.6 12.8';
+      // Smooth 1.875-turn Archimedean spiral centered at (10.8, 12.6), rMax = 3.4, pitch = 1.81px
+      const spiralPath =
+        'M10.80 12.60 C10.88 12.60 10.95 12.66 10.96 12.76 C10.97 12.86 10.92 12.98 10.80 13.05 C10.68 13.13 10.50 13.15 10.32 13.08 C10.14 13.01 9.97 12.84 9.89 12.60 C9.82 12.36 9.84 12.06 10.00 11.80 C10.15 11.54 10.44 11.32 10.80 11.24 C11.16 11.16 11.57 11.24 11.92 11.48 C12.27 11.72 12.54 12.13 12.61 12.60 C12.69 13.07 12.57 13.61 12.24 14.04 C11.92 14.47 11.39 14.79 10.80 14.87 C10.21 14.94 9.55 14.77 9.04 14.36 C8.52 13.95 8.16 13.31 8.08 12.60 C8.00 11.89 8.22 11.12 8.72 10.52 C9.21 9.92 9.97 9.50 10.80 9.43 C11.63 9.35 12.52 9.62 13.20 10.20';
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="16" cy="16" r="12.2" />
-          <path d="${leftSpiral}" stroke-width="${Math.max(1.1, sw * 0.65)}" />
-          <path d="${rightSpiral}" stroke-width="${Math.max(1.1, sw * 0.65)}" />
-          <path d="M12.2 21.2 C13.8 19.8 18.2 19.8 19.8 21.2 C18.2 22.6 13.8 22.6 12.2 21.2 Z" />
+          <circle cx="16" cy="16" r="12.5" />
+          <path d="${spiralPath}" stroke-width="${Math.max(1.0, sw * 0.6)}" />
+          <g transform="translate(32, 0) scale(-1, 1)">
+            <path d="${spiralPath}" stroke-width="${Math.max(1.0, sw * 0.6)}" />
+          </g>
+          <ellipse cx="16" cy="22.0" rx="2.6" ry="3.4" stroke-width="${Math.max(1.0, sw * 0.8)}" />
         </g>`;
       }
 
       if (s) {
         return `${badge}<g fill="${c.primary}" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="16" cy="16" r="12.5" />
-          <path d="${leftSpiral}" fill="none" stroke="#FFFFFF" stroke-width="1.35" />
-          <path d="${rightSpiral}" fill="none" stroke="#FFFFFF" stroke-width="1.35" />
-          <ellipse cx="16" cy="21.4" rx="3.4" ry="1.8" fill="#FFFFFF" />
+          <path d="${spiralPath}" fill="none" stroke="#FFFFFF" stroke-width="1.25" />
+          <g transform="translate(32, 0) scale(-1, 1)">
+            <path d="${spiralPath}" fill="none" stroke="#FFFFFF" stroke-width="1.25" />
+          </g>
+          <ellipse cx="16" cy="22.0" rx="2.6" ry="3.4" fill="#FFFFFF" />
         </g>`;
       }
 
       const featureInk = d ? c.secondary : '#37474F';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
-        <circle cx="16" cy="15" r="11" fill="#FFE082" opacity="0.3" />
-        <!-- White circular eye discs behind spirals -->
-        <circle cx="11.2" cy="13.0" r="3.2" fill="#FFFFFF" opacity="0.9" />
-        <circle cx="20.8" cy="13.0" r="3.2" fill="#FFFFFF" opacity="0.9" />
-        <!-- Crisp hypnotic spirals -->
-        <path d="${leftSpiral}" fill="none" stroke="${featureInk}" stroke-width="1.35" />
-        <path d="${rightSpiral}" fill="none" stroke="${featureInk}" stroke-width="1.35" />
-        <!-- Woozy wavy open mouth -->
-        <path d="M12.6 21.4 C14.0 19.8 18.0 19.8 19.4 21.4 C18.0 23.0 14.0 23.0 12.6 21.4 Z" fill="${featureInk}" />
+        <circle cx="16" cy="16" r="12.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <ellipse cx="16" cy="15" rx="11" ry="11" opacity="0.3" fill="${d ? c.secondary : '#FFE082'}" />
+        <!-- Crisp mirrored hypnotic spiral eyes directly on face -->
+        <path d="${spiralPath}" fill="none" stroke="${featureInk}" stroke-width="1.25" />
+        <g transform="translate(32, 0) scale(-1, 1)">
+          <path d="${spiralPath}" fill="none" stroke="${featureInk}" stroke-width="1.25" />
+        </g>
+        <!-- Open dizzy oval mouth matching other emoji vendors -->
+        <ellipse cx="16" cy="22.0" rx="2.6" ry="3.4" fill="${featureInk}" />
       </g>`;
     },
   },
@@ -595,43 +597,76 @@ export const zwjSequencesIcons: WimojiIconDef[] = [
     },
   },
 
-  // 13. Lime (U+1F34B U+200D U+1F7E9) — built directly on lemon geometry
+  // 13. Lime (U+1F34B U+200D U+1F7E9) — cut half-lime citrus cross-section
   {
     id: 'lime',
     char: '🍋‍🟩',
     name: 'Lime',
     unicodeHex: 'U+1F34B U+200D U+1F7E9',
     category: 'food-drink',
-    tags: ['lime', 'citrus', 'green', 'sour', 'fruit', 'tropical', 'zest', '🍋‍🟩'],
+    tags: ['lime', 'citrus', 'green', 'sour', 'fruit', 'tropical', 'zest', 'half', '🍋‍🟩'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#65A30D', fillSecondary: '#15803D', stroke: '#3F6212' });
+      const c = resolveColors(opts, { fillPrimary: '#65A30D', fillSecondary: '#84CC16', fillAccent: '#ECFCCB', stroke: '#365314' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
       const o = opts.style === 'outline';
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const spokes = [
+        'M16 13.5 L23.6 13.5',
+        'M16 13.5 L8.4 13.5',
+        'M16 13.5 L16 18.6',
+        'M16 13.5 L16 8.4',
+        'M16 13.5 L21.4 17.1',
+        'M16 13.5 L10.6 17.1',
+        'M16 13.5 L10.6 9.9',
+        'M16 13.5 L21.4 9.9',
+      ].join(' ');
+
       if (o) {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M5 21C2 18 2 14 5 11s12-7 18-3 7 12 3 18-18 2-21-5z" />
-          <path d="M23 8l3-3" />
+        return `${badge}<g transform="rotate(-25 16 16)" stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Half-Lime Outer Rind Dome -->
+          <path d="M5.5 13.5 C5.5 22.4 10.2 26.6 16 26.6 C21.8 26.6 26.5 22.4 26.5 13.5" />
+          <!-- Cut Citrus Face & Pith Ring -->
+          <ellipse cx="16" cy="13.5" rx="10.5" ry="7.2" />
+          <ellipse cx="16" cy="13.5" rx="8.0" ry="5.2" stroke-width="${Math.max(1, sw * 0.75)}" />
+          <!-- 8 Lime Wedge Segment Dividers -->
+          <path d="${spokes}" stroke-width="${Math.max(0.9, sw * 0.65)}" />
         </g>`;
       }
 
       if (s) {
         return `${badge}<g transform="rotate(-25 16 16)" fill="${c.primary}">
-          <path d="M5 21C2 18 2 14 5 11s12-7 18-3 7 12 3 18-18 2-21-5z" />
-          <path d="M23 8c3-3 6-3 8-1s0 5-4 4z" />
+          <path d="M5.5 13.5 C5.5 22.4 10.2 26.6 16 26.6 C21.8 26.6 26.5 22.4 26.5 13.5 Z" />
+          <ellipse cx="16" cy="13.5" rx="10.5" ry="7.2" />
+          <ellipse cx="16" cy="13.5" rx="8.6" ry="5.7" fill="none" stroke="#FFFFFF" stroke-width="1.1" />
+          <path d="${spokes}" fill="none" stroke="#FFFFFF" stroke-width="1.0" stroke-linecap="round" />
+          <ellipse cx="16" cy="13.5" rx="1.2" ry="0.9" fill="#FFFFFF" />
         </g>`;
       }
 
-      return `${badge}<g transform="rotate(-25 16 16)">
-        <!-- Oval Lime with Pointed Ends -->
-        <path d="M5 21C2 18 2 14 5 11s12-7 18-3 7 12 3 18-18 2-21-5z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1.2" />
-        <!-- Glossy highlight -->
-        <ellipse cx="12" cy="11" rx="2" ry="5" transform="rotate(-30 12 11)" fill="#FFFFFF" opacity="0.28" />
-        <!-- Green leaf at top tip -->
-        <path d="M23 8c3-3 6-3 8-1s0 5-4 4z" fill="${d ? c.secondary : '#16A34A'}" stroke="${d ? c.stroke : '#14532D'}" stroke-width="0.8" />
+      const rindBack = d ? c.stroke : '#4D7C0F';
+      const rindRim = c.primary;
+      const pithCol = d ? '#FFFFFF' : c.accent;
+      const pulpCol = d ? c.secondary : '#84CC16';
+
+      return `${badge}<g transform="rotate(-25 16 16)" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Back Curved Lime Skin Dome -->
+        <path d="M5.5 13.5 C5.5 22.4 10.2 26.6 16 26.6 C21.8 26.6 26.5 22.4 26.5 13.5 Z" fill="${rindBack}" stroke="${c.stroke}" stroke-width="1.15" />
+        <!-- Rind Highlight on Lower Dome -->
+        <path d="M8.5 19.5 C10.0 22.4 12.6 24.0 15.6 24.4" fill="none" stroke="#A3E635" stroke-width="1.1" opacity="0.4" />
+        <!-- Outer Cut Rind Rim -->
+        <ellipse cx="16" cy="13.5" rx="10.5" ry="7.2" fill="${rindRim}" stroke="${c.stroke}" stroke-width="1.15" />
+        <!-- Crisp Pale Green/White Citrus Pith Ring -->
+        <ellipse cx="16" cy="13.5" rx="9.1" ry="6.1" fill="${pithCol}" />
+        <!-- Juicy Translucent Green Lime Pulp -->
+        <ellipse cx="16" cy="13.5" rx="7.9" ry="5.1" fill="${pulpCol}" />
+        <!-- Juicy Segment Highlight -->
+        <ellipse cx="13.8" cy="11.8" rx="4.2" ry="2.2" fill="#BEF264" opacity="0.45" />
+        <!-- 8 Radial Segment Pith Lines + Center Hub -->
+        <path d="${spokes}" fill="none" stroke="${pithCol}" stroke-width="1.05" />
+        <ellipse cx="16" cy="13.5" rx="1.15" ry="0.85" fill="${pithCol}" />
       </g>`;
     },
   },

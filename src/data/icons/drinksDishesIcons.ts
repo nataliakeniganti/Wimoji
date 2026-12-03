@@ -623,36 +623,61 @@ export const drinksDishesIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['pouring liquid', 'pour', 'spill', 'water', 'drink', 'glass', 'stream', 'splash', 'beverage', '🫗'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#38BDF8', fillSecondary: '#94A3B8', fillAccent: '#0284C7', stroke: '#0369A1' });
+      const c = resolveColors(opts, { fillPrimary: '#0EA5E9', fillSecondary: '#CBD5E1', fillAccent: '#BAE6FD', stroke: '#0369A1' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Tilted Glass Tumbler -->
-          <ellipse cx="11" cy="9" rx="4" ry="2" transform="rotate(-35 11 9)" />
-          <path d="M8 8L3 16c-.5 1 0 2 1 2.5l5 3c1 .5 2 0 2.5-1L14 11" />
-          <!-- Pouring Liquid Stream -->
-          <path d="M13 10c2 4 5 10 5 17" />
-          <path d="M10 12c1 5 4 10 8 15" />
-          <!-- Droplets -->
-          <circle cx="23" cy="22" r="1" />
-          <circle cx="20" cy="28" r="1.2" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const glassBody = 'M12.2 5.2 L4.0 12.2 C3.3 12.8 3.3 13.8 3.9 14.5 L6.7 17.5 C7.3 18.1 8.3 18.2 9.0 17.7 L17.6 11.2';
+      const streamPath = 'M16.2 10.4 C19.5 12.5 22.0 17.5 22.2 26.0 C22.2 27.3 21.0 28.1 19.6 27.9 C18.4 27.7 17.8 26.7 18.0 25.4 C18.2 19.2 16.6 14.8 14.6 12.0 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <ellipse cx="14.9" cy="8.2" rx="4.2" ry="1.9" transform="rotate(48 14.9 8.2)" />
+          <path d="${glassBody}" />
+          <path d="M6.4 13.8 L16.2 11.2" stroke-width="${Math.max(1, sw * 0.75)}" />
+          <path d="M16.4 10.8 C19.5 13.0 21.8 17.8 21.8 25.8" />
+          <path d="M14.8 12.2 C16.6 15.0 18.2 19.4 18.0 25.8" />
+          <ellipse cx="20.0" cy="27.8" rx="4.6" ry="1.4" />
+          <circle cx="26.2" cy="24.8" r="0.9" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Pouring Water Stream -->
-        <path d="M13 10c2 4 5 10 5 17 0 1-1 2-2 2s-2-1-2-2c0-5-3-10-5-15l4-2z" fill="${c.primary}" stroke="#0284C7" stroke-width="0.8" />
-        <!-- Splash Droplets -->
-        <circle cx="23" cy="21" r="1.3" fill="${c.primary}" />
-        <circle cx="20" cy="27" r="1.5" fill="${c.primary}" />
-        <circle cx="15" cy="28" r="1.2" fill="${c.primary}" />
+
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}">
+          <path d="${glassBody} Z" />
+          <ellipse cx="14.9" cy="8.2" rx="4.2" ry="1.9" transform="rotate(48 14.9 8.2)" />
+          <path d="${streamPath}" />
+          <ellipse cx="20.0" cy="27.8" rx="5.0" ry="1.5" />
+          <circle cx="26.2" cy="24.8" r="1.2" />
+          <circle cx="14.2" cy="25.6" r="1.0" />
+          <path d="M12.2 5.4 L17.4 11.0" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" />
+        </g>`;
+      }
+
+      const glassStroke = isDuotone ? c.stroke : '#64748B';
+      const liquidCol = c.primary;
+      const liquidHighlight = isDuotone ? c.secondary : '#BAE6FD';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
         <!-- Tilted Clear Glass Body -->
-        <path d="M8 8L3.5 15.5c-.5 1 0 2 1 2.5l5 3c1 .5 2 0 2.5-1L14 11z" fill="${c.secondary}" opacity="0.3" stroke="#64748B" stroke-width="1" />
-        <!-- Glass Rim Lip -->
-        <ellipse cx="11" cy="9" rx="4.2" ry="2.2" transform="rotate(-35 11 9)" fill="#E2E8F0" stroke="#64748B" stroke-width="1" opacity="0.6" />
-        <!-- Water level inside glass -->
-        <path d="M6 13l4-3 2 4-4 3z" fill="${c.primary}" opacity="0.6" />
-        <!-- Highlight reflections on glass -->
-        <line x1="5.5" y1="14" x2="9" y2="19" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
+        <path d="${glassBody} Z" fill="${c.secondary}" fill-opacity="0.32" stroke="${glassStroke}" stroke-width="1.2" />
+        <!-- Water Inside Tilted Glass -->
+        <path d="M6.4 13.6 L16.8 11.0 L9.0 17.1 C8.1 17.7 7.1 17.5 6.6 16.9 L5.7 15.8 C5.3 15.1 5.6 14.0 6.4 13.6 Z" fill="${liquidCol}" fill-opacity="0.75" />
+        <!-- Glass Rim Opening -->
+        <ellipse cx="14.9" cy="8.2" rx="4.2" ry="1.9" transform="rotate(48 14.9 8.2)" fill="${c.secondary}" fill-opacity="0.45" stroke="${glassStroke}" stroke-width="1.2" />
+        <!-- Continuous Pouring Liquid Stream Over Rim -->
+        <path d="${streamPath}" fill="${liquidCol}" stroke="${c.stroke}" stroke-width="0.9" />
+        <!-- Stream Specular Highlight -->
+        <path d="M16.8 12.6 C19.0 15.2 20.3 19.2 20.4 24.8" fill="none" stroke="${liquidHighlight}" stroke-width="1.2" />
+        <!-- Splash Pool & Droplets -->
+        <ellipse cx="20.0" cy="27.8" rx="5.0" ry="1.4" fill="${liquidCol}" stroke="${c.stroke}" stroke-width="0.8" />
+        <circle cx="26.2" cy="24.8" r="1.2" fill="${liquidCol}" />
+        <circle cx="14.2" cy="25.6" r="1.0" fill="${liquidCol}" />
+        <!-- Crisp Glass Wall Shine -->
+        <line x1="6.4" y1="12.0" x2="11.8" y2="7.2" stroke="#FFFFFF" stroke-width="1.1" opacity="0.75" />
       </g>`;
     },
   },

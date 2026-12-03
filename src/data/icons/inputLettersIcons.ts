@@ -12,11 +12,13 @@ export const inputLettersIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const textColor = opts.style === 'outline' ? c.stroke : '#FFFFFF';
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${opts.style === 'outline' ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 0}" />
-        <text x="16" y="14.2" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">AB</text>
-        <text x="16" y="23.2" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">CD</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="14.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">AB</text>
+        <text x="16" y="23.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">CD</text>
       </g>`;
     },
   },
@@ -30,11 +32,13 @@ export const inputLettersIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const textColor = opts.style === 'outline' ? c.stroke : '#FFFFFF';
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${opts.style === 'outline' ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 0}" />
-        <text x="16" y="14" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">ab</text>
-        <text x="16" y="23" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">cd</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="14" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">ab</text>
+        <text x="16" y="23" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">cd</text>
       </g>`;
     },
   },
@@ -48,11 +52,13 @@ export const inputLettersIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const textColor = opts.style === 'outline' ? c.stroke : '#FFFFFF';
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${opts.style === 'outline' ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 0}" />
-        <text x="16" y="14.2" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">12</text>
-        <text x="16" y="23.2" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">34</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="14.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">12</text>
+        <text x="16" y="23.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8.5" letter-spacing="0.8">34</text>
       </g>`;
     },
   },
@@ -66,11 +72,13 @@ export const inputLettersIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const textColor = opts.style === 'outline' ? c.stroke : '#FFFFFF';
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${opts.style === 'outline' ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 0}" />
-        <text x="16" y="14.2" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8" letter-spacing="0.8">〒♪</text>
-        <text x="16" y="23.2" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="8" letter-spacing="0.8">&amp;%</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="14.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8" letter-spacing="0.8">〒♪</text>
+        <text x="16" y="23.2" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="8" letter-spacing="0.8">&amp;%</text>
       </g>`;
     },
   },
@@ -84,10 +92,12 @@ export const inputLettersIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const textColor = opts.style === 'outline' ? c.stroke : '#FFFFFF';
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       return `${badge}<g>
-        <rect x="4" y="4" width="24" height="24" rx="6" fill="${opts.style === 'outline' ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 0}" />
-        <text x="16" y="20.5" text-anchor="middle" fill="${textColor}" font-family="sans-serif" font-weight="bold" font-size="10" letter-spacing="0.6">abc</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="20.5" text-anchor="middle" fill="${ink}" font-family="sans-serif" font-weight="bold" font-size="10" letter-spacing="0.6">abc</text>
       </g>`;
     },
   },

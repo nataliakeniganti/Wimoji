@@ -121,21 +121,49 @@ export const preparedFoodIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['poultry leg', 'chicken leg', 'drumstick', 'fried chicken', 'turkey', 'meat', 'food'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#D97706', stroke: '#92400E' });
+      const c = resolveColors(opts, { fillPrimary: '#D97706', fillSecondary: '#F8FAFC', fillAccent: '#FBBF24', stroke: '#78350F' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M22 6c-4-4-10-3-13 1s-1 10 3 13c3 2 7 2 9-1l4-6c2-3 1-5-3-7z" />
-          <path d="M9 21l-3 4a1.5 1.5 0 0 1-2-2l2-3" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const meatPath = 'M11.6 17.8 C10.4 13.8 12.2 8.2 16.8 5.2 C21.2 2.4 26.2 4.4 27.9 8.8 C29.5 13.2 27.2 18.8 22.4 20.6 C18.8 22.0 15.2 21.6 13.0 19.8 C12.4 19.3 12.0 18.6 11.6 17.8 Z';
+      const boneFullPath = 'M13.2 17.6 L7.2 23.6 C5.8 22.6 3.7 23.2 3.4 24.8 C3.1 26.2 4.1 27.2 5.4 27.1 C5.3 28.4 6.3 29.4 7.7 29.1 C9.3 28.8 9.9 26.7 8.9 25.3 L14.9 19.3 Z';
+      const boneOutlinePath = 'M12.0 18.8 L7.2 23.6 C5.8 22.6 3.7 23.2 3.4 24.8 C3.1 26.2 4.1 27.2 5.4 27.1 C5.3 28.4 6.3 29.4 7.7 29.1 C9.3 28.8 9.9 26.7 8.9 25.3 L13.8 20.4';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${boneOutlinePath}" />
+          <path d="${meatPath}" />
+          <path d="M16.5 8.5 C18.5 7.0 21.5 7.2 23.2 9.0" stroke-width="${Math.max(1, sw * 0.75)}" />
         </g>`;
       }
-      return `${badge}<g transform="rotate(-20 16 16)">
-        <!-- Bone Stick -->
-        <path d="M10 20l-4 5c-1 1-2.5 0-2-1s1.5-2 1-2.5c-.5-.5-1-2 1-2l4 1" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" />
-        <!-- Fried Drumstick Meat -->
-        <path d="M22 5c-5-4-11-2-14 2s0 11 4 14c3 2 7 1 9-2l3-6c2-4 1-6-2-8z" fill="${c.primary}" stroke="#92400E" stroke-width="1.2" />
-        <!-- Crispy texture highlight -->
-        <ellipse cx="17" cy="10" rx="3" ry="5" transform="rotate(-30 17 10)" fill="#FBBF24" opacity="0.5" />
+
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}">
+          <path d="${boneFullPath}" />
+          <path d="${meatPath}" />
+          <path d="M11.6 18.2 C12.4 19.5 13.6 20.3 15.0 20.8" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+        </g>`;
+      }
+
+      const meatFill = c.primary;
+      const boneFill = isDuotone ? c.secondary : '#F8FAFC';
+      const boneStroke = isDuotone ? c.stroke : '#94A3B8';
+      const meatStroke = isDuotone ? c.stroke : '#78350F';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Double-Knobbed White Bone -->
+        <path d="${boneFullPath}" fill="${boneFill}" stroke="${boneStroke}" stroke-width="1.1" />
+        <!-- Plump Crispy Roasted Drumstick -->
+        <path d="${meatPath}" fill="${meatFill}" stroke="${meatStroke}" stroke-width="1.2" />
+        <!-- Roasted Bottom Shade -->
+        <path d="M15.2 20.6 C19.5 21.2 24.2 18.8 26.6 14.5 C25.2 18.4 21.0 20.8 16.5 20.8 Z" fill="${isDuotone ? c.stroke : '#92400E'}" opacity="0.35" />
+        <!-- Crispy Golden Highlight -->
+        <path d="M15.5 9.2 C17.6 6.8 21.2 6.2 23.6 7.8" fill="none" stroke="${isDuotone ? c.secondary : '#FDE68A'}" stroke-width="1.6" opacity="0.85" />
+        <circle cx="24.5" cy="11.2" r="0.9" fill="${isDuotone ? c.secondary : '#FBBF24'}" opacity="0.8" />
+        <circle cx="19.5" cy="14.5" r="0.8" fill="${isDuotone ? c.stroke : '#92400E'}" opacity="0.45" />
       </g>`;
     },
   },
@@ -424,35 +452,68 @@ export const preparedFoodIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['tamale', 'tamal', 'mexican', 'corn husk', 'masa', 'food', 'snack', 'steamed', '🫔'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#FEF08A', fillSecondary: '#F59E0B', fillAccent: '#DC2626', stroke: '#92400E' });
+      const c = resolveColors(opts, { fillPrimary: '#EAB308', fillSecondary: '#FEF08A', fillAccent: '#DC2626', stroke: '#854D0E' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Wrapped Corn Husk Parcel -->
-          <path d="M4 22L20 6c2-2 5-1 7 1l1 1c2 2 3 5 1 7L12 27c-2 2-5 1-7-1l-1-1c-2-2-2-2 0-3z" />
-          <!-- Husk Grain Lines -->
-          <line x1="7" y1="21" x2="22" y2="7" />
-          <line x1="9" y1="24" x2="25" y2="10" />
-          <!-- Tie cords on ends -->
-          <path d="M8 20l2 2" stroke-width="${opts.strokeWidth + 0.8}" />
-          <path d="M22 6l2 2" stroke-width="${opts.strokeWidth + 0.8}" />
-          <!-- Savory filling peeking out -->
-          <ellipse cx="24" cy="8" rx="2" ry="3" transform="rotate(45 24 8)" />
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const huskPouch = 'M5.2 26.5 C4.2 24.5 5.0 21.0 7.5 17.5 L12.5 11.5 C15.2 12.2 18.2 15.2 19.2 18.2 L13.5 24.0 C10.0 26.8 6.5 27.6 5.2 26.5 Z';
+      const masaBody = 'M13.6 12.5 L20.2 7.2 C22.0 5.8 24.8 6.6 25.4 8.6 C26.0 10.6 24.8 12.6 23.0 14.0 L18.2 17.6';
+      const upperFlap = 'M14.5 11.5 C18.2 6.0 23.2 4.0 27.2 4.6 C26.6 7.4 25.0 10.2 22.8 12.2';
+      const lowerFlap = 'M18.6 17.2 C22.8 16.5 26.5 14.2 28.2 10.8 C27.0 8.8 25.4 7.6 23.6 7.4';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${upperFlap}" />
+          <path d="${lowerFlap}" />
+          <path d="${masaBody}" />
+          <path d="${huskPouch}" />
+          <!-- Husk veins & tie strip -->
+          <path d="M8.5 23.5 L14.5 16.5" stroke-width="${Math.max(1, sw * 0.7)}" />
+          <path d="M10.5 24.8 L16.2 18.2" stroke-width="${Math.max(1, sw * 0.7)}" />
+          <path d="M8.4 17.0 C10.6 19.6 12.8 21.8 15.4 23.2" stroke-width="${Math.max(1.2, sw * 0.85)}" />
+          <circle cx="22.4" cy="10.2" r="1.2" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Golden Wrapped Corn Husk Body -->
-        <path d="M4 22L20 6c2-2 5-1 7 1l1 1c2 2 3 5 1 7L12 27c-2 2-5 1-7-1l-1-1c-2-2-2-2 0-3z" fill="${c.primary}" stroke="#B45309" stroke-width="1.2" />
-        <!-- Husk Ribbed Grain Lines -->
-        <line x1="7" y1="20" x2="21" y2="7" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-        <line x1="9" y1="23" x2="24" y2="9" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-        <line x1="6" y1="22" x2="18" y2="11" stroke="#D97706" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-        <!-- Husk Tie Strings on Ends -->
-        <line x1="7" y1="19" x2="10" y2="23" stroke="#92400E" stroke-width="2" stroke-linecap="round" />
-        <line x1="21" y1="5" x2="25" y2="9" stroke="#92400E" stroke-width="2" stroke-linecap="round" />
-        <!-- Steamed Masa & Savory Red Chili Filling -->
-        <ellipse cx="23.5" cy="8" rx="2.5" ry="3.5" transform="rotate(45 23.5 8)" fill="${c.secondary}" stroke="#B45309" stroke-width="0.8" />
-        <circle cx="23.5" cy="8" r="1.5" fill="${c.accent}" />
+
+      if (isSilhouette) {
+        return `${badge}<g fill="${c.primary}">
+          <path d="M14.5 11.5 C18.2 6.0 23.2 4.0 27.2 4.6 C26.6 7.8 24.8 11.2 22.0 13.5 Z" />
+          <path d="M18.6 17.2 C22.8 16.5 26.5 14.2 28.2 10.8 C27.0 8.5 24.8 7.2 22.0 7.4 Z" />
+          <path d="${masaBody} Z" />
+          <path d="${huskPouch}" />
+          <path d="M12.5 11.5 C15.2 12.2 18.2 15.2 19.2 18.2" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+          <path d="M8.4 17.0 C10.6 19.6 12.8 21.8 15.4 23.2" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" />
+          <circle cx="22.4" cy="10.2" r="1.3" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const huskMain = c.primary;
+      const huskShade = isDuotone ? c.stroke : '#CA8A04';
+      const masaCol = c.secondary;
+      const chiliCol = isDuotone ? c.stroke : c.accent;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Back Flared Corn Husk Wings -->
+        <path d="M14.5 11.5 C18.2 6.0 23.2 4.0 27.2 4.6 C26.6 8.0 24.8 11.2 21.8 13.5 Z" fill="${huskMain}" stroke="${c.stroke}" stroke-width="1.1" />
+        <path d="M18.6 17.2 C22.8 16.5 26.5 14.2 28.2 10.8 C27.0 8.2 24.8 7.0 22.0 7.4 Z" fill="${huskShade}" stroke="${c.stroke}" stroke-width="1.1" />
+        <!-- Steamed Masa Body Emerging from Husk -->
+        <path d="${masaBody} L13.6 12.5 Z" fill="${masaCol}" stroke="${c.stroke}" stroke-width="1.1" />
+        <!-- Open Masa Cross-Section with Red Chili & Green Herb -->
+        <ellipse cx="22.4" cy="10.2" rx="2.4" ry="3.2" transform="rotate(-40 22.4 10.2)" fill="${isDuotone ? c.secondary : '#FEF9C3'}" stroke="${c.stroke}" stroke-width="0.9" />
+        <ellipse cx="22.5" cy="10.2" rx="1.3" ry="1.8" transform="rotate(-40 22.5 10.2)" fill="${chiliCol}" />
+        <circle cx="22.0" cy="9.5" r="0.55" fill="${isDuotone ? c.primary : '#16A34A'}" />
+        <!-- Main Folded Corn Husk Wrapper -->
+        <path d="${huskPouch}" fill="${huskMain}" stroke="${c.stroke}" stroke-width="1.2" />
+        <!-- Husk Ribbed Leaf Veins -->
+        <path d="M7.6 23.4 L13.8 15.6" stroke="${c.stroke}" stroke-width="0.9" opacity="0.55" />
+        <path d="M9.6 24.8 L16.2 17.2" stroke="${c.stroke}" stroke-width="0.9" opacity="0.55" />
+        <path d="M11.6 24.8 L17.6 18.4" stroke="${c.stroke}" stroke-width="0.9" opacity="0.45" />
+        <!-- Tied Corn Husk Cinch Cord & Bow -->
+        <path d="M8.4 17.0 C10.6 19.6 12.8 21.8 15.4 23.2" fill="none" stroke="${c.stroke}" stroke-width="1.9" />
+        <path d="M11.6 20.2 L9.4 22.8 M11.6 20.2 L14.2 21.2" fill="none" stroke="${c.stroke}" stroke-width="1.3" />
       </g>`;
     },
   },

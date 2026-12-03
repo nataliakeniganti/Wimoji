@@ -9,9 +9,9 @@ export const expressiveFacesPart2EffectsIcons: WimojiIconDef[] = [
     name: 'Splatter',
     unicodeHex: 'U+1FADF',
     category: 'objects-places',
-    tags: ['splatter', 'paint', 'ink', 'splash', 'stain', 'blob', 'spill', 'mess', '🫟'],
+    tags: ['splatter', 'paint', 'ink', 'splash', 'stain', 'blob', 'spill', 'mess', 'purple', '🫟'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#60A5FA', stroke: '#1E3A8A' });
+      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', fillSecondary: '#C4B5FD', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
       const isOutline = opts.style === 'outline';
@@ -44,16 +44,17 @@ export const expressiveFacesPart2EffectsIcons: WimojiIconDef[] = [
       }
 
       const splashFill = c.primary;
-      const highlight = isDuotone ? c.secondary : '#93C5FD';
+      const splashOpacity = isDuotone ? ` fill-opacity="${c.duotoneOpacity}"` : '';
+      const highlight = isDuotone ? c.secondary : '#DDD6FE';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <path d="${mainBlob}" fill="${splashFill}" stroke="${c.stroke}" stroke-width="1.1" />
+        <path d="${mainBlob}" fill="${splashFill}"${splashOpacity} stroke="${c.stroke}" stroke-width="1.1" />
         <!-- Detached splash droplets -->
-        <circle cx="6.2" cy="6.8" r="1.4" fill="${splashFill}" stroke="${c.stroke}" stroke-width="0.9" />
-        <circle cx="26.4" cy="9.4" r="1.2" fill="${splashFill}" stroke="${c.stroke}" stroke-width="0.9" />
-        <circle cx="27.2" cy="21.8" r="1.1" fill="${splashFill}" stroke="${c.stroke}" stroke-width="0.9" />
-        <circle cx="7.4" cy="26.2" r="1.3" fill="${splashFill}" stroke="${c.stroke}" stroke-width="0.9" />
-        <circle cx="19.6" cy="4.4" r="0.9" fill="${splashFill}" stroke="${c.stroke}" stroke-width="0.8" />
+        <circle cx="6.2" cy="6.8" r="1.4" fill="${splashFill}"${splashOpacity} stroke="${c.stroke}" stroke-width="0.9" />
+        <circle cx="26.4" cy="9.4" r="1.2" fill="${splashFill}"${splashOpacity} stroke="${c.stroke}" stroke-width="0.9" />
+        <circle cx="27.2" cy="21.8" r="1.1" fill="${splashFill}"${splashOpacity} stroke="${c.stroke}" stroke-width="0.9" />
+        <circle cx="7.4" cy="26.2" r="1.3" fill="${splashFill}"${splashOpacity} stroke="${c.stroke}" stroke-width="0.9" />
+        <circle cx="19.6" cy="4.4" r="0.9" fill="${splashFill}"${splashOpacity} stroke="${c.stroke}" stroke-width="0.8" />
         <!-- Glossy liquid highlights -->
         <path d="M12.4 13.2 C14 11.8 16.4 11.8 18 12.6" fill="none" stroke="${highlight}" stroke-width="1.4" opacity="0.85" />
         <circle cx="13.4" cy="17.2" r="1.1" fill="${highlight}" opacity="0.7" />
@@ -535,15 +536,23 @@ export const expressiveFacesPart2EffectsIcons: WimojiIconDef[] = [
 
       const featureColor = isDuotone ? c.secondary : '#37474F';
       const blushColor = isDuotone ? c.secondary : '#FB7185';
+      const blushGradId = `wimoji-distorted-blush${isDuotone ? '-duotone' : ''}`;
 
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.8" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <!-- Fisheye-swollen slightly-smiling-face sphere -->
         <circle cx="16" cy="16" r="13" fill="${c.primary}" stroke="#FFA000" stroke-width="0.8" />
         <!-- Central fisheye lens highlight dome -->
         <circle cx="16" cy="14.6" r="9.8" fill="${isDuotone ? c.secondary : '#FFE082'}" opacity="${isDuotone ? 0.16 : 0.36}" />
         <!-- Squeezed outward rim blush from 😳 -->
-        <ellipse cx="5.2" cy="21.2" rx="2.2" ry="2.8" transform="rotate(-24 5.2 21.2)" fill="${blushColor}" opacity="0.65" />
-        <ellipse cx="26.8" cy="21.2" rx="2.2" ry="2.8" transform="rotate(24 26.8 21.2)" fill="${blushColor}" opacity="0.65" />
+        <ellipse cx="5.8" cy="21.2" rx="2.4" ry="3" transform="rotate(-24 5.8 21.2)" fill="url(#${blushGradId})" />
+        <ellipse cx="26.2" cy="21.2" rx="2.4" ry="3" transform="rotate(24 26.2 21.2)" fill="url(#${blushGradId})" />
         <!-- Warped steeply arched 😳 eyebrows -->
         <path d="M6.4 7.6 C8.4 4.2 12.6 4.4 14.2 7.4" stroke="${featureColor}" stroke-width="1.6" stroke-linecap="round" fill="none" />
         <path d="M25.6 7.6 C23.6 4.2 19.4 4.4 17.8 7.4" stroke="${featureColor}" stroke-width="1.6" stroke-linecap="round" fill="none" />

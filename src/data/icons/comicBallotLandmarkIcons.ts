@@ -520,27 +520,76 @@ export const comicBallotLandmarkIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['mount fuji', 'fuji', 'mountain', 'japan', 'snow', 'volcano', 'nature', 'landscape', 'fujisan', 'peak', '🗻'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#1E3A8A', fillSecondary: '#F8FAFC', stroke: '#0F172A' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#1E3A8A',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#EF4444',
+        stroke: '#0F172A',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Rising Sun -->
-          <circle cx="16" cy="7" r="4.5" />
-          <!-- Volcanic Cone -->
-          <polygon points="3,27 12,9 20,9 29,27" />
-          <!-- Snowline Crest -->
-          <path d="M10 14l2 3 2-2 2 3 2-2 2 3 2-3" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      // Graceful concave volcanic silhouette with subtle crater summit
+      const fujiSlope =
+        'M2.6 26.6 Q10.2 20.2 13.0 10.6 Q14.5 11.4 16.0 10.7 Q17.5 11.4 19.0 10.6 Q21.8 20.2 29.4 26.6 Z';
+      const snowCap =
+        'M13.0 10.6 Q14.5 11.4 16.0 10.7 Q17.5 11.4 19.0 10.6 Q20.1 14.2 21.6 17.0 L19.8 15.8 L18.2 17.8 L16.2 15.6 L14.2 17.8 L12.4 15.8 L10.4 17.0 Q11.9 14.2 13.0 10.6 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <mask id="wimoji-fuji-outline-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+            <rect x="0" y="0" width="32" height="32" fill="#FFFFFF" />
+            <path d="${fujiSlope}" fill="#000000" />
+          </mask>
+          <!-- Rising Sun Masked Behind Peak -->
+          <g mask="url(#wimoji-fuji-outline-mask)">
+            <circle cx="16.0" cy="8.8" r="4.8" stroke-width="${fine}" />
+          </g>
+          <!-- Concave Volcanic Cone & Snowline -->
+          <path d="${fujiSlope}" />
+          <path d="M10.4 17.0 L12.4 15.8 L14.2 17.8 L16.2 15.6 L18.2 17.8 L19.8 15.8 L21.6 17.0" stroke-width="${fine}" />
+          <!-- Foothill Cloud Wisps -->
+          <path d="M5.4 24.4 Q8.2 23.0 11.2 24.4" stroke-width="${fine}" />
+          <path d="M20.8 24.4 Q23.8 23.0 26.6 24.4" stroke-width="${fine}" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16.0" cy="8.8" r="4.8" fill="${c.primary}" opacity="0.45" />
+          <path d="${fujiSlope}" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.8" />
+          <path d="${snowCap}" fill="#FFFFFF" />
+          <path d="M5.4 24.5 Q8.4 23.1 11.4 24.5" stroke="#FFFFFF" stroke-width="1.2" fill="none" />
+          <path d="M20.6 24.5 Q23.6 23.1 26.6 24.5" stroke="#FFFFFF" stroke-width="1.2" fill="none" />
+        </g>`;
+      }
+
+      const sunCol = isDuotone ? c.secondary : c.accent;
+      const bodyCol = c.primary;
+      const snowCol = isDuotone ? '#FFFFFF' : c.secondary;
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Red Rising Sun behind Fuji -->
-        <circle cx="16" cy="7" r="4.5" fill="#EF4444" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 0.8}" />
-        <!-- Deep Blue Volcanic Mountain Base -->
-        <polygon points="3,27 12,9 20,9 29,27" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 1.2}" />
-        <!-- Pristine Jagged Snow Cap -->
-        <path d="M12 9h8l2 5-2-1-2 2-2-1-2 2-2-1-2 1z" fill="${c.secondary}" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 1}" />
-        <!-- Ground Horizon Line -->
-        <line x1="2" y1="27" x2="30" y2="27" stroke="${c.stroke}" stroke-width="1.2" />
+        <!-- Soft Horizon Mist & Rising Sun -->
+        <circle cx="16.0" cy="8.8" r="5.0" fill="${sunCol}" opacity="${isDuotone ? '0.6' : '0.92'}" />
+
+        <!-- Concave Indigo Volcanic Peak -->
+        <path d="${fujiSlope}" fill="${bodyCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+        <!-- Right-Slope Atmospheric Depth Shading -->
+        <path d="M16.0 10.7 Q17.5 11.4 19.0 10.6 Q21.8 20.2 29.4 26.6 H16.4 Z" fill="#0F172A" opacity="${isDuotone ? '0.18' : '0.26'}" />
+        <path d="${fujiSlope}" fill="none" stroke="${c.stroke}" stroke-width="0.9" />
+
+        <!-- Crisp Scalloped Snow Cap -->
+        <path d="${snowCap}" fill="${snowCol}" />
+        <path d="M16.0 10.7 Q17.5 11.4 19.0 10.6 Q20.1 14.2 21.6 17.0 L19.8 15.8 L18.2 17.8 L16.2 15.6 Z" fill="#DBEAFE" opacity="0.7" />
+        <path d="${snowCap}" fill="none" stroke="${c.stroke}" stroke-width="0.55" opacity="0.45" />
+
+        <!-- Floating Foothill Mist Clouds -->
+        <path d="M4.2 24.8 Q7.2 22.8 10.6 24.4 Q12.2 25.0 10.8 25.8 H4.2 Z" fill="#FFFFFF" opacity="0.82" />
+        <path d="M21.4 24.4 Q24.8 22.8 27.8 24.8 H21.2 Q19.8 25.0 21.4 24.4 Z" fill="#FFFFFF" opacity="0.82" />
       </g>`;
     },
   },
@@ -633,33 +682,99 @@ export const comicBallotLandmarkIcons: WimojiIconDef[] = [
     name: 'Silhouette of Japan',
     unicodeHex: 'U+1F5FE',
     category: 'objects-places',
-    tags: ['silhouette of japan', 'japan', 'map', 'archipelago', 'honshu', 'hokkaido', 'kyushu', 'shikoku', 'country', 'geography', '🗾'],
+    tags: ['silhouette of japan', 'japan', 'map', 'archipelago', 'honshu', 'hokkaido', 'kyushu', 'shikoku', 'compass', 'country', 'geography', '🗾'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', fillSecondary: '#0284C7', stroke: '#065F46' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#10B981',
+        fillSecondary: '#0284C7',
+        fillAccent: '#EF4444',
+        stroke: '#065F46',
+      });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Hokkaido -->
-          <polygon points="21,5 26,6 27,10 24,11 22,9" />
-          <!-- Honshu Curved Arc -->
-          <path d="M21 11l-3 3-5 5-4 1-3 3 2 1 5-2 5-4 4-4z" />
-          <!-- Shikoku -->
-          <polygon points="10,21 13,20 14,22 11,23" />
-          <!-- Kyushu -->
-          <polygon points="6,23 9,22 10,25 7,27 5,25" />
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.7, sw * 0.55);
+
+      const hokkaidoPath = 'M21.4 5.2 C22.8 4.8 24.4 5.4 25.4 6.2 L27.0 6.8 L26.0 8.8 C25.2 9.8 24.0 10.6 22.4 10.2 L21.0 11.4 L19.8 10.4 C20.4 8.8 20.6 6.8 21.4 5.2 Z';
+      const honshuPath = 'M19.8 12.2 C20.8 12.4 21.6 13.4 21.4 15.0 C21.2 16.8 20.2 18.6 18.8 19.6 C17.6 20.5 16.2 20.2 14.8 20.6 C13.2 21.0 11.8 22.2 10.2 22.8 L9.2 22.0 C10.6 20.6 12.2 19.6 14.0 18.8 C15.2 18.2 15.6 17.0 16.4 16.0 C17.4 14.8 18.2 13.0 19.8 12.2 Z';
+      const shikokuPath = 'M11.6 23.0 C12.8 22.2 14.2 22.2 14.8 23.2 C14.4 24.2 12.8 24.6 11.4 24.0 Z';
+      const kyushuPath = 'M8.0 23.2 C9.2 23.2 10.2 24.2 10.0 25.8 C9.8 26.8 8.8 27.6 7.6 27.4 C6.8 26.6 6.8 24.8 8.0 23.2 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="5" />
+          <!-- Compass Rose (Top Left) -->
+          <circle cx="8.8" cy="8.8" r="3.4" stroke-width="${fine}" />
+          <path d="M8.8 4.7 V6.1 M8.8 11.5 V12.9 M4.7 8.8 H6.1 M11.5 8.8 H12.9" stroke-width="${fine}" />
+          <polygon points="8.8,6.2 9.6,8.8 8.8,11.4 8.0,8.8" stroke-width="${fine}" />
+          <polygon points="8.8,6.2 9.6,8.8 8.0,8.8" fill="${c.stroke}" stroke="none" />
+          <!-- Japanese Archipelago -->
+          <path d="${hokkaidoPath}" stroke-width="${fine}" />
+          <path d="${honshuPath}" stroke-width="${fine}" />
+          <path d="${shikokuPath}" stroke-width="${fine}" />
+          <path d="${kyushuPath}" stroke-width="${fine}" />
+          <circle cx="5.6" cy="27.2" r="0.55" fill="${c.stroke}" stroke="none" />
         </g>`;
       }
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="26" height="26" rx="5" fill="${c.primary}" />
+          <!-- Compass Rose Cutout -->
+          <circle cx="8.8" cy="8.8" r="3.4" fill="none" stroke="#FFFFFF" stroke-width="0.7" opacity="0.85" />
+          <polygon points="8.8,5.8 9.7,8.8 8.8,11.8 7.9,8.8" fill="#FFFFFF" />
+          <polygon points="5.8,8.8 8.8,7.9 11.8,8.8 8.8,9.7" fill="#FFFFFF" opacity="0.7" />
+          <!-- Japan Islands Cutout -->
+          <path d="${hokkaidoPath}" fill="#FFFFFF" />
+          <path d="${honshuPath}" fill="#FFFFFF" />
+          <path d="${shikokuPath}" fill="#FFFFFF" />
+          <path d="${kyushuPath}" fill="#FFFFFF" />
+          <circle cx="5.6" cy="27.2" r="0.6" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const oceanTop = isDuotone ? c.secondary : '#0284C7';
+      const oceanBot = isDuotone ? c.primary : '#0369A1';
+      const landFill = isDuotone ? '#FFFFFF' : c.primary;
+      const landStroke = isDuotone ? c.stroke : '#065F46';
+      const compassNorth = isDuotone ? c.accent : '#EF4444';
+      const compassLight = '#FFFFFF';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Ocean Blue Background Card Base -->
-        <rect x="3" y="3" width="26" height="26" rx="5" fill="${opts.style === 'color' ? '#0284C7' : 'none'}" />
-        <!-- Hokkaido Island -->
-        <polygon points="21,5 26,6 27,10 24,11 22,9" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 0.8}" />
-        <!-- Main Honshu Archipelago Arc -->
-        <path d="M21 11l-3 3-5 5-4 1-3 3 2 1 5-2 5-4 4-4z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 0.9}" />
-        <!-- Shikoku Island -->
-        <polygon points="10,21 13,20 14,22 11,23" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 0.7}" />
-        <!-- Kyushu Island -->
-        <polygon points="6,23 9,22 10,25 7,27 5,25" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${opts.style === 'silhouette' ? 0 : 0.7}" />
+        <defs>
+          <clipPath id="wimoji-japan-clip-${opts.style}">
+            <rect x="3" y="3" width="26" height="26" rx="5" />
+          </clipPath>
+          <linearGradient id="wimoji-japan-ocean-${opts.style}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${oceanTop}" />
+            <stop offset="100%" stop-color="${oceanBot}" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#wimoji-japan-clip-${opts.style})">
+          <!-- Ocean Map Card -->
+          <rect x="3" y="3" width="26" height="26" fill="url(#wimoji-japan-ocean-${opts.style})" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" />
+          <!-- Subtle Map Graticule Lines -->
+          <path d="M3 16 H29 M16 3 V29" stroke="#FFFFFF" stroke-width="0.4" opacity="0.18" />
+
+          <!-- Classic 4-Point Compass Rose (Upper Left) -->
+          <g>
+            <circle cx="8.8" cy="8.8" r="3.6" fill="#0F172A" opacity="0.22" />
+            <circle cx="8.8" cy="8.8" r="3.4" fill="none" stroke="#FFFFFF" stroke-width="0.65" opacity="0.85" />
+            <polygon points="5.6,8.8 8.8,8.0 12.0,8.8 8.8,9.6" fill="${compassLight}" opacity="0.85" />
+            <polygon points="8.8,8.8 9.6,8.8 8.8,12.0 8.0,8.8" fill="#CBD5E1" />
+            <polygon points="8.8,5.6 9.6,8.8 8.0,8.8" fill="${compassNorth}" />
+            <circle cx="8.8" cy="8.8" r="0.65" fill="#FBBF24" />
+          </g>
+
+          <!-- Japanese Archipelago -->
+          <path d="${hokkaidoPath}" fill="${landFill}" stroke="${landStroke}" stroke-width="0.6" />
+          <path d="${honshuPath}" fill="${landFill}" stroke="${landStroke}" stroke-width="0.65" />
+          <path d="${shikokuPath}" fill="${landFill}" stroke="${landStroke}" stroke-width="0.55" />
+          <path d="${kyushuPath}" fill="${landFill}" stroke="${landStroke}" stroke-width="0.55" />
+          <circle cx="5.6" cy="27.2" r="0.6" fill="${landFill}" stroke="${landStroke}" stroke-width="0.45" />
+        </g>
       </g>`;
     },
   },

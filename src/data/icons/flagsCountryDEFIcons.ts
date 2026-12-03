@@ -11,6 +11,7 @@ import {
   renderUnionJackOutline,
   renderUnionJackSilhouetteCutout,
   star5Points,
+  crescentPath,
   renderHorizontalTriband,
 } from './flagsCountryAIcons';
 import { renderVerticalTriband } from './flagsCountryBIcons';
@@ -288,9 +289,13 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
         <rect x="17.8" y="17.8" width="12.2" height="8.2" fill="${blueCol}" />
         <rect x="14.2" y="${FLAG_Y}" width="3.6" height="${FLAG_H}" fill="#FFFFFF" />
         <rect x="${FLAG_X}" y="14.2" width="${FLAG_W}" height="3.6" fill="#FFFFFF" />
-        <!-- Coat of Arms Emblem -->
-        <circle cx="16" cy="16" r="1.5" fill="#16A34A" />
-        <rect x="15.0" y="15.0" width="2.0" height="2.0" rx="0.4" fill="${redCol}" stroke="#FACC15" stroke-width="0.45" />
+        <!-- Coat of Arms Emblem with Ribbons -->
+        <rect x="14.4" y="13.8" width="3.2" height="0.85" rx="0.35" fill="${blueCol}" />
+        <text x="16" y="14.45" font-size="0.58" font-weight="900" text-anchor="middle" fill="#FFFFFF">DIOS</text>
+        <circle cx="16" cy="16.1" r="1.45" fill="#16A34A" />
+        <rect x="15.0" y="15.1" width="2.0" height="2.0" rx="0.4" fill="${redCol}" stroke="#FACC15" stroke-width="0.45" />
+        <rect x="14.6" y="17.5" width="2.8" height="0.82" rx="0.35" fill="${redCol}" />
+        <text x="16" y="18.12" font-size="0.56" font-weight="900" text-anchor="middle" fill="#FFFFFF">RD</text>
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -312,8 +317,8 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
-      const crescent = 'M18.4 12.2 A4.3 4.3 0 1 0 18.4 19.8 A3.45 3.45 0 1 1 18.4 12.2 Z';
-      const star = star5Points(17.9, 16.0, 1.85, 0.78);
+      const crescent = crescentPath(16.0, 16.0, 4.3, 3.5, 1.15, 0);
+      const star = star5Points(18.1, 16.0, 1.85, 0.78);
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
@@ -474,7 +479,7 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
     tags: ['flag', 'egypt', 'eg', 'africa', 'middle east', 'eagle', '🇪🇬'],
     renderContent: (opts) => {
       const eagle =
-        'M16.0 13.4 L16.7 14.0 L18.3 14.2 L17.7 17.6 L16.8 18.4 L16.0 17.7 L15.2 18.4 L14.3 17.6 L13.7 14.2 L15.3 14.0 Z';
+        'M16.0 13.1 L16.7 13.7 L18.3 13.9 L17.7 17.1 L16.8 17.8 L16.0 17.2 L15.2 17.8 L14.3 17.1 L13.7 13.9 L15.3 13.7 Z';
       const strokeCol = opts.strokeColor || opts.primaryColor || '#1E293B';
       const thinSw = Math.max(0.85, (opts.strokeWidth ?? 2) * 0.45);
       const eagleCol = opts.style === 'duotone' ? (opts.secondaryColor || '#C09300') : '#C09300';
@@ -484,9 +489,13 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
         '#CE1126',
         '#FFFFFF',
         '#111827',
-        `<path d="${eagle}" fill="${eagleCol}" />`,
-        `<path d="${eagle}" stroke="${strokeCol}" stroke-width="${thinSw}" fill="none" />`,
-        `<path d="${eagle}" fill="#FFFFFF" />`
+        `<g>
+          <path d="${eagle}" fill="${eagleCol}" />
+          <rect x="13.8" y="17.9" width="4.4" height="1.05" rx="0.3" fill="${eagleCol}" />
+          <line x1="14.3" y1="18.42" x2="17.7" y2="18.42" stroke="#FFFFFF" stroke-width="0.38" stroke-dasharray="0.9 0.4" stroke-linecap="round" />
+        </g>`,
+        `<g><path d="${eagle}" stroke="${strokeCol}" stroke-width="${thinSw}" fill="none" /><line x1="13.9" y1="18.4" x2="18.1" y2="18.4" stroke="${strokeCol}" stroke-width="${Math.max(0.7, thinSw * 0.8)}" /></g>`,
+        `<g><path d="${eagle}" fill="#FFFFFF" /><rect x="13.8" y="18.0" width="4.4" height="0.95" rx="0.3" fill="#FFFFFF" /></g>`
       );
     },
   },
@@ -509,8 +518,8 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
 
       const h1 = FLAG_Y + FLAG_H / 3;
       const h2 = FLAG_Y + (FLAG_H * 2) / 3;
-      const crescent = 'M18.2 13.7 A2.4 2.4 0 1 0 18.2 18.3 A1.9 1.9 0 1 1 18.2 13.7 Z';
-      const star = star5Points(18.6, 16.0, 1.15, 0.5);
+      const crescent = crescentPath(16.8, 16.0, 2.4, 1.95, 0.68, 0);
+      const star = star5Points(18.8, 16.0, 1.15, 0.5);
 
       if (o) {
         const thin = Math.max(0.85, sw * 0.45);
@@ -621,6 +630,7 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} />
           <line x1="${FLAG_X}" y1="11" x2="${FLAG_X + FLAG_W}" y2="11" stroke-width="${thin}" />
           <line x1="${FLAG_X}" y1="21" x2="${FLAG_X + FLAG_W}" y2="21" stroke-width="${thin}" />
+          <path d="M8.5 14.0 V18.6 M14.9 14.0 V18.6" stroke-width="${Math.max(0.75, sw * 0.36)}" />
           <path d="${shield}" stroke-width="${thin}" />
         </g>`;
       }
@@ -630,6 +640,7 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <line x1="${FLAG_X + 0.6}" y1="11" x2="${FLAG_X + FLAG_W - 0.6}" y2="11" stroke="#FFFFFF" stroke-width="1.0" />
           <line x1="${FLAG_X + 0.6}" y1="21" x2="${FLAG_X + FLAG_W - 0.6}" y2="21" stroke="#FFFFFF" stroke-width="1.0" />
+          <path d="M8.4 14.0 V18.6 M15.0 14.0 V18.6" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" />
           <path d="${shield}" fill="#FFFFFF" />
         </g>`;
       }
@@ -641,8 +652,9 @@ export const flagsCountryDEFIcons: WimojiIconDef[] = [
         <rect x="${FLAG_X}" y="6" width="${FLAG_W}" height="5.2" fill="${redCol}" />
         <rect x="${FLAG_X}" y="11" width="${FLAG_W}" height="10.2" fill="${goldCol}" />
         <rect x="${FLAG_X}" y="21" width="${FLAG_W}" height="5.2" fill="${redCol}" />
-        <!-- Coat of Arms -->
-        <path d="M8.5 14.0 V18.6 M14.9 14.0 V18.6" stroke="#94A3B8" stroke-width="0.85" />
+        <!-- Coat of Arms + Pillars of Hercules & PLUS ULTRA Scrolls -->
+        <path d="M8.4 13.9 V18.7 M15.0 13.9 V18.7" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round" />
+        <path d="M7.6 15.1 L9.2 15.8 M7.6 16.7 L9.2 17.4 M14.2 15.1 L15.8 15.8 M14.2 16.7 L15.8 17.4" stroke="${redCol}" stroke-width="0.65" stroke-linecap="round" />
         <path d="${shield}" fill="${redCol}" stroke="#B45309" stroke-width="0.5" />
         <rect x="11.7" y="13.8" width="1.9" height="2.4" fill="${goldCol}" />
         <path d="M10.2 13.0 H13.2 L12.4 12.1 H11.0 Z" fill="${goldCol}" stroke="#92400E" stroke-width="0.35" />

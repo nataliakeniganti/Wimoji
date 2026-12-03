@@ -90,24 +90,45 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
 
+      const leftUpShaft = 'M16.8 24.4 C12.4 24.4 10.5 21.8 10.5 17.5 V11.2';
+      const leftUpHead = 'M5.6 11.4 L10.5 6.0 L15.4 11.4 Z';
+      const rightDownShaft = 'M15.2 7.6 C19.6 7.6 21.5 10.2 21.5 14.5 V20.8';
+      const rightDownHead = 'M16.6 20.6 L21.5 26.0 L26.4 20.6 Z';
+
       if (opts.style === 'outline') {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Top/right clockwise arrow pointing downwards -->
-          <path d="M11.8 8.6 A 8.5 8.5 0 0 1 24.4 17.5" />
-          <path d="M20.5 17.5 L24.4 22.5 L28.3 17.5" />
-          <!-- Bottom/left clockwise arrow pointing upwards -->
-          <path d="M20.2 23.4 A 8.5 8.5 0 0 1 7.6 14.5" />
-          <path d="M3.7 14.5 L7.6 9.5 L11.5 14.5" />
+          <rect x="2.5" y="2.5" width="27" height="27" rx="6.5" />
+          <path d="M16.8 24.0 C12.6 24.0 10.5 21.6 10.5 17.4 V8.0" />
+          <polyline points="6.8,11.6 10.5,7.2 14.2,11.6" />
+          <path d="M15.2 8.0 C19.4 8.0 21.5 10.4 21.5 14.6 V24.0" />
+          <polyline points="17.8,20.4 21.5,24.8 25.2,20.4" />
         </g>`;
       }
 
+      if (opts.style === 'silhouette') {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="27" height="27" rx="6.5" fill="${c.primary}" />
+          <g stroke="#FFFFFF" stroke-width="3.2" fill="none">
+            <path d="${leftUpShaft}" />
+            <path d="${rightDownShaft}" />
+          </g>
+          <path d="${leftUpHead}" fill="#FFFFFF" />
+          <path d="${rightDownHead}" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const arrowCol = opts.style === 'duotone' ? c.secondary : '#FFFFFF';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Top/right downward arrow -->
-        <path d="M11.8 8.6 A 8.5 8.5 0 0 1 24.4 17.5" fill="none" stroke="${c.primary}" stroke-width="${sw + 0.8}" />
-        <path d="M20.5 17 L24.4 22.5 L28.3 17 Z" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${Math.max(1, sw * 0.7)}" />
-        <!-- Bottom/left upward arrow -->
-        <path d="M20.2 23.4 A 8.5 8.5 0 0 1 7.6 14.5" fill="none" stroke="${opts.style === 'duotone' ? c.secondary : c.primary}" stroke-width="${sw + 0.8}" />
-        <path d="M3.7 15 L7.6 9.5 L11.5 15 Z" fill="${opts.style === 'duotone' ? c.secondary : c.primary}" stroke="${c.stroke}" stroke-width="${Math.max(1, sw * 0.7)}" />
+        <!-- Rounded Square Blue Button Badge -->
+        <rect x="2.5" y="2.5" width="27" height="27" rx="6.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
+        <!-- Clockwise Vertical Arrows -->
+        <g stroke="${arrowCol}" stroke-width="3.2" fill="none">
+          <path d="${leftUpShaft}" />
+          <path d="${rightDownShaft}" />
+        </g>
+        <path d="${leftUpHead}" fill="${arrowCol}" />
+        <path d="${rightDownHead}" fill="${arrowCol}" />
       </g>`;
     },
   },
@@ -121,32 +142,49 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     category: 'arrows',
     tags: ['counterclockwise arrows button', 'sync', 'repeat', 'refresh', 'reload', 'arrows', 'button', 'cycle', '🔄'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#60A5FA', stroke: '#1E40AF' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#93C5FD', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
 
+      const topArc = 'M20.55 10.95 A 6.8 6.8 0 0 0 9.35 14.59';
+      const bottomArc = 'M11.45 21.05 A 6.8 6.8 0 0 0 22.65 17.41';
+      const leftHead = 'M5.83 13.84 L8.56 18.31 L12.87 15.34 Z';
+      const rightHead = 'M26.17 18.16 L23.44 13.69 L19.13 16.66 Z';
+
       if (opts.style === 'outline') {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="6" />
-          <!-- Upper counterclockwise arc -->
-          <path d="M23 16 A 7.5 7.5 0 0 0 10 11.5" />
-          <path d="M14 9 L9 11.5 L11 16" />
-          <!-- Lower counterclockwise arc -->
-          <path d="M9 16 A 7.5 7.5 0 0 0 22 20.5" />
-          <path d="M18 23 L23 20.5 L21 16" />
+          <rect x="2.5" y="2.5" width="27" height="27" rx="6.5" />
+          <path d="${topArc}" />
+          <polyline points="6.6,12.6 9.35,14.59 11.8,11.5" />
+          <path d="${bottomArc}" />
+          <polyline points="25.4,19.4 22.65,17.41 20.2,20.5" />
         </g>`;
       }
 
+      if (opts.style === 'silhouette') {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="2.5" width="27" height="27" rx="6.5" fill="${c.primary}" />
+          <g stroke="#FFFFFF" stroke-width="2.9" fill="none">
+            <path d="${topArc}" />
+            <path d="${bottomArc}" />
+          </g>
+          <path d="${leftHead}" fill="#FFFFFF" />
+          <path d="${rightHead}" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const arrowCol = opts.style === 'duotone' ? c.secondary : '#FFFFFF';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Rounded square blue button badge -->
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <!-- White counterclockwise cycle arrows -->
-        <g stroke="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" stroke-width="${sw + 0.6}" fill="none">
-          <path d="M22 16 A 7 7 0 0 0 10.5 11" />
-          <path d="M10 16 A 7 7 0 0 0 21.5 21" />
+        <!-- Rounded Square Blue Button Badge -->
+        <rect x="2.5" y="2.5" width="27" height="27" rx="6.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="1" />
+        <!-- Circular Counterclockwise Cycle Arrows -->
+        <g stroke="${arrowCol}" stroke-width="2.9" fill="none">
+          <path d="${topArc}" />
+          <path d="${bottomArc}" />
         </g>
-        <path d="M14 9 L9 11.5 L11.5 16 Z" fill="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" />
-        <path d="M18 23 L23 20.5 L20.5 16 Z" fill="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" />
+        <path d="${leftHead}" fill="${arrowCol}" />
+        <path d="${rightHead}" fill="${arrowCol}" />
       </g>`;
     },
   },
@@ -329,48 +367,34 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     name: 'BACK Arrow',
     unicodeHex: 'U+1F519',
     category: 'arrows',
-    tags: ['back arrow', 'back', 'return', 'arrow', 'left', 'button', 'previous', 'reverse', '🔙'],
+    tags: ['back arrow', 'back', 'return', 'arrow', 'left', 'previous', 'reverse', '🔙'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#93C5FD', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#0F172A', fillSecondary: '#475569', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      const textSw = Math.max(1.2, sw * 0.75);
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="5" width="26" height="22" rx="3.5" />
-          <!-- Complete BACK text (B, A, C, K) -->
-          <g stroke-width="${textSw}">
-            <!-- B -->
-            <path d="M7 9 V15 H9.5 C10.6 15 11.2 14.3 11.2 13.5 C11.2 12.7 10.5 12 9.5 12 H7 M7 12 H9.3 C10.2 12 10.8 11.4 10.8 10.5 C10.8 9.6 10.2 9 9.3 9 Z" />
-            <!-- A -->
-            <path d="M12 15 L13.8 9 L15.6 15 M12.6 13.2 H15" />
-            <!-- C -->
-            <path d="M19.5 10.2 C19 9.3 17.8 9 16.8 9.5 C15.8 10.2 15.5 11.5 15.5 12 C15.5 13.2 16 14.8 17.2 15 C18.2 15.2 19.2 14.5 19.5 13.8" />
-            <!-- K -->
-            <path d="M21.2 9 V15 M24.8 9 L21.5 12.2 L24.8 15" />
-          </g>
-          <!-- Arrow pointing left -->
-          <path d="M22 20.5 H10 M14 17.5 L10 20.5 L14 23.5" stroke-width="${sw + 0.4}" />
-        </g>`;
-      }
+      const textSw = Math.max(1.5, sw * 0.85);
+      const isOutline = opts.style === 'outline';
+      const arrowCol = isOutline ? c.stroke : c.primary;
+      const textCol = isOutline ? c.stroke : (opts.style === 'duotone' ? c.secondary : c.primary);
+      const arrowShape = 'M6.5 11.0 L13.0 6.4 V9.2 H25.0 V12.8 H13.0 V15.6 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="26" height="22" rx="3.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <g stroke="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Complete BACK text (B, A, C, K) -->
-          <g stroke-width="${textSw}">
-            <!-- B -->
-            <path d="M7 9 V15 H9.5 C10.6 15 11.2 14.3 11.2 13.5 C11.2 12.7 10.5 12 9.5 12 H7 M7 12 H9.3 C10.2 12 10.8 11.4 10.8 10.5 C10.8 9.6 10.2 9 9.3 9 Z" />
-            <!-- A -->
-            <path d="M12 15 L13.8 9 L15.6 15 M12.6 13.2 H15" />
-            <!-- C -->
-            <path d="M19.5 10.2 C19 9.3 17.8 9 16.8 9.5 C15.8 10.2 15.5 11.5 15.5 12 C15.5 13.2 16 14.8 17.2 15 C18.2 15.2 19.2 14.5 19.5 13.8" />
-            <!-- K -->
-            <path d="M21.2 9 V15 M24.8 9 L21.5 12.2 L24.8 15" />
-          </g>
-          <!-- Arrow left -->
-          <path d="M22 20.5 H10 M14 17.5 L10 20.5 L14 23.5" stroke-width="${sw + 0.5}" />
+        <!-- Left Arrow -->
+        ${
+          isOutline
+            ? `<path d="${arrowShape}" fill="none" stroke="${arrowCol}" stroke-width="${Math.max(1.4, sw * 0.8)}" />`
+            : `<path d="${arrowShape}" fill="${arrowCol}" />`
+        }
+        <!-- BACK Text -->
+        <g stroke="${textCol}" stroke-width="${textSw}" fill="none">
+          <!-- B -->
+          <path d="M6.0 24.8 V18.8 H8.4 C9.3 18.8 9.8 19.4 9.8 20.2 C9.8 21.0 9.2 21.7 8.2 21.7 H6.0 M6.0 21.7 H8.6 C9.6 21.7 10.1 22.4 10.1 23.3 C10.1 24.2 9.5 24.8 8.5 24.8 Z" />
+          <!-- A -->
+          <path d="M11.3 24.8 L13.3 18.8 L15.3 24.8 M12.0 22.9 H14.6" />
+          <!-- C -->
+          <path d="M20.2 20.0 C19.7 19.1 18.8 18.7 17.8 18.9 C16.7 19.2 16.3 20.4 16.3 21.8 C16.3 23.3 16.8 24.5 17.9 24.8 C18.9 25.0 19.7 24.5 20.2 23.6" />
+          <!-- K -->
+          <path d="M22.0 18.8 V24.8 M25.6 18.8 L22.2 21.9 L25.8 24.8" />
         </g>
       </g>`;
     },
@@ -383,30 +407,32 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     name: 'END Arrow',
     unicodeHex: 'U+1F51A',
     category: 'arrows',
-    tags: ['end arrow', 'end', 'finish', 'arrow', 'left', 'last', 'button', 'stop', '🔚'],
+    tags: ['end arrow', 'end', 'finish', 'arrow', 'left', 'last', 'stop', '🔚'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#93C5FD', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#0F172A', fillSecondary: '#475569', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="5" width="26" height="22" rx="3.5" />
-          <path d="M11 9.5 H7 V14.5 H11 M7 12 H10.5" />
-          <path d="M13 14.5 V9.5 L17.5 14.5 V9.5" />
-          <path d="M20 9.5 H22 C24 9.5 25 10.5 25 12 C25 13.5 24 14.5 22 14.5 H20 Z" />
-          <!-- Arrow pointing left -->
-          <path d="M22 21 H10 M14 17 L10 21 L14 25" />
-        </g>`;
-      }
+      const textSw = Math.max(1.5, sw * 0.85);
+      const isOutline = opts.style === 'outline';
+      const arrowCol = isOutline ? c.stroke : c.primary;
+      const textCol = isOutline ? c.stroke : (opts.style === 'duotone' ? c.secondary : c.primary);
+      const arrowShape = 'M6.5 11.0 L13.0 6.4 V9.2 H25.0 V12.8 H13.0 V15.6 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="26" height="22" rx="3.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <g stroke="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" stroke-width="${sw}" fill="none">
-          <path d="M11 9.5 H7 V14.5 H11 M7 12 H10.5" />
-          <path d="M13 14.5 V9.5 L17.5 14.5 V9.5" />
-          <path d="M20 9.5 H22 C24 9.5 25 10.5 25 12 C25 13.5 24 14.5 22 14.5 H20 Z" />
-          <path d="M22 21 H10 M14 17 L10 21 L14 25" stroke-width="${sw + 0.6}" />
+        <!-- Left Arrow -->
+        ${
+          isOutline
+            ? `<path d="${arrowShape}" fill="none" stroke="${arrowCol}" stroke-width="${Math.max(1.4, sw * 0.8)}" />`
+            : `<path d="${arrowShape}" fill="${arrowCol}" />`
+        }
+        <!-- END Text -->
+        <g stroke="${textCol}" stroke-width="${textSw}" fill="none">
+          <!-- E -->
+          <path d="M11.2 18.8 H7.4 V24.8 H11.2 M7.4 21.8 H10.4" />
+          <!-- N -->
+          <path d="M13.5 24.8 V18.8 L18.0 24.8 V18.8" />
+          <!-- D -->
+          <path d="M20.4 18.8 H22.4 C24.1 18.8 25.0 19.9 25.0 21.8 C25.0 23.7 24.1 24.8 22.4 24.8 H20.4 Z" />
         </g>
       </g>`;
     },
@@ -421,32 +447,28 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     category: 'arrows',
     tags: ['on arrow', 'on', 'arrow', 'exclamation', 'active', 'toggle', 'double arrow', '🔛'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#93C5FD', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#0F172A', fillSecondary: '#475569', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="5" width="26" height="22" rx="3.5" />
-          <!-- ON! Text -->
-          <circle cx="10" cy="12" r="2.8" />
-          <path d="M15 14.8 V9.5 L19.5 14.8 V9.5" />
-          <line x1="22.5" y1="9.5" x2="22.5" y2="13" />
-          <circle cx="22.5" cy="15" r="0.6" fill="${c.stroke}" />
-          <!-- Double-ended arrow -->
-          <path d="M8 21 H24 M11 18 L8 21 L11 24 M21 18 L24 21 L21 24" />
-        </g>`;
-      }
+      const textSw = Math.max(1.5, sw * 0.85);
+      const isOutline = opts.style === 'outline';
+      const arrowCol = isOutline ? c.stroke : c.primary;
+      const textCol = isOutline ? c.stroke : (opts.style === 'duotone' ? c.secondary : c.primary);
+      const arrowShape = 'M5.5 11.0 L11.0 6.8 V9.3 H21.0 V6.8 L26.5 11.0 L21.0 15.2 V12.7 H11.0 V15.2 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="26" height="22" rx="3.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <g stroke="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" stroke-width="${sw}" fill="none">
-          <circle cx="10" cy="12" r="2.8" />
-          <path d="M15 14.8 V9.5 L19.5 14.8 V9.5" />
-          <line x1="22.5" y1="9.5" x2="22.5" y2="13" />
-          <circle cx="22.5" cy="15" r="0.6" fill="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" />
-          <!-- Double arrow -->
-          <path d="M8 21 H24 M11 18 L8 21 L11 24 M21 18 L24 21 L21 24" stroke-width="${sw + 0.6}" />
+        <!-- Double-Ended Arrow -->
+        ${
+          isOutline
+            ? `<path d="${arrowShape}" fill="none" stroke="${arrowCol}" stroke-width="${Math.max(1.4, sw * 0.8)}" />`
+            : `<path d="${arrowShape}" fill="${arrowCol}" />`
+        }
+        <!-- ON! Text -->
+        <g stroke="${textCol}" stroke-width="${textSw}" fill="none">
+          <ellipse cx="10.8" cy="21.8" rx="2.3" ry="3.0" />
+          <path d="M15.4 24.8 V18.8 L19.8 24.8 V18.8" />
+          <line x1="22.6" y1="18.8" x2="22.6" y2="22.5" />
+          <circle cx="22.6" cy="24.6" r="0.7" fill="${textCol}" stroke="none" />
         </g>
       </g>`;
     },
@@ -459,33 +481,34 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     name: 'SOON Arrow',
     unicodeHex: 'U+1F51C',
     category: 'arrows',
-    tags: ['soon arrow', 'soon', 'arrow', 'right', 'coming', 'future', 'button', '🔜'],
+    tags: ['soon arrow', 'soon', 'arrow', 'right', 'coming', 'future', '🔜'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#93C5FD', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#0F172A', fillSecondary: '#475569', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="5" width="26" height="22" rx="3.5" />
-          <!-- SOON text -->
-          <path d="M9.5 10 C8.5 9 6.5 9.5 6.5 10.8 C6.5 12 9.5 12.2 9.5 13.5 C9.5 14.8 7.5 15.2 6.5 14" />
-          <circle cx="13" cy="12" r="2.3" />
-          <circle cx="19" cy="12" r="2.3" />
-          <path d="M23 14.5 V9.5 L26.5 14.5 V9.5" />
-          <!-- Arrow pointing right -->
-          <path d="M10 21 H22 M18 17 L22 21 L18 25" />
-        </g>`;
-      }
+      const textSw = Math.max(1.5, sw * 0.85);
+      const isOutline = opts.style === 'outline';
+      const arrowCol = isOutline ? c.stroke : c.primary;
+      const textCol = isOutline ? c.stroke : (opts.style === 'duotone' ? c.secondary : c.primary);
+      const arrowShape = 'M25.5 11.0 L19.0 6.4 V9.2 H7.0 V12.8 H19.0 V15.6 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="26" height="22" rx="3.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <g stroke="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" stroke-width="${sw}" fill="none">
-          <path d="M9.5 10 C8.5 9 6.5 9.5 6.5 10.8 C6.5 12 9.5 12.2 9.5 13.5 C9.5 14.8 7.5 15.2 6.5 14" />
-          <circle cx="13" cy="12" r="2.3" />
-          <circle cx="19" cy="12" r="2.3" />
-          <path d="M23 14.5 V9.5 L26.5 14.5 V9.5" />
-          <path d="M10 21 H22 M18 17 L22 21 L18 25" stroke-width="${sw + 0.6}" />
+        <!-- Right Arrow -->
+        ${
+          isOutline
+            ? `<path d="${arrowShape}" fill="none" stroke="${arrowCol}" stroke-width="${Math.max(1.4, sw * 0.8)}" />`
+            : `<path d="${arrowShape}" fill="${arrowCol}" />`
+        }
+        <!-- SOON Text -->
+        <g stroke="${textCol}" stroke-width="${textSw}" fill="none">
+          <!-- S -->
+          <path d="M9.3 19.8 C8.9 19.0 7.8 18.7 6.9 19.0 C6.0 19.3 5.8 20.4 6.5 21.0 C7.2 21.6 8.8 21.8 9.3 22.7 C9.8 23.7 9.0 24.8 7.7 24.8 C6.7 24.8 6.0 24.3 5.7 23.5" />
+          <!-- O -->
+          <ellipse cx="12.7" cy="21.8" rx="1.9" ry="3.0" />
+          <!-- O -->
+          <ellipse cx="18.2" cy="21.8" rx="1.9" ry="3.0" />
+          <!-- N -->
+          <path d="M22.1 24.8 V18.8 L26.0 24.8 V18.8" />
         </g>
       </g>`;
     },
@@ -498,33 +521,32 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     name: 'TOP Arrow',
     unicodeHex: 'U+1F51D',
     category: 'arrows',
-    tags: ['top arrow', 'top', 'arrow', 'up', 'first', 'highest', 'button', 'above', '🔝'],
+    tags: ['top arrow', 'top', 'arrow', 'up', 'first', 'highest', 'above', '🔝'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', fillSecondary: '#93C5FD', stroke: '#1D4ED8' });
+      const c = resolveColors(opts, { fillPrimary: '#0F172A', fillSecondary: '#475569', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="5" width="26" height="22" rx="3.5" />
-          <!-- Arrow pointing up -->
-          <path d="M16 13 V7 M12 11 L16 7 L20 11" />
-          <!-- TOP text underneath -->
-          <path d="M6 18 H11 M8.5 18 V23" />
-          <circle cx="16" cy="20.5" r="2.5" />
-          <path d="M21 23 V18 H24 C25 18 26 18.5 26 19.5 C26 20.5 25 21 24 21 H21" />
-        </g>`;
-      }
+      const textSw = Math.max(1.5, sw * 0.85);
+      const isOutline = opts.style === 'outline';
+      const arrowCol = isOutline ? c.stroke : c.primary;
+      const textCol = isOutline ? c.stroke : (opts.style === 'duotone' ? c.secondary : c.primary);
+      const arrowShape = 'M16.0 5.5 L10.5 11.5 H14.1 V16.0 H17.9 V11.5 H21.5 Z';
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="5" width="26" height="22" rx="3.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <g stroke="${opts.style === 'duotone' ? c.secondary : '#FFFFFF'}" stroke-width="${sw}" fill="none">
-          <!-- Upward arrow -->
-          <path d="M16 13 V7 M12 11 L16 7 L20 11" stroke-width="${sw + 0.6}" />
-          <!-- TOP text -->
-          <path d="M6 18 H11 M8.5 18 V23" />
-          <circle cx="16" cy="20.5" r="2.5" />
-          <path d="M21 23 V18 H24 C25 18 26 18.5 26 19.5 C26 20.5 25 21 24 21 H21" />
+        <!-- Upward Arrow -->
+        ${
+          isOutline
+            ? `<path d="${arrowShape}" fill="none" stroke="${arrowCol}" stroke-width="${Math.max(1.4, sw * 0.8)}" />`
+            : `<path d="${arrowShape}" fill="${arrowCol}" />`
+        }
+        <!-- TOP Text -->
+        <g stroke="${textCol}" stroke-width="${textSw}" fill="none">
+          <!-- T -->
+          <path d="M6.6 19.0 H11.8 M9.2 19.0 V25.0" />
+          <!-- O -->
+          <ellipse cx="16.0" cy="22.0" rx="2.4" ry="3.0" />
+          <!-- P -->
+          <path d="M20.6 25.0 V19.0 H23.4 C24.6 19.0 25.3 19.7 25.3 20.6 C25.3 21.5 24.6 22.2 23.4 22.2 H20.6" />
         </g>
       </g>`;
     },
@@ -546,7 +568,7 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
       const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
         <!-- Roof line overhead -->
         <path d="M7 10.2 L16 6 L25 10.2" fill="none" stroke="${ink}" stroke-width="${Math.max(1.8, sw)}" />
         <!-- Head -->
@@ -574,27 +596,13 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
       const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#C4B5FD', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
       const serifFontFamily = "'Noto Serif Devanagari', 'Kokila', 'Shree Devanagari 714', 'Georgia', serif";
 
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="3" y="3" width="26" height="26" rx="6" />
-          <text x="16" y="21.5" text-anchor="middle" font-family="${serifFontFamily}" font-weight="bold" font-size="16" fill="${c.stroke}" stroke="none">ॐ</text>
-        </g>`;
-      }
-
-      if (opts.style === 'silhouette') {
-        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" />
-          <text x="16" y="21.5" text-anchor="middle" font-family="${serifFontFamily}" font-weight="bold" font-size="16" fill="#FFFFFF" stroke="none">ॐ</text>
-        </g>`;
-      }
-
-      const textFill = opts.style === 'duotone' ? c.secondary : '#FFFFFF';
-
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="3" width="26" height="26" rx="6" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <text x="16" y="21.5" text-anchor="middle" font-family="${serifFontFamily}" font-weight="bold" font-size="16" fill="${textFill}" stroke="none">ॐ</text>
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <text x="16" y="21.5" text-anchor="middle" font-family="${serifFontFamily}" font-weight="bold" font-size="16" fill="${ink}" stroke="none">ॐ</text>
       </g>`;
     },
   },
@@ -608,50 +616,35 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['menorah', 'hanukkah', 'candelabrum', 'judaism', 'jewish', 'candles', 'flame', 'lights', '🕎'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', fillSecondary: '#EF4444', stroke: '#92400E' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#C4B5FD', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      const thin = Math.max(1, sw * 0.7);
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Stand & base -->
-          <line x1="16" y1="11" x2="16" y2="28" />
-          <path d="M11 28 H21" />
-          <!-- 4 nested branch pairs -->
-          <path d="M13.5 14 C13.5 18 18.5 18 18.5 14" />
-          <path d="M11 14 C11 20.5 21 20.5 21 14" />
-          <path d="M8.5 14 C8.5 23 23.5 23 23.5 14" />
-          <path d="M6 14 C6 25.5 26 25.5 26 14" />
-          <!-- Flames -->
-          <circle cx="16" cy="8" r="1" fill="${c.stroke}" />
-          <circle cx="6" cy="11" r="1" fill="${c.stroke}" />
-          <circle cx="26" cy="11" r="1" fill="${c.stroke}" />
-        </g>`;
-      }
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Brass base and central stem -->
-        <line x1="11" y1="28" x2="21" y2="28" stroke="${c.stroke}" stroke-width="${sw + 1}" />
-        <line x1="16" y1="10" x2="16" y2="28" stroke="${c.primary}" stroke-width="${sw + 0.8}" />
-        <!-- Symmetrical curved branches -->
-        <g stroke="${c.primary}" stroke-width="${sw}" fill="none">
-          <path d="M13.5 13.5 C13.5 17.5 18.5 17.5 18.5 13.5" />
-          <path d="M11 13.5 C11 20 21 20 21 13.5" />
-          <path d="M8.5 13.5 C8.5 22.5 23.5 22.5 23.5 13.5" />
-          <path d="M6 13.5 C6 25 26 25 26 13.5" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <!-- Stand & base -->
+        <line x1="12" y1="24.5" x2="20" y2="24.5" stroke="${ink}" stroke-width="${Math.max(1.6, sw * 0.9)}" />
+        <line x1="16" y1="11.5" x2="16" y2="24.5" stroke="${ink}" stroke-width="${Math.max(1.5, sw * 0.8)}" />
+        <!-- 4 nested curved branches -->
+        <g stroke="${ink}" stroke-width="${Math.max(1.3, sw * 0.7)}" fill="none">
+          <path d="M13.8 14.5 C13.8 17.2 18.2 17.2 18.2 14.5" />
+          <path d="M11.7 14.5 C11.7 19.2 20.3 19.2 20.3 14.5" />
+          <path d="M9.6 14.5 C9.6 21.2 22.4 21.2 22.4 14.5" />
+          <path d="M7.5 14.5 C7.5 23.2 24.5 23.2 24.5 14.5" />
         </g>
-        <!-- Golden candle flames on all 9 branches -->
-        <g fill="${opts.style === 'duotone' ? c.secondary : '#F59E0B'}" stroke="${opts.style === 'duotone' ? c.secondary : '#EA580C'}" stroke-width="${thin}">
-          <circle cx="16" cy="7.5" r="1.6" />
-          <circle cx="13.5" cy="10.5" r="1.4" />
-          <circle cx="18.5" cy="10.5" r="1.4" />
-          <circle cx="11" cy="10.5" r="1.4" />
-          <circle cx="21" cy="10.5" r="1.4" />
-          <circle cx="8.5" cy="10.5" r="1.4" />
-          <circle cx="23.5" cy="10.5" r="1.4" />
-          <circle cx="6" cy="10.5" r="1.4" />
-          <circle cx="26" cy="10.5" r="1.4" />
+        <!-- Flames on all 9 branches -->
+        <g fill="${ink}">
+          <circle cx="16" cy="9" r="1.1" />
+          <circle cx="13.8" cy="12" r="0.9" />
+          <circle cx="18.2" cy="12" r="0.9" />
+          <circle cx="11.7" cy="12" r="0.9" />
+          <circle cx="20.3" cy="12" r="0.9" />
+          <circle cx="9.6" cy="12" r="0.9" />
+          <circle cx="22.4" cy="12" r="0.9" />
+          <circle cx="7.5" cy="12" r="0.9" />
+          <circle cx="24.5" cy="12" r="0.9" />
         </g>
       </g>`;
     },
@@ -666,23 +659,19 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['dotted six-pointed star', 'star', 'hexagram', 'judaism', 'jewish', 'magen david', 'dot', 'symbol', '🔯'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#FBBF24', stroke: '#5B21B6' });
+      const c = resolveColors(opts, { fillPrimary: '#7C3AED', fillSecondary: '#C4B5FD', stroke: '#5B21B6' });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <polygon points="16,5 26,22 6,22" />
-          <polygon points="16,27 26,10 6,10" />
-          <circle cx="16" cy="16" r="2" fill="${c.stroke}" />
-        </g>`;
-      }
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
 
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="16,5 26,22 6,22" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${sw}" />
-        <polygon points="16,27 26,10 6,10" fill="${opts.style === 'duotone' ? c.secondary : c.primary}" stroke="${c.stroke}" stroke-width="${sw}" opacity="${opts.style === 'duotone' ? '0.85' : '1'}" />
-        <!-- Central dot -->
-        <circle cx="16" cy="16" r="2.4" fill="${opts.style === 'duotone' ? c.secondary : '#FBBF24'}" stroke="${c.stroke}" stroke-width="${Math.max(1, sw * 0.7)}" />
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.5, sw * 0.85) : 1.8}" fill="none">
+          <polygon points="16,7.5 23.4,20.5 8.6,20.5" />
+          <polygon points="16,24.5 23.4,11.5 8.6,11.5" />
+        </g>
+        <circle cx="16" cy="16" r="1.7" fill="${ink}" />
       </g>`;
     },
   },
@@ -789,37 +778,101 @@ export const toolsFaithMediaIcons: WimojiIconDef[] = [
     category: 'objects-places',
     tags: ['synagogue', 'judaism', 'jewish', 'temple', 'worship', 'building', 'star of david', 'religion', '🕍'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#2563EB', fillSecondary: '#F59E0B', stroke: '#1E40AF' });
+      const c = resolveColors(opts, {
+        fillPrimary: '#2563EB',
+        fillSecondary: '#F8FAFC',
+        fillAccent: '#F59E0B',
+        stroke: '#1E3A8A',
+      });
       const badge = getBadgeMarkup(opts);
       const sw = opts.strokeWidth ?? 2;
-      const thin = Math.max(1, sw * 0.7);
+      const fine = Math.max(0.75, sw * 0.6);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
 
-      if (opts.style === 'outline') {
+      const starUp = 'M16 11.4 L17.3 13.7 H14.7 Z';
+      const starDown = 'M16 14.4 L14.7 12.1 H17.3 Z';
+
+      if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <!-- Building facade with gabled pediment -->
-          <path d="M6 14 L16 7 L26 14 V27 H6 Z" />
-          <!-- Arched portal entrance -->
-          <path d="M13 27 V20 C13 18 19 18 19 20 V27" />
-          <!-- Star of David on pediment -->
-          <circle cx="16" cy="12.5" r="2.5" />
-          <!-- Side arched windows -->
-          <rect x="8" y="16" width="3" height="6" rx="1.5" />
-          <rect x="21" y="16" width="3" height="6" rx="1.5" />
+          <!-- Central Dome & Finial -->
+          <line x1="16" y1="2.5" x2="16" y2="4.5" stroke-width="${fine}" />
+          <path d="M11 10.5 C11 6.2 13.2 4.5 16 4.5 C18.8 4.5 21 6.2 21 10.5" />
+          <!-- Left & Right Turret Domes -->
+          <path d="M4.5 14 C4.5 11.6 5.6 10.5 7 10.5 C8.4 10.5 9.5 11.6 9.5 14" stroke-width="${fine}" />
+          <path d="M22.5 14 C22.5 11.6 23.6 10.5 25 10.5 C26.4 10.5 27.5 11.6 27.5 14" stroke-width="${fine}" />
+          <!-- Main Facade & Wings -->
+          <rect x="4.5" y="14" width="5" height="14" />
+          <rect x="22.5" y="14" width="5" height="14" />
+          <path d="M9.5 14 L16 9.5 L22.5 14 V28 H9.5 Z" />
+          <!-- Star of David -->
+          <path d="${starUp}" stroke-width="${fine}" />
+          <path d="${starDown}" stroke-width="${fine}" />
+          <!-- Arched Portal & Side Windows -->
+          <path d="M13.6 28 V21.5 A2.4 2.4 0 0 1 18.4 21.5 V28" />
+          <path d="M6.2 21 V18 A0.8 0.8 0 0 1 7.8 18 V21 Z" stroke-width="${fine}" />
+          <path d="M24.2 21 V18 A0.8 0.8 0 0 1 25.8 18 V21 Z" stroke-width="${fine}" />
         </g>`;
       }
 
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <line x1="16" y1="2.4" x2="16" y2="4.8" stroke="${c.primary}" stroke-width="1.2" />
+          <path d="M11 10.5 C11 6.2 13.2 4.5 16 4.5 C18.8 4.5 21 6.2 21 10.5 Z" fill="${c.primary}" />
+          <path d="M4.5 14 C4.5 11.6 5.6 10.5 7 10.5 C8.4 10.5 9.5 11.6 9.5 14 Z" fill="${c.primary}" />
+          <path d="M22.5 14 C22.5 11.6 23.6 10.5 25 10.5 C26.4 10.5 27.5 11.6 27.5 14 Z" fill="${c.primary}" />
+          <rect x="4.5" y="14" width="5" height="14" fill="${c.primary}" />
+          <rect x="22.5" y="14" width="5" height="14" fill="${c.primary}" />
+          <path d="M9.5 14 L16 9.5 L22.5 14 V28 H9.5 Z" fill="${c.primary}" />
+          <path d="M9.5 14 L16 9.5 L22.5 14" fill="none" stroke="#FFFFFF" stroke-width="0.7" />
+          <path d="${starUp}" fill="none" stroke="#FFFFFF" stroke-width="0.65" />
+          <path d="${starDown}" fill="none" stroke="#FFFFFF" stroke-width="0.65" />
+          <path d="M13.6 28 V21.5 A2.4 2.4 0 0 1 18.4 21.5 V28 Z" fill="#FFFFFF" />
+          <path d="M6.2 21 V18 A0.8 0.8 0 0 1 7.8 18 V21 Z" fill="#FFFFFF" />
+          <path d="M24.2 21 V18 A0.8 0.8 0 0 1 25.8 18 V21 Z" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const wallFill = isDuotone ? c.secondary : '#F1F5F9';
+      const wingFill = isDuotone ? c.secondary : '#E2E8F0';
+      const domeFill = c.primary;
+      const domeDark = isDuotone ? c.stroke : '#1D4ED8';
+      const goldTrim = isDuotone ? c.accent : '#F59E0B';
+      const doorFill = isDuotone ? c.stroke : '#78350F';
+      const glassFill = isDuotone ? c.accent : '#38BDF8';
+      const edgeStroke = isDuotone ? c.stroke : '#64748B';
+
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <!-- Stone sanctuary facade -->
-        <path d="M6 14 L16 7 L26 14 V27 H6 Z" fill="#E2E8F0" stroke="${c.stroke}" stroke-width="${sw}" />
-        <!-- Roof pediment trim -->
-        <path d="M5 14 L16 6 L27 14" stroke="${c.primary}" stroke-width="${sw + 0.5}" fill="none" />
-        <!-- Star of David badge -->
-        <circle cx="16" cy="12.5" r="2.8" fill="${opts.style === 'duotone' ? c.secondary : '#F59E0B'}" stroke="${c.stroke}" stroke-width="${thin}" />
-        <!-- Arched doorway -->
-        <path d="M13 27 V20.5 C13 18 19 18 19 20.5 V27 Z" fill="${opts.style === 'duotone' ? c.secondary : '#1E293B'}" stroke="${c.stroke}" stroke-width="${thin}" />
-        <!-- Stained-glass side arched windows -->
-        <rect x="8" y="16" width="3" height="6" rx="1.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${thin}" />
-        <rect x="21" y="16" width="3" height="6" rx="1.5" fill="${c.primary}" stroke="${c.stroke}" stroke-width="${thin}" />
+        <!-- Central Blue Dome & Golden Finial -->
+        <line x1="16" y1="2.4" x2="16" y2="4.6" stroke="${goldTrim}" stroke-width="1.2" />
+        <path d="M11 10.8 C11 6.2 13.2 4.5 16 4.5 C18.8 4.5 21 6.2 21 10.8 Z" fill="${domeFill}" stroke="${domeDark}" stroke-width="0.8" />
+        <path d="M12.8 9.2 C13.2 6.8 14.3 5.8 15.6 5.6" fill="none" stroke="#FFFFFF" stroke-width="0.6" opacity="0.55" />
+
+        <!-- Flanking Turret Domes & Wings -->
+        <path d="M4.5 14 C4.5 11.6 5.6 10.5 7 10.5 C8.4 10.5 9.5 11.6 9.5 14 Z" fill="${domeFill}" stroke="${domeDark}" stroke-width="0.7" />
+        <path d="M22.5 14 C22.5 11.6 23.6 10.5 25 10.5 C26.4 10.5 27.5 11.6 27.5 14 Z" fill="${domeFill}" stroke="${domeDark}" stroke-width="0.7" />
+        <rect x="4.5" y="14" width="5" height="14" fill="${wingFill}" stroke="${edgeStroke}" stroke-width="0.75" />
+        <rect x="22.5" y="14" width="5" height="14" fill="${wingFill}" stroke="${edgeStroke}" stroke-width="0.75" />
+
+        <!-- Central Sanctuary Gable Facade -->
+        <path d="M9.5 14 L16 9.5 L22.5 14 V28 H9.5 Z" fill="${wallFill}" stroke="${edgeStroke}" stroke-width="0.8" />
+        <path d="M8.8 14.2 L16 9.2 L23.2 14.2" fill="none" stroke="${domeFill}" stroke-width="1.3" />
+
+        <!-- Six-Pointed Star of David -->
+        <g stroke="${domeFill}" stroke-width="0.7" fill="none">
+          <path d="${starUp}" />
+          <path d="${starDown}" />
+        </g>
+
+        <!-- Side Arched Stained-Glass Windows -->
+        <path d="M6.2 21.5 V18 A0.8 0.8 0 0 1 7.8 18 V21.5 Z" fill="${glassFill}" stroke="${domeDark}" stroke-width="0.55" />
+        <path d="M24.2 21.5 V18 A0.8 0.8 0 0 1 25.8 18 V21.5 Z" fill="${glassFill}" stroke="${domeDark}" stroke-width="0.55" />
+
+        <!-- Arched Double Wooden Entrance & Steps -->
+        <path d="M13.6 28 V21.5 A2.4 2.4 0 0 1 18.4 21.5 V28 Z" fill="${doorFill}" stroke="${edgeStroke}" stroke-width="0.65" />
+        <line x1="16" y1="19.2" x2="16" y2="28" stroke="${goldTrim}" stroke-width="0.55" opacity="0.8" />
+        <rect x="3" y="27.5" width="26" height="1.5" rx="0.4" fill="#CBD5E1" />
       </g>`;
     },
   },

@@ -12,6 +12,7 @@ import {
   renderUnionJackSilhouetteCutout,
   star5Points,
   starNPoints,
+  crescentPath,
 } from './flagsCountryAIcons';
 
 export const flagsCountryLMIcons: WimojiIconDef[] = [
@@ -543,12 +544,14 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const lyCrescent = crescentPath(15.2, 16.0, 2.8, 2.25, 0.78, 0);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="${FLAG_X}" y1="11" x2="${FLAG_X + FLAG_W}" y2="11" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           <line x1="${FLAG_X}" y1="21" x2="${FLAG_X + FLAG_W}" y2="21" stroke-width="${Math.max(0.85, sw * 0.45)}" />
-          <path d="M16.5 13.4 A2.6 2.6 0 1 0 16.5 18.6 A2.1 2.1 0 1 1 16.5 13.4 Z" stroke-width="${Math.max(0.85, sw * 0.42)}" />
-          <polygon points="${star5Points(17.8, 16, 1.3, 0.55)}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          <path d="${lyCrescent}" stroke-width="${Math.max(0.85, sw * 0.42)}" />
+          <polygon points="${star5Points(18.1, 16, 1.35, 0.55)}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -559,8 +562,8 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="28" height="5" fill="${c.primary}" opacity="0.7" />
           <rect x="2" y="11" width="28" height="10" fill="${c.primary}" />
           <rect x="2" y="21" width="28" height="5" fill="${c.primary}" opacity="0.7" />
-          <path d="M16.4 13.2 A2.8 2.8 0 1 0 16.4 18.8 A2.2 2.2 0 1 1 16.4 13.2 Z" fill="#FFFFFF" />
-          <polygon points="${star5Points(17.9, 16, 1.35, 0.55)}" fill="#FFFFFF" />
+          <path d="${lyCrescent}" fill="#FFFFFF" />
+          <polygon points="${star5Points(18.1, 16, 1.35, 0.55)}" fill="#FFFFFF" />
         </g>`;
       }
 
@@ -572,8 +575,8 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         <rect x="2" y="6" width="28" height="5" fill="${redCol}" />
         <rect x="2" y="11" width="28" height="10" fill="${darkCol}" />
         <rect x="2" y="21" width="28" height="5" fill="${greenCol}" />
-        <path d="M16.4 13.2 A2.8 2.8 0 1 0 16.4 18.8 A2.2 2.2 0 1 1 16.4 13.2 Z" fill="#FFFFFF" />
-        <polygon points="${star5Points(17.9, 16, 1.35, 0.55)}" fill="#FFFFFF" />
+        <path d="${lyCrescent}" fill="#FFFFFF" />
+        <polygon points="${star5Points(18.1, 16, 1.35, 0.55)}" fill="#FFFFFF" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -681,11 +684,14 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const mdCrescent = crescentPath(16.65, 16.4, 0.48, 0.39, 0.14, -20);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="11.33" y1="${FLAG_Y}" x2="11.33" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           <line x1="20.67" y1="${FLAG_Y}" x2="20.67" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           <path d="M13.6 15.2 Q16 12.2 18.4 15.2 L17.6 19.2 Q16 20.5 14.4 19.2 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <path d="${mdCrescent}" stroke-width="${Math.max(0.65, sw * 0.32)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -697,6 +703,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
           <rect x="11.33" y="6" width="9.34" height="20" fill="#FFFFFF" />
           <rect x="20.67" y="6" width="9.33" height="20" fill="${c.primary}" opacity="0.75" />
           <path d="M13.4 15.2 L16 12.4 L18.6 15.2 L17.7 19.2 Q16 20.4 14.3 19.2 Z" fill="${c.primary}" />
+          <path d="${mdCrescent}" fill="#FFFFFF" />
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
       }
@@ -713,6 +720,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         <rect x="14.7" y="14.6" width="2.6" height="3.2" rx="0.5" fill="${redCol}" />
         <rect x="14.7" y="16.2" width="2.6" height="1.6" fill="${blueCol}" />
         <circle cx="16" cy="11.6" r="0.65" fill="${yellowCol}" />
+        <path d="${mdCrescent}" fill="${yellowCol}" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -1082,7 +1090,10 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="11.33" y1="${FLAG_Y}" x2="11.33" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           <line x1="20.67" y1="${FLAG_Y}" x2="20.67" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(0.85, sw * 0.45)}" />
-          <path d="M5.4 10 V22 M8.0 10 V22 M6.7 10.6 C7.3 11.4 6.1 12.1 6.7 13 M6.7 15.8 A1.1 1.1 0 1 0 6.7 18" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          <path d="M5.1 11.4 V21.0 M8.2 11.4 V21.0" stroke-width="${Math.max(0.7, sw * 0.34)}" />
+          <circle cx="6.65" cy="11.8" r="0.55" stroke-width="${Math.max(0.65, sw * 0.32)}" />
+          <path d="M5.65 12.5 A1.05 1.05 0 0 0 7.65 12.5 A1.08 0.55 0 0 1 5.65 12.5 Z" stroke-width="${Math.max(0.65, sw * 0.32)}" />
+          <circle cx="6.65" cy="16.85" r="0.95" stroke-width="${Math.max(0.7, sw * 0.34)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -1093,8 +1104,9 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="9.33" height="20" fill="${c.primary}" />
           <rect x="11.33" y="6" width="9.34" height="20" fill="${c.primary}" opacity="0.65" />
           <rect x="20.67" y="6" width="9.33" height="20" fill="${c.primary}" />
-          <path d="M4.8 10.5 H5.6 V21.5 H4.8 Z M7.7 10.5 H8.5 V21.5 H7.7 Z M6.65 9.8 L7.4 11.4 H5.9 Z M6.65 13.8 L7.5 14.8 H5.8 Z M6.65 18.2 L7.5 19.2 H5.8 Z" fill="#FFFFFF" />
-          <circle cx="6.65" cy="16.4" r="1.05" fill="#FFFFFF" />
+          <path d="M4.7 11.4 H5.38 V21.0 H4.7 Z M7.92 11.4 H8.6 V21.0 H7.92 Z M6.65 9.0 L7.22 10.9 H6.08 Z M5.75 12.6 A0.92 0.92 0 0 0 7.55 12.6 A0.96 0.48 0 0 1 5.75 12.6 Z M6.65 13.85 L7.45 14.85 H5.85 Z M5.85 15.15 H7.45 V15.65 H5.85 Z M5.85 18.1 H7.45 V18.6 H5.85 Z M6.65 18.85 L7.45 19.85 H5.85 Z M5.85 20.15 H7.45 V20.9 H5.85 Z" fill="#FFFFFF" />
+          <circle cx="6.65" cy="11.85" r="0.58" fill="#FFFFFF" />
+          <circle cx="6.65" cy="16.85" r="0.95" fill="#FFFFFF" />
         </g>`;
       }
 
@@ -1106,10 +1118,9 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         <rect x="2" y="6" width="9.33" height="20" fill="${redCol}" />
         <rect x="11.33" y="6" width="9.34" height="20" fill="${blueCol}" />
         <rect x="20.67" y="6" width="9.33" height="20" fill="${redCol}" />
-        <path d="M4.8 11 H5.5 V21.4 H4.8 Z M7.8 11 H8.5 V21.4 H7.8 Z M6.65 9.6 L7.3 11.2 H6.0 Z M6.65 13.8 L7.5 14.8 H5.8 Z M6.65 18.2 L7.5 19.2 H5.8 Z" fill="${goldCol}" />
-        <circle cx="6.65" cy="12.5" r="0.7" fill="${goldCol}" />
-        <circle cx="6.65" cy="16.4" r="1.05" fill="${goldCol}" />
-        <rect x="5.9" y="19.6" width="1.5" height="1.1" fill="${goldCol}" />
+        <path d="M4.7 11.4 H5.38 V21.0 H4.7 Z M7.92 11.4 H8.6 V21.0 H7.92 Z M6.65 9.0 L7.12 10.2 H6.85 L7.22 11.0 H6.08 L6.45 10.2 H6.18 Z M5.75 12.6 A0.92 0.92 0 0 0 7.55 12.6 A0.96 0.48 0 0 1 5.75 12.6 Z M6.65 13.85 L7.45 14.85 H5.85 Z M5.85 15.15 H7.45 V15.65 H5.85 Z M5.85 18.1 H7.45 V18.6 H5.85 Z M6.65 18.85 L7.45 19.85 H5.85 Z M5.85 20.15 H7.45 V20.9 H5.85 Z" fill="${goldCol}" />
+        <circle cx="6.65" cy="11.85" r="0.58" fill="${goldCol}" />
+        <circle cx="6.65" cy="16.85" r="0.95" fill="${goldCol}" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -1277,12 +1288,14 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const mrCrescent = crescentPath(16.0, 15.5, 4.4, 3.7, 1.4, -90);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <line x1="${FLAG_X}" y1="9.5" x2="${FLAG_X + FLAG_W}" y2="9.5" stroke-width="${Math.max(0.85, sw * 0.45)}" />
           <line x1="${FLAG_X}" y1="22.5" x2="${FLAG_X + FLAG_W}" y2="22.5" stroke-width="${Math.max(0.85, sw * 0.45)}" />
-          <path d="M12.2 15.6 A4.2 3.8 0 0 0 19.8 15.6 A3.8 2.7 0 0 1 12.2 15.6 Z" stroke-width="${Math.max(0.85, sw * 0.42)}" />
-          <polygon points="${star5Points(16, 13.6, 1.5, 0.62)}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          <path d="${mrCrescent}" stroke-width="${Math.max(0.85, sw * 0.42)}" />
+          <polygon points="${star5Points(16, 13.7, 1.5, 0.62)}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -1293,8 +1306,8 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
           <rect x="2" y="6" width="28" height="3.5" fill="${c.primary}" opacity="0.65" />
           <rect x="2" y="9.5" width="28" height="13" fill="${c.primary}" />
           <rect x="2" y="22.5" width="28" height="3.5" fill="${c.primary}" opacity="0.65" />
-          <path d="M11.8 15.5 A4.4 4.1 0 0 0 20.2 15.5 A4.0 2.7 0 0 1 11.8 15.5 Z" fill="#FFFFFF" />
-          <polygon points="${star5Points(16, 13.5, 1.65, 0.7)}" fill="#FFFFFF" />
+          <path d="${mrCrescent}" fill="#FFFFFF" />
+          <polygon points="${star5Points(16, 13.7, 1.65, 0.7)}" fill="#FFFFFF" />
         </g>`;
       }
 
@@ -1306,8 +1319,8 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         <rect x="2" y="6" width="28" height="3.5" fill="${redCol}" />
         <rect x="2" y="9.5" width="28" height="13" fill="${greenCol}" />
         <rect x="2" y="22.5" width="28" height="3.5" fill="${redCol}" />
-        <path d="M11.7 15.5 A4.5 4.2 0 0 0 20.3 15.5 A4.1 2.75 0 0 1 11.7 15.5 Z" fill="${goldCol}" />
-        <polygon points="${star5Points(16, 13.5, 1.7, 0.72)}" fill="${goldCol}" />
+        <path d="${mrCrescent}" fill="${goldCol}" />
+        <polygon points="${star5Points(16, 13.7, 1.7, 0.72)}" fill="${goldCol}" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -1410,6 +1423,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         <rect x="2" y="6" width="14" height="20" fill="#FFFFFF" />
         <rect x="16" y="6" width="14" height="20" fill="${redCol}" />
         <path d="${crossPath}" fill="${silverCol}" stroke="${redCol}" stroke-width="0.5" />
+        <circle cx="6.3" cy="10.3" r="0.88" fill="none" stroke="#475569" stroke-width="0.32" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },
@@ -1481,10 +1495,12 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const mvCrescent = crescentPath(16.2, 16.0, 3.55, 2.95, 1.0, 0);
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <rect x="5.5" y="9.5" width="21" height="13" rx="1" stroke-width="${Math.max(0.85, sw * 0.44)}" />
-          <path d="M17.2 12.6 A3.4 3.4 0 1 0 17.2 19.4 A2.6 2.8 0 1 1 17.2 12.6 Z" stroke-width="${Math.max(0.85, sw * 0.42)}" />
+          <path d="${mvCrescent}" stroke-width="${Math.max(0.85, sw * 0.42)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -1493,7 +1509,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         return `${badge}<g>
           <rect ${FLAG_RECT_ATTRS} fill="${c.primary}" />
           <rect x="5.5" y="9.5" width="21" height="13" rx="1" fill="${c.primary}" stroke="#FFFFFF" stroke-width="0.9" />
-          <path d="M17.4 12.5 A3.5 3.5 0 1 0 17.4 19.5 A2.6 2.9 0 1 1 17.4 12.5 Z" fill="#FFFFFF" />
+          <path d="${mvCrescent}" fill="#FFFFFF" />
         </g>`;
       }
 
@@ -1503,7 +1519,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       <g clip-path="url(#wimoji-flag-mv-clip)">
         <rect ${FLAG_RECT_ATTRS} fill="${redCol}" />
         <rect x="5.5" y="9.5" width="21" height="13" rx="0.8" fill="${greenCol}" />
-        <path d="M17.5 12.4 A3.6 3.6 0 1 0 17.5 19.6 A2.7 3.0 0 1 1 17.5 12.4 Z" fill="#FFFFFF" />
+        <path d="${mvCrescent}" fill="#FFFFFF" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#475569', 0.5)}`;
     },
@@ -1630,6 +1646,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       const sh = FLAG_H / 14;
       const cw = 13.8;
       const ch = 8 * sh;
+      const myCrescent = crescentPath(7.6, 11.7, 2.8, 2.28, 0.78, 0);
 
       if (o) {
         const stripeLines = [2, 4, 6, 8, 10, 12]
@@ -1641,8 +1658,8 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
           .join('');
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <rect x="${FLAG_X}" y="${FLAG_Y}" width="${cw}" height="${ch.toFixed(2)}" stroke-width="${Math.max(0.85, sw * 0.44)}" />
-          <path d="M8.5 9.2 A2.7 2.7 0 1 0 8.5 14.2 A2.1 2.1 0 1 1 8.5 9.2 Z" stroke-width="${Math.max(0.75, sw * 0.36)}" />
-          <polygon points="${starNPoints(11.3, 11.7, 7, 1.8, 0.85)}" stroke-width="${Math.max(0.65, sw * 0.32)}" />
+          <path d="${myCrescent}" stroke-width="${Math.max(0.75, sw * 0.36)}" />
+          <polygon points="${starNPoints(11.5, 11.7, 7, 1.8, 0.85)}" stroke-width="${Math.max(0.65, sw * 0.32)}" />
           ${stripeLines}
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
@@ -1657,7 +1674,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
         <g clip-path="url(#wimoji-flag-my-sil-clip)">
           ${silStripes}
           <rect x="2" y="6" width="${cw}" height="${ch.toFixed(2)}" fill="${c.primary}" />
-          <path d="M8.6 9.1 A2.8 2.8 0 1 0 8.6 14.3 A2.2 2.2 0 1 1 8.6 9.1 Z" fill="#FFFFFF" />
+          <path d="${myCrescent}" fill="#FFFFFF" />
           <polygon points="${starNPoints(11.5, 11.7, 14, 2.0, 0.9)}" fill="#FFFFFF" />
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
@@ -1674,7 +1691,7 @@ export const flagsCountryLMIcons: WimojiIconDef[] = [
       <g clip-path="url(#wimoji-flag-my-clip)">
         ${stripes}
         <rect x="2" y="6" width="${cw}" height="${ch.toFixed(2)}" fill="${navyCol}" />
-        <path d="M8.6 9.0 A2.8 2.8 0 1 0 8.6 14.4 A2.2 2.2 0 1 1 8.6 9.0 Z" fill="${goldCol}" />
+        <path d="${myCrescent}" fill="${goldCol}" />
         <polygon points="${starNPoints(11.5, 11.7, 14, 2.0, 0.9)}" fill="${goldCol}" />
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;

@@ -11,6 +11,7 @@ import {
   renderUnionJackOutline,
   renderUnionJackSilhouetteCutout,
   star5Points,
+  crescentPath,
 } from './flagsCountryAIcons';
 
 export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
@@ -32,39 +33,41 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
+      const sqRect = 'x="4" y="4" width="24" height="24" rx="3"';
+
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <line x1="15.2" y1="${FLAG_Y}" x2="15.2" y2="${FLAG_Y + FLAG_H}" stroke-width="${Math.max(0.85, sw * 0.45)}" />
-          <path d="M19.8 13.6 L25.2 19.0 M25.2 13.6 L19.8 19.0" stroke-width="${Math.max(0.85, sw * 0.44)}" />
-          <path d="M20.8 12.6 Q22.5 10.6 24.2 12.6 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
-          <rect ${FLAG_RECT_ATTRS} />
+          <line x1="16" y1="4" x2="16" y2="28" stroke-width="${Math.max(0.85, sw * 0.45)}" />
+          <path d="M19.2 14.0 L24.8 19.6 M24.8 14.0 L19.2 19.6" stroke-width="${Math.max(0.85, sw * 0.44)}" />
+          <path d="M20.2 12.9 Q22.0 10.6 23.8 12.9 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <rect ${sqRect} />
         </g>`;
       }
 
       if (s) {
-        return `${badge}<defs><clipPath id="wimoji-flag-va-sil-clip"><rect ${FLAG_RECT_ATTRS} /></clipPath></defs>
+        return `${badge}<defs><clipPath id="wimoji-flag-va-sil-clip"><rect ${sqRect} /></clipPath></defs>
         <g clip-path="url(#wimoji-flag-va-sil-clip)">
-          <rect x="2" y="6" width="13.2" height="20" fill="${c.primary}" />
-          <rect x="15.2" y="6" width="14.8" height="20" fill="#FFFFFF" />
-          <path d="M19.8 13.8 L25.2 19.2 M25.2 13.8 L19.8 19.2" stroke="${c.primary}" stroke-width="1.35" stroke-linecap="round" />
-          <path d="M20.8 12.6 Q22.5 10.2 24.2 12.6 Z" fill="${c.primary}" />
+          <rect x="4" y="4" width="12" height="24" fill="${c.primary}" />
+          <rect x="16" y="4" width="12" height="24" fill="#FFFFFF" />
+          <path d="M19.2 14.0 L24.8 19.6 M24.8 14.0 L19.2 19.6" stroke="${c.primary}" stroke-width="1.35" stroke-linecap="round" />
+          <path d="M20.2 12.9 Q22.0 10.4 23.8 12.9 Z" fill="${c.primary}" />
         </g>
-        ${flagFrameBorder(c.primary, 0.7)}`;
+        <rect ${sqRect} fill="none" stroke="${c.primary}" stroke-width="0.8" opacity="0.7" />`;
       }
 
       const yellowCol = d ? c.primary : '#FFE000';
       const goldCol = d ? c.secondary : '#D97706';
-      return `${badge}<defs><clipPath id="wimoji-flag-va-clip"><rect ${FLAG_RECT_ATTRS} /></clipPath></defs>
+      return `${badge}<defs><clipPath id="wimoji-flag-va-clip"><rect ${sqRect} /></clipPath></defs>
       <g clip-path="url(#wimoji-flag-va-clip)">
-        <rect x="2" y="6" width="13.2" height="20" fill="${yellowCol}" />
-        <rect x="15.2" y="6" width="14.8" height="20" fill="#FFFFFF" />
-        <path d="M19.8 13.9 L25.2 19.3" stroke="#94A3B8" stroke-width="1.25" stroke-linecap="round" />
-        <path d="M25.2 13.9 L19.8 19.3" stroke="${goldCol}" stroke-width="1.25" stroke-linecap="round" />
-        <circle cx="20.0" cy="19.1" r="1.05" fill="none" stroke="${goldCol}" stroke-width="0.7" />
-        <circle cx="25.0" cy="19.1" r="1.05" fill="none" stroke="#94A3B8" stroke-width="0.7" />
-        <path d="M20.8 12.8 Q22.5 10.3 24.2 12.8 Z" fill="#FACC15" stroke="${goldCol}" stroke-width="0.45" />
+        <rect x="4" y="4" width="12" height="24" fill="${yellowCol}" />
+        <rect x="16" y="4" width="12" height="24" fill="#FFFFFF" />
+        <path d="M19.2 14.0 L24.8 19.6" stroke="#94A3B8" stroke-width="1.25" stroke-linecap="round" />
+        <path d="M24.8 14.0 L19.2 19.6" stroke="${goldCol}" stroke-width="1.25" stroke-linecap="round" />
+        <circle cx="19.5" cy="19.3" r="1.05" fill="none" stroke="${goldCol}" stroke-width="0.7" />
+        <circle cx="24.5" cy="19.3" r="1.05" fill="none" stroke="#94A3B8" stroke-width="0.7" />
+        <path d="M20.2 12.9 Q22.0 10.4 23.8 12.9 Z" fill="#FACC15" stroke="${goldCol}" stroke-width="0.45" />
       </g>
-      ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
+      <rect ${sqRect} fill="none" stroke="${d ? c.stroke : '#94A3B8'}" stroke-width="0.8" opacity="0.55" />`;
     },
   },
 
@@ -261,7 +264,8 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <path d="M5.4 13.8 L7.0 18.4 L8.6 13.8 M24.4 13.8 V18.4" stroke-width="${Math.max(0.85, sw * 0.44)}" />
+          <text x="7.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.stroke}" stroke="none">V</text>
+          <text x="25.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.stroke}" stroke="none">I</text>
           <path d="M11.6 13.6 L16 15.2 L20.4 13.6 L18.4 18.8 H13.6 Z" stroke-width="${Math.max(0.8, sw * 0.4)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
@@ -270,7 +274,8 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       if (s) {
         return `${badge}<g>
           <rect ${FLAG_RECT_ATTRS} fill="#FFFFFF" />
-          <path d="M5.2 13.5 L7.0 18.6 L8.8 13.5 M24.4 13.5 V18.6" fill="none" stroke="${c.primary}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="7.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.primary}">V</text>
+          <text x="25.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${c.primary}">I</text>
           <path d="M11.0 13.6 L16 15.2 L21.0 13.6 L18.6 19.2 L16 20.4 L13.4 19.2 Z" fill="${c.primary}" />
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
@@ -280,7 +285,8 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       const goldCol = d ? c.secondary : '#FACC15';
       return `${badge}<g>
         <rect ${FLAG_RECT_ATTRS} fill="#FFFFFF" />
-        <path d="M5.2 13.5 L7.0 18.6 L8.8 13.5 M24.4 13.5 V18.6" fill="none" stroke="${blueCol}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="7.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${blueCol}">V</text>
+        <text x="25.0" y="18.0" font-size="5.6" font-weight="900" text-anchor="middle" fill="${blueCol}">I</text>
         <path d="M10.8 13.5 L16 15.0 L21.2 13.5 L18.8 18.6 L16 20.2 L13.2 18.6 Z" fill="${goldCol}" />
         <path d="M14.3 15.2 H17.7 V17.6 Q16 19.2 14.3 17.6 Z" fill="#FFFFFF" stroke="${blueCol}" stroke-width="0.6" />
         <rect x="14.5" y="15.3" width="3.0" height="0.9" fill="${blueCol}" />
@@ -619,13 +625,17 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       const d = opts.style === 'duotone';
       const s = opts.style === 'silhouette';
 
-      const shield = 'M12.6 11.4 H19.4 V16.4 Q16 19.8 12.6 16.4 Z';
+      const shield = 'M12.6 11.4 H19.4 V16.4 Q16 19.7 12.6 16.4 Z';
+      const crescent = crescentPath(16.0, 13.0, 1.5, 1.24, 0.44, -90);
 
       if (o) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <text x="16" y="9.75" font-size="2.3" font-weight="900" letter-spacing="0.1" text-anchor="middle" fill="${c.stroke}" stroke="none">MAYOTTE</text>
           <path d="${shield}" stroke-width="${Math.max(0.85, sw * 0.44)}" />
-          <line x1="12.6" y1="14.6" x2="19.4" y2="14.6" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <line x1="12.6" y1="14.6" x2="19.4" y2="14.6" stroke-width="${Math.max(0.75, sw * 0.38)}" />
+          <path d="${crescent}" stroke-width="${Math.max(0.7, sw * 0.36)}" />
           <path d="M11.6 13.4 C10.4 15.0 10.6 17.6 12.2 19.0 M20.4 13.4 C21.6 15.0 21.4 17.6 19.8 19.0" stroke-width="${Math.max(0.8, sw * 0.4)}" />
+          <rect x="11.2" y="20.5" width="9.6" height="2.2" rx="0.6" stroke-width="${Math.max(0.75, sw * 0.38)}" />
           <rect ${FLAG_RECT_ATTRS} />
         </g>`;
       }
@@ -633,9 +643,12 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       if (s) {
         return `${badge}<g>
           <rect ${FLAG_RECT_ATTRS} fill="#FFFFFF" />
+          <text x="16" y="9.75" font-size="2.3" font-weight="900" letter-spacing="0.1" text-anchor="middle" fill="${c.primary}">MAYOTTE</text>
           <path d="${shield}" fill="${c.primary}" />
-          <path d="M14.4 13.2 A1.6 1.2 0 0 0 17.6 13.2" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-linecap="round" />
+          <path d="${crescent}" fill="#FFFFFF" />
           <path d="M11.4 13.2 C10.2 14.8 10.5 17.8 12.1 19.0 M20.6 13.2 C21.8 14.8 21.5 17.8 19.9 19.0" fill="none" stroke="${c.primary}" stroke-width="1.15" stroke-linecap="round" />
+          <rect x="11.2" y="20.5" width="9.6" height="2.2" rx="0.6" fill="${c.primary}" />
+          <text x="16" y="21.95" font-size="0.98" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="#FFFFFF">RA HACHIRI</text>
         </g>
         ${flagFrameBorder(c.primary, 0.7)}`;
       }
@@ -644,13 +657,16 @@ export const flagsCountryVWXYZIcons: WimojiIconDef[] = [
       const redCol = d ? c.secondary : '#EF4135';
       return `${badge}<g>
         <rect ${FLAG_RECT_ATTRS} fill="#FFFFFF" />
+        <text x="16" y="9.75" font-size="2.3" font-weight="900" letter-spacing="0.1" text-anchor="middle" fill="${redCol}">MAYOTTE</text>
         <path d="M11.4 13.2 C10.2 14.8 10.5 17.8 12.1 19.0 M20.6 13.2 C21.8 14.8 21.5 17.8 19.9 19.0" fill="none" stroke="#94A3B8" stroke-width="1.15" stroke-linecap="round" />
         <path d="M12.6 11.4 H19.4 V14.6 H12.6 Z" fill="${blueCol}" />
-        <path d="M12.6 14.6 H19.4 V16.4 Q16 19.8 12.6 16.4 Z" fill="${redCol}" />
-        <path d="M12.6 11.4 H19.4 V16.4 Q16 19.8 12.6 16.4 Z" fill="none" stroke="#64748B" stroke-width="0.45" />
-        <path d="M14.4 13.0 A1.6 1.2 0 0 0 17.6 13.0" fill="none" stroke="#FFFFFF" stroke-width="0.95" stroke-linecap="round" />
+        <path d="M12.6 14.6 H19.4 V16.4 Q16 19.7 12.6 16.4 Z" fill="${redCol}" />
+        <path d="${shield}" fill="none" stroke="#64748B" stroke-width="0.45" />
+        <path d="${crescent}" fill="#FFFFFF" />
         <circle cx="14.6" cy="16.2" r="0.65" fill="#FACC15" />
         <circle cx="17.4" cy="16.2" r="0.65" fill="#FACC15" />
+        <rect x="11.2" y="20.5" width="9.6" height="2.2" rx="0.6" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45" />
+        <text x="16" y="21.95" font-size="0.98" font-weight="900" letter-spacing="0.03" text-anchor="middle" fill="#1E293B">RA HACHIRI</text>
       </g>
       ${flagFrameBorder(d ? c.stroke : '#94A3B8')}`;
     },

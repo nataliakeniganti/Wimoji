@@ -22,6 +22,7 @@ import {
   Flag,
   Layers,
   Grid,
+  Sparkles,
 } from 'lucide-react';
 import {
   WimojiCategory,
@@ -64,6 +65,7 @@ const CATEGORY_ICON_MAP: Record<WimojiCategory, React.FC<{ className?: string }>
   objects: Package,
   symbols: Shapes,
   flags: Flag,
+  'extras-unicode': Sparkles,
 };
 
 const STYLE_TABS: { id: WimojiStyle; label: string }[] = [

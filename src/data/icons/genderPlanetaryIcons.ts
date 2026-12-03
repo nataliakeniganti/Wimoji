@@ -242,18 +242,19 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['female', 'lesbian', 'doubled', 'venus', 'gender', 'pride', 'women', '⚢'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EC4899', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EC4899', stroke: '#DB2777' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- First Venus -->
-        <circle cx="11" cy="11" r="5" />
-        <line x1="11" y1="16" x2="11" y2="26" />
-        <line x1="7" y1="21" x2="15" y2="21" />
-        <!-- Second Venus -->
-        <circle cx="21" cy="11" r="5" />
-        <line x1="21" y1="16" x2="21" y2="26" />
-        <line x1="17" y1="21" x2="25" y2="21" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.5, sw * 0.9) : 1.9}" fill="none">
+          <circle cx="12" cy="12.5" r="3.5" />
+          <path d="M12 16v7.5M9.5 19.8h5" />
+          <circle cx="20" cy="12.5" r="3.5" />
+          <path d="M20 16v7.5M17.5 19.8h5" />
+        </g>
       </g>`;
     },
   },
@@ -265,18 +266,19 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['male', 'gay', 'doubled', 'mars', 'gender', 'pride', 'men', '⚣'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <!-- First Mars -->
-        <circle cx="10" cy="20" r="5" />
-        <line x1="13.5" y1="16.5" x2="20" y2="10" />
-        <path d="M16 10h4v4" />
-        <!-- Second Mars -->
-        <circle cx="18" cy="20" r="5" />
-        <line x1="21.5" y1="16.5" x2="28" y2="10" />
-        <path d="M24 10h4v4" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.5, sw * 0.9) : 1.9}" fill="none">
+          <circle cx="11" cy="18.5" r="3.4" />
+          <path d="M13.4 16.1l4.4-4.4M14.8 11.7h3v3" />
+          <circle cx="17.8" cy="18.5" r="3.4" />
+          <path d="M20.2 16.1l4.4-4.4M21.6 11.7h3v3" />
+        </g>
       </g>`;
     },
   },
@@ -288,16 +290,19 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['gender', 'heterosexual', 'venus', 'mars', 'female', 'male', 'interlocked', '⚤'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', stroke: '#7C3AED' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="12" cy="12" r="5" />
-        <line x1="12" y1="17" x2="12" y2="26" />
-        <line x1="8" y1="21" x2="16" y2="21" />
-        <circle cx="20" cy="20" r="5" />
-        <line x1="23.5" y1="16.5" x2="29" y2="11" />
-        <path d="M25 11h4v4" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? Math.max(1.5, sw * 0.9) : 1.9}" fill="none">
+          <circle cx="12.5" cy="12.5" r="3.4" />
+          <path d="M12.5 15.9v7.1M10 19.5h5" />
+          <circle cx="18.5" cy="18.5" r="3.4" />
+          <path d="M20.9 16.1l3.6-3.6M21.5 12.5h3v3" />
+        </g>
       </g>`;
     },
   },
@@ -309,17 +314,18 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['gender', 'intersex', 'androgynous', 'venus', 'mars', 'combined', '⚥'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#A855F7', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#A855F7', stroke: '#9333EA' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="16" cy="15" r="5" />
-        <!-- Top Mars -->
-        <line x1="16" y1="10" x2="16" y2="3" />
-        <path d="M13 5l3-3 3 3" />
-        <!-- Bottom Venus -->
-        <line x1="16" y1="20" x2="16" y2="28" />
-        <line x1="12" y1="24" x2="20" y2="24" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="16" cy="15.5" r="3.6" />
+          <path d="M16 11.9V7.5M13.5 10L16 7.5 18.5 10" />
+          <path d="M16 19.1v5.4M13 21.8h6" />
+        </g>
       </g>`;
     },
   },
@@ -331,14 +337,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['gender', 'transgender', 'male with stroke', 'symbol', 'identity', '⚦'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="12" cy="19" r="6" />
-        <line x1="16" y1="15" x2="26" y2="5" />
-        <path d="M21 5h5v5" />
-        <line x1="18" y1="10" x2="24" y2="16" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="12.5" cy="19.5" r="4" />
+          <path d="M15.3 16.7L23.5 8.5M19.5 8.5h4v4M17.5 11.5l3.5 3.5" />
+        </g>
       </g>`;
     },
   },
@@ -350,14 +359,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['gender', 'vertical male with stroke', 'symbol', 'identity', '⚨'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="16" cy="20" r="6" />
-        <line x1="16" y1="14" x2="16" y2="4" />
-        <path d="M12 7l4-4 4 4" />
-        <line x1="12" y1="10" x2="20" y2="10" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="16" cy="20" r="4" />
+          <path d="M16 16V7.5M13 10.5l3-3 3 3M13 13h6" />
+        </g>
       </g>`;
     },
   },
@@ -369,14 +381,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['gender', 'horizontal male with stroke', 'symbol', 'identity', '⚩'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="10" cy="16" r="6" />
-        <line x1="16" y1="16" x2="27" y2="16" />
-        <path d="M23 12l4 4-4 4" />
-        <line x1="20" y1="12" x2="20" y2="20" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="11.5" cy="16" r="4" />
+          <path d="M15.5 16h9M21.5 13l3 3-3 3M19.2 13v6" />
+        </g>
       </g>`;
     },
   },
@@ -408,12 +423,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['marriage', 'wedding', 'rings', 'interlocked circles', 'love', 'union', 'couple', '⚭'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="12" cy="16" r="6" />
-        <circle cx="20" cy="16" r="6" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="13" cy="16" r="4.5" />
+          <circle cx="19" cy="16" r="4.5" />
+        </g>
       </g>`;
     },
   },
@@ -425,13 +445,18 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['divorced', 'separation', 'rings', 'broken', 'cut', 'divorce', '⚮'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#64748B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#64748B', stroke: '#475569' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="11" cy="16" r="5.5" />
-        <circle cx="21" cy="16" r="5.5" />
-        <line x1="16" y1="7" x2="16" y2="25" stroke="#EF4444" stroke-width="2" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 1.9}" fill="none">
+          <circle cx="12" cy="16" r="4" />
+          <circle cx="20" cy="16" r="4" />
+          <path d="M16 9v14" />
+        </g>
       </g>`;
     },
   },
@@ -443,13 +468,18 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['unmarried partner', 'cohabitation', 'partnership', 'rings', 'couple', '⚯'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#38BDF8', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#0EA5E9', stroke: '#0284C7' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="9" cy="16" r="5" />
-        <line x1="14" y1="16" x2="18" y2="16" />
-        <circle cx="23" cy="16" r="5" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="11" cy="16" r="3.6" />
+          <path d="M14.6 16h2.8" />
+          <circle cx="21" cy="16" r="3.6" />
+        </g>
       </g>`;
     },
   },
@@ -461,12 +491,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['neutrois', 'gender neutral', 'agender', 'genderless', 'nonbinary', '⚲'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="16" cy="11" r="6" />
-        <line x1="16" y1="17" x2="16" y2="28" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="16" cy="12.5" r="4.2" />
+          <path d="M16 16.7V24" />
+        </g>
       </g>`;
     },
   },
@@ -478,13 +513,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['ceres', 'asteroid', 'dwarf planet', 'sickle', 'scythe', 'astronomy', 'astrology', '⚳'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M19 6c-6 0-10 4-10 10s4 6 7 6" />
-        <line x1="16" y1="14" x2="16" y2="27" />
-        <line x1="12" y1="22" x2="20" y2="22" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M18.5 8.5c-4.2 0-7 2.8-7 6.8 0 3.2 2.5 4.5 4.5 4.5" />
+          <path d="M16 14.5V24M12.8 20.5h6.4" />
+        </g>
       </g>`;
     },
   },
@@ -496,13 +535,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['pallas', 'athene', 'asteroid', 'spear', 'diamond', 'astronomy', 'astrology', '⚴'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <polygon points="16,4 22,12 16,19 10,12" />
-        <line x1="16" y1="19" x2="16" y2="28" />
-        <line x1="11" y1="24" x2="21" y2="24" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <polygon points="16,7.5 20.5,13 16,18.5 11.5,13" />
+          <path d="M16 18.5v6M12.5 21.8h7" />
+        </g>
       </g>`;
     },
   },
@@ -514,16 +557,18 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['juno', 'asteroid', 'scepter', 'star', 'astronomy', 'astrology', '⚵'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EC4899', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EC4899', stroke: '#DB2777' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="9" x2="16" y2="28" />
-        <line x1="11" y1="23" x2="21" y2="23" />
-        <!-- Scepter star bursts -->
-        <circle cx="16" cy="6" r="3" />
-        <line x1="12" y1="4" x2="10" y2="2" />
-        <line x1="20" y1="4" x2="22" y2="2" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M16 11.5v13M12.5 21h7" />
+          <circle cx="16" cy="9.5" r="2.2" />
+          <path d="M13.5 8l-1.5-1M18.5 8l1.5-1" />
+        </g>
       </g>`;
     },
   },
@@ -535,13 +580,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['vesta', 'asteroid', 'altar', 'hearth', 'fire', 'flame', 'astronomy', 'astrology', '⚶'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#F59E0B', stroke: '#D97706' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M16 4c-3 4 0 7 0 7s3-3 0-7z" fill="${opts.style === 'outline' ? 'none' : c.primary}" />
-        <line x1="9" y1="13" x2="23" y2="13" />
-        <path d="M11 13v9l5 4 5-4v-9" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M16 7.5c-2.2 2.8 0 5 0 5s2.2-2.2 0-5z" fill="${o ? 'none' : ink}" />
+          <path d="M10.5 14h11M12 14v6.5l4 3.2 4-3.2V14" />
+        </g>
       </g>`;
     },
   },
@@ -553,14 +602,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['chiron', 'centaur', 'key', 'healer', 'astronomy', 'astrology', 'asteroid', '⚷'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#8B5CF6', stroke: '#7C3AED' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <circle cx="16" cy="21" r="6" />
-        <line x1="16" y1="15" x2="16" y2="4" />
-        <line x1="16" y1="8" x2="22" y2="4" />
-        <line x1="16" y1="11" x2="22" y2="7" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <circle cx="16" cy="19.8" r="4.2" />
+          <path d="M16 15.6V8M16 11l4.5-3M16 13.5l4.5-3" />
+        </g>
       </g>`;
     },
   },
@@ -572,13 +624,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['lilith', 'black moon', 'crescent', 'cross', 'astronomy', 'astrology', '⚸'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#0F172A', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#1E293B', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M18 4c-4 2-7 6-7 10s3 8 7 10c-3-2-4-6-4-10s1-8 4-10z" fill="${opts.style === 'outline' ? 'none' : stroke}" />
-        <line x1="14" y1="17" x2="14" y2="28" stroke-width="2.2" />
-        <line x1="9" y1="23" x2="19" y2="23" stroke-width="2.2" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 1.9}" fill="none">
+          <path d="M18 8c-2.8 1.2-4.8 3.6-4.8 5.8s2 4.6 4.8 5.8c-2-1.2-2.8-3.5-2.8-5.8s.8-4.6 2.8-5.8z" fill="${o ? 'none' : ink}" />
+          <path d="M15.2 17.5v7M11.5 21.5h7.4" />
+        </g>
       </g>`;
     },
   },
@@ -590,13 +646,16 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['sextile', 'aspect', 'astrology', 'six-pointed', 'star', 'asterisk', '⚹'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 3}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="5" x2="16" y2="27" />
-        <line x1="6.5" y1="10.5" x2="25.5" y2="21.5" />
-        <line x1="6.5" y1="21.5" x2="25.5" y2="10.5" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2.3}" fill="none">
+          <path d="M16 8.5v15M9.5 12.2l13 7.6M9.5 19.8l13-7.6" />
+        </g>
       </g>`;
     },
   },
@@ -608,14 +667,16 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['semisextile', 'aspect', 'astrology', 'thirty degrees', '⚺'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#3B82F6', stroke: '#1D4ED8' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="5" x2="16" y2="27" />
-        <line x1="16" y1="5" x2="25" y2="10" />
-        <line x1="16" y1="5" x2="7" y2="10" />
-        <line x1="11" y1="23" x2="21" y2="23" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M16 8.5v15M16 8.5l6.5 3.8M16 8.5l-6.5 3.8M12.2 20.5h7.6" />
+        </g>
       </g>`;
     },
   },
@@ -627,14 +688,16 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['quincunx', 'inconjunct', 'aspect', 'astrology', '150 degrees', '⚻'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#10B981', stroke: '#059669' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.5}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <line x1="16" y1="5" x2="16" y2="27" />
-        <line x1="16" y1="27" x2="25" y2="22" />
-        <line x1="16" y1="27" x2="7" y2="22" />
-        <line x1="11" y1="9" x2="21" y2="9" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <path d="M16 8.5v15M16 23.5l6.5-3.8M16 23.5l-6.5-3.8M12.2 11.5h7.6" />
+        </g>
       </g>`;
     },
   },
@@ -646,12 +709,17 @@ export const genderPlanetaryIcons: WimojiIconDef[] = [
     category: 'symbols',
     tags: ['sesquiquadrate', 'aspect', 'astrology', 'square', 'semisquare', '135 degrees', '⚼'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#0F172A' });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', stroke: '#DC2626' });
       const badge = getBadgeMarkup(opts);
-      const stroke = opts.style === 'outline' ? c.stroke : c.primary;
-      return `${badge}<g stroke="${stroke}" stroke-width="${opts.style === 'outline' ? opts.strokeWidth : 2.2}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <rect x="7" y="11" width="13" height="13" />
-        <line x1="20" y1="11" x2="26" y2="5" />
+      const sw = opts.strokeWidth ?? 2;
+      const o = opts.style === 'outline';
+      const ink = o ? c.stroke : (opts.style === 'duotone' ? c.secondary : '#FFFFFF');
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="26" height="26" rx="6" fill="${o ? 'none' : c.primary}" stroke="${c.stroke}" stroke-width="${o ? sw : 1.2}" />
+        <g stroke="${ink}" stroke-width="${o ? sw : 2}" fill="none">
+          <rect x="9.5" y="13.5" width="9" height="9" />
+          <path d="M18.5 13.5L23 9" />
+        </g>
       </g>`;
     },
   },

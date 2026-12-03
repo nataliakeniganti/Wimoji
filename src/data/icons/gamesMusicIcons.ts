@@ -125,30 +125,76 @@ export const gamesMusicIcons: WimojiIconDef[] = [
     category: 'sports-travel',
     tags: ['bowling', 'ball', 'pins', 'strike', 'spare', 'game', 'sport', 'alley', '🎳'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#FFFFFF', stroke: '#B91C1C' });
+      const c = resolveColors(opts, { fillPrimary: '#1E293B', fillSecondary: '#F8FAFC', fillAccent: '#EF4444', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="12" cy="19" r="8" />
-          <circle cx="10" cy="17" r="1" />
-          <circle cx="13" cy="16" r="1" />
-          <circle cx="11" cy="19" r="1" />
-          <!-- Pin -->
-          <path d="M22 6c1 0 2 1 2 3 0 2-1 4-1 6l1 7c0 1-1 2-2 2s-2-1-2-2l1-7c0-2-1-4-1-6 0-2 1-3 2-3z" />
-          <line x1="20" y1="12" x2="24" y2="12" />
+      const sw = opts.strokeWidth ?? 2;
+      const fine = Math.max(0.75, sw * 0.58);
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+      const clipId = `wimoji-bowling-pin-${opts.style}`;
+
+      const pinPath = 'M22.2 4.4 C23.6 4.4 24.5 5.6 24.4 7.4 C24.3 9.0 23.4 10.2 23.4 11.6 C23.4 13.0 25.4 15.6 25.6 19.2 C25.7 21.8 24.8 24.4 24.0 25.4 H20.4 C19.6 24.4 18.7 21.8 18.8 19.2 C19.0 15.6 21.0 13.0 21.0 11.6 C21.0 10.2 20.1 9.0 20.0 7.4 C19.9 5.6 20.8 4.4 22.2 4.4 Z';
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <!-- Bowling Pin Behind -->
+          <path d="${pinPath}" />
+          <line x1="20.4" y1="10.2" x2="24.0" y2="10.2" stroke-width="${fine}" />
+          <line x1="20.6" y1="12.2" x2="23.8" y2="12.2" stroke-width="${fine}" />
+          <!-- Bowling Ball & Three Finger Holes -->
+          <circle cx="12.2" cy="19.0" r="8.4" />
+          <circle cx="10.2" cy="16.4" r="1.0" stroke-width="${fine}" />
+          <circle cx="13.8" cy="15.4" r="1.0" stroke-width="${fine}" />
+          <circle cx="12.6" cy="18.8" r="1.0" stroke-width="${fine}" />
         </g>`;
       }
-      return `${badge}<g>
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <clipPath id="${clipId}">
+              <path d="${pinPath}" />
+            </clipPath>
+          </defs>
+          <path d="${pinPath}" fill="${c.primary}" />
+          <g clip-path="url(#${clipId})">
+            <rect x="18" y="9.8" width="8.5" height="1.15" fill="#FFFFFF" />
+            <rect x="18" y="11.8" width="8.5" height="1.15" fill="#FFFFFF" />
+          </g>
+          <circle cx="12.2" cy="19.0" r="8.6" fill="${c.primary}" stroke="#FFFFFF" stroke-width="1.1" />
+          <circle cx="10.2" cy="16.4" r="1.15" fill="#FFFFFF" />
+          <circle cx="13.8" cy="15.4" r="1.15" fill="#FFFFFF" />
+          <circle cx="12.6" cy="18.8" r="1.15" fill="#FFFFFF" />
+        </g>`;
+      }
+
+      const ballCol = c.primary;
+      const pinCol = isDuotone ? '#FFFFFF' : c.secondary;
+      const stripeCol = isDuotone ? c.secondary : c.accent;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <clipPath id="${clipId}">
+            <path d="${pinPath}" />
+          </clipPath>
+        </defs>
+
         <!-- White Bowling Pin with Red Neck Stripes -->
-        <path d="M22 5c1.5 0 2.5 1.5 2.5 3.5 0 2.5-1.2 4.5-1.2 6.5l1.2 8.5c0 1.2-1.2 2-2.5 2s-2.5-0.8-2.5-2l1.2-8.5c0-2-1.2-4-1.2-6.5C19.5 6.5 20.5 5 22 5z" fill="${c.secondary}" stroke="#94A3B8" stroke-width="1" />
-        <rect x="20.2" y="11" width="3.6" height="1.8" fill="${c.primary}" />
-        <rect x="20" y="13.5" width="4" height="1.8" fill="${c.primary}" />
-        <!-- Bowling Ball (Red) -->
-        <circle cx="11.5" cy="19" r="8.5" fill="${c.primary}" stroke="#991B1B" stroke-width="1.2" />
-        <!-- Finger Holes -->
-        <circle cx="9.5" cy="16.5" r="1.2" fill="#0F172A" />
-        <circle cx="13.5" cy="15.5" r="1.2" fill="#0F172A" />
-        <circle cx="11" cy="19.5" r="1.2" fill="#0F172A" />
+        <path d="${pinPath}" fill="${pinCol}" stroke="#94A3B8" stroke-width="0.9" />
+        <g clip-path="url(#${clipId})">
+          <rect x="18.0" y="9.8" width="8.5" height="1.2" fill="${stripeCol}" />
+          <rect x="18.0" y="11.8" width="8.5" height="1.2" fill="${stripeCol}" />
+          <path d="M23.2 5.0 C24.2 8.0 24.4 15.0 24.6 25.4 H26.2 V4.4 Z" fill="#CBD5E1" opacity="0.35" />
+        </g>
+        <path d="${pinPath}" fill="none" stroke="#94A3B8" stroke-width="0.85" />
+
+        <!-- Black Bowling Ball with Glossy Highlight & Finger Holes -->
+        <circle cx="12.2" cy="19.0" r="8.6" fill="${ballCol}" fill-opacity="${isDuotone ? c.duotoneOpacity : '1'}" stroke="${c.stroke}" stroke-width="1.0" />
+        <path d="M6.4 16.4 A6.4 6.4 0 0 1 11.8 12.2" fill="none" stroke="#64748B" stroke-width="1.4" opacity="0.7" />
+        <circle cx="10.2" cy="16.4" r="1.15" fill="#020617" stroke="#475569" stroke-width="0.5" />
+        <circle cx="13.8" cy="15.4" r="1.15" fill="#020617" stroke="#475569" stroke-width="0.5" />
+        <circle cx="12.6" cy="18.8" r="1.15" fill="#020617" stroke="#475569" stroke-width="0.5" />
       </g>`;
     },
   },
@@ -158,30 +204,51 @@ export const gamesMusicIcons: WimojiIconDef[] = [
     name: 'Flower Playing Cards',
     unicodeHex: 'U+1F3B4',
     category: 'time-media',
-    tags: ['hanafuda', 'flower playing cards', 'cards', 'japanese', 'game', 'tradition', 'pine', 'sun', '🎴'],
+    tags: ['hanafuda', 'flower playing cards', 'cards', 'japanese', 'game', 'tradition', 'moon', 'pine', 'sun', '🎴'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#0F172A', stroke: '#991B1B' });
+      const c = resolveColors(opts, { fillPrimary: '#EF4444', fillSecondary: '#0F172A', stroke: '#0F172A' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
+      const isOutline = opts.style === 'outline';
+      const isSilhouette = opts.style === 'silhouette';
+      const isDuotone = opts.style === 'duotone';
+
+      const hillCurve = 'M7.8 22.2 C10.8 21.2 13.0 15.2 18.4 15.0 C21.2 14.9 22.9 15.9 24.2 17.2';
+      const hillArea = `${hillCurve} L24.2 26.4 Q24.2 27.2 23.4 27.2 L8.6 27.2 Q7.8 27.2 7.8 26.4 Z`;
+
+      if (isOutline) {
+        const innerSw = Math.max(0.85, opts.strokeWidth * 0.6);
         return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <rect x="7" y="4" width="18" height="24" rx="2" />
-          <circle cx="16" cy="12" r="5" />
-          <path d="M16 17v11M12 28c1-4 3-7 4-10M20 28c-1-4-3-7-4-10" />
+          <rect x="6" y="3" width="20" height="26" rx="2.2" />
+          <rect x="8.1" y="5.1" width="15.8" height="21.8" rx="0.8" stroke-width="${innerSw}" />
+          <circle cx="12.6" cy="10.8" r="3.3" />
+          <path d="M8.1 22.0 C11.0 21.0 13.2 15.4 18.4 15.2 C21.0 15.1 22.6 16.0 23.9 17.2" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- Hanafuda Card Background (Ivory/White with Black Frame) -->
-        <rect x="7" y="4" width="18" height="24" rx="2.2" fill="#FEF3C7" stroke="#0F172A" stroke-width="1.5" />
-        <!-- Rising Red Sun Disc in Center -->
-        <circle cx="16" cy="12" r="5.5" fill="${c.primary}" />
-        <!-- Silhouette of Matsu Pine Tree Needles & Branches -->
-        <path d="M16 16v12" stroke="${c.secondary}" stroke-width="2.5" />
-        <path d="M9 28c2-4 5-8 7-11" stroke="${c.secondary}" stroke-width="2" stroke-linecap="round" />
-        <path d="M23 28c-2-4-5-8-7-11" stroke="${c.secondary}" stroke-width="2" stroke-linecap="round" />
-        <!-- Pine Needle Tuft clusters -->
-        <circle cx="11" cy="22" r="2.5" fill="#16A34A" />
-        <circle cx="21" cy="22" r="2.5" fill="#16A34A" />
-        <circle cx="16" cy="17" r="2.2" fill="#16A34A" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="3" width="20" height="26" rx="2.2" fill="${c.primary}" />
+          <rect x="7.8" y="4.8" width="16.4" height="22.4" rx="0.8" fill="none" stroke="#FFFFFF" stroke-width="1.0" />
+          <circle cx="12.6" cy="10.8" r="3.4" fill="#FFFFFF" />
+          <path d="${hillCurve}" fill="none" stroke="#FFFFFF" stroke-width="1.3" />
+        </g>`;
+      }
+
+      const outerStroke = isDuotone ? c.stroke : '#0F172A';
+      const skyOpacity = isDuotone ? c.duotoneOpacity : '1';
+      const frameStroke = isDuotone ? c.stroke : c.secondary;
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- White Hanafuda Card Sheet -->
+        <rect x="6" y="3" width="20" height="26" rx="2.2" fill="#FFFFFF" stroke="${outerStroke}" stroke-width="1.2" />
+        <!-- Crimson Sky Background (August / Susuki ni Tsuki) -->
+        <rect x="7.8" y="4.8" width="16.4" height="22.4" rx="0.8" fill="${c.primary}" fill-opacity="${skyOpacity}" />
+        <!-- Full White Moon in Upper Left -->
+        <circle cx="12.6" cy="10.8" r="3.6" fill="#FFFFFF" ${isDuotone ? `stroke="${c.stroke}" stroke-width="0.9"` : ''} />
+        <!-- Sweeping Black Pampas Grass Hill (Susuki) -->
+        <path d="${hillArea}" fill="${c.secondary}" />
+        <!-- Crisp Inner Black Hanafuda Frame -->
+        <rect x="7.8" y="4.8" width="16.4" height="22.4" rx="0.8" fill="none" stroke="${frameStroke}" stroke-width="1.2" />
       </g>`;
     },
   },
@@ -571,27 +638,58 @@ export const gamesMusicIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#0F172A', fillSecondary: '#94A3B8', stroke: '#020617' });
       const badge = getBadgeMarkup(opts);
-      if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      const sw = opts.strokeWidth ?? 2;
+      const isOutline = opts.style === 'outline';
+      const isDuotone = opts.style === 'duotone';
+      const isSilhouette = opts.style === 'silhouette';
+
+      const clefPath =
+        'M12.5 27.0 C12.5 28.8 15.3 29.0 15.8 26.6 L17.0 6.2 C17.2 3.8 18.7 3.4 19.0 5.4 C19.3 7.6 16.5 10.6 13.8 12.8 C11.2 14.9 10.2 17.5 11.4 20.1 C12.6 22.5 16.0 23.0 18.6 21.4 C20.8 20.0 20.8 16.8 18.5 15.5 C16.3 14.3 13.8 15.8 14.2 18.2 C14.5 19.6 16.0 20.0 16.6 19.0';
+      const staffYs = [8.5, 12.0, 15.5, 19.0, 22.5];
+
+      if (isOutline) {
+        return `${badge}<g stroke="${c.stroke}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <!-- 5 Staff lines -->
-          <line x1="3" y1="8" x2="29" y2="8" />
-          <line x1="3" y1="12" x2="29" y2="12" />
-          <line x1="3" y1="16" x2="29" y2="16" />
-          <line x1="3" y1="20" x2="29" y2="20" />
-          <line x1="3" y1="24" x2="29" y2="24" />
-          <!-- Treble Clef -->
-          <path d="M15 28c-2 0-3-2-1-3s3 0 3-2-2-3-4-3-4 3-4 6 3 5 6 5 5-2 5-6c0-6-6-10-6-16 0-3 1-5 2-5s2 2 2 4l-4 22" />
+          ${staffYs.map((y) => `<line x1="2.5" y1="${y}" x2="29.5" y2="${y}" stroke-width="${Math.max(0.9, sw * 0.55)}" opacity="0.7" />`).join('\n          ')}
+          <!-- Clear Treble G-Clef -->
+          <path d="${clefPath}" stroke-width="${sw}" />
+          <circle cx="12.5" cy="27.0" r="1.2" fill="${c.stroke}" stroke="none" />
+          <circle cx="16.5" cy="18.9" r="1.0" fill="${c.stroke}" stroke="none" />
         </g>`;
       }
-      return `${badge}<g>
-        <!-- 5 Horizontal Staff Lines -->
-        <line x1="3" y1="8" x2="29" y2="8" stroke="${c.secondary}" stroke-width="1" opacity="0.75" />
-        <line x1="3" y1="12" x2="29" y2="12" stroke="${c.secondary}" stroke-width="1" opacity="0.75" />
-        <line x1="3" y1="16" x2="29" y2="16" stroke="${c.secondary}" stroke-width="1" opacity="0.75" />
-        <line x1="3" y1="20" x2="29" y2="20" stroke="${c.secondary}" stroke-width="1" opacity="0.75" />
-        <line x1="3" y1="24" x2="29" y2="24" stroke="${c.secondary}" stroke-width="1" opacity="0.75" />
-        <!-- Treble G-Clef Graphic -->
-        <path d="M15 28c-2 0-3-1.8-1-2.8s3 0 3-1.8-1.8-2.5-3.5-2.5-3.5 2.5-3.5 5 2.5 4.5 5 4.5 4.5-2 4.5-5.5c0-5-5-9-5-14.5 0-3 1-4.8 2-4.8s2 1.8 2 3.5L14.5 28z" fill="${c.primary}" />
+
+      if (isSilhouette) {
+        return `${badge}<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+          ${staffYs.map((y) => `<line x1="2.5" y1="${y}" x2="29.5" y2="${y}" stroke="${c.primary}" stroke-width="1.0" opacity="0.55" />`).join('\n          ')}
+          <path d="${clefPath}" stroke="#FFFFFF" stroke-width="3.6" />
+          <path d="${clefPath}" stroke="${c.primary}" stroke-width="2.2" />
+          <circle cx="12.5" cy="27.0" r="1.3" fill="${c.primary}" />
+          <circle cx="16.5" cy="18.9" r="1.1" fill="${c.primary}" />
+        </g>`;
+      }
+
+      const staffCol = isDuotone ? c.secondary : '#94A3B8';
+      const clefCol = isDuotone ? c.primary : '#0F172A';
+
+      return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
+        <!-- 5 Crisp Horizontal Staff Lines -->
+        ${staffYs
+          .map(
+            (y) =>
+              `<line x1="2.5" y1="${y}" x2="29.5" y2="${y}" stroke="${staffCol}" stroke-width="1.05" opacity="0.85" />`
+          )
+          .join('\n        ')}
+        ${
+          !isDuotone
+            ? `<!-- Contrast Halo Around Treble Clef for Light & Dark Surfaces -->
+        <path d="${clefPath}" fill="none" stroke="#F8FAFC" stroke-width="3.8" />
+        <circle cx="12.5" cy="27.0" r="2.1" fill="#F8FAFC" />`
+            : ''
+        }
+        <!-- Crisp Treble G-Clef Curling Around G4 Line -->
+        <path d="${clefPath}" fill="none" stroke="${clefCol}" stroke-width="2.15" />
+        <circle cx="12.5" cy="27.0" r="1.35" fill="${clefCol}" />
+        <circle cx="16.5" cy="18.9" r="1.1" fill="${clefCol}" />
       </g>`;
     },
   },

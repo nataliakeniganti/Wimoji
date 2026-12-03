@@ -11,35 +11,72 @@ export const fantasyMythicalCreaturesIcons: WimojiIconDef[] = [
     category: 'faces-hands',
     tags: ['ogre', 'oni', 'japanese', 'monster', 'red mask', 'horns', 'fangs', 'creature', 'demon', '👹'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#DC2626', stroke: '#991B1B' });
+      const c = resolveColors(opts, { fillPrimary: '#DC2626', fillSecondary: '#7F1D1D', stroke: '#991B1B' });
       const badge = getBadgeMarkup(opts);
+      const isDuotone = opts.style === 'duotone';
+      const dark = isDuotone ? c.secondary : '#3B1A14';
+      const face = 'M5.5 17 C5.5 10.5 9.5 7 16 7 C22.5 7 26.5 10.5 26.5 17 C26.5 23 22.5 27.5 16 27.5 C9.5 27.5 5.5 23 5.5 17 Z';
+      const hornL = 'M9.8 10 C7.8 7.4 8 4.4 10.6 2.8 C10.4 5.2 11.6 7 13.8 8.2 Z';
+      const hornR = 'M22.2 10 C24.2 7.4 24 4.4 21.4 2.8 C21.6 5.2 20.4 7 18.2 8.2 Z';
+      const hair = 'M6.8 14 L6 9.6 L8.8 10.6 L9.2 6.8 L11.8 8.8 L13 4.6 L14.8 7.4 L16 3.6 L17.2 7.4 L19 4.6 L20.2 8.8 L22.8 6.8 L23.2 10.6 L26 9.6 L25.2 14 Z';
+      const mouth = 'M9 20.8 C12 22.4 20 22.4 23 20.8 C22.6 24.8 19.6 26.4 16 26.4 C12.4 26.4 9.4 24.8 9 20.8 Z';
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="16" cy="17" r="10" />
-          <polygon points="10,9 9,4 12,7" />
-          <polygon points="22,9 23,4 20,7" />
-          <circle cx="12" cy="15" r="2" />
-          <circle cx="20" cy="15" r="2" />
-          <path d="M11 23 H21" />
-          <polygon points="13,23 14,21 15,23" />
-          <polygon points="17,23 18,21 19,23" />
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${Math.min(opts.strokeWidth ?? 1, 1.3)}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${hornL}" />
+          <path d="${hornR}" />
+          <path d="${hair}" />
+          <path d="${face}" fill="#FFFFFF" />
+          <!-- Angry brows -->
+          <path d="M8.8 12.6 L13.6 14.2" />
+          <path d="M23.2 12.6 L18.4 14.2" />
+          <!-- Eyes -->
+          <ellipse cx="11.5" cy="15.6" rx="2" ry="1.5" />
+          <ellipse cx="20.5" cy="15.6" rx="2" ry="1.5" />
+          <!-- Nostrils -->
+          <path d="M15 18.4 H15.2 M16.8 18.4 H17" />
+          <!-- Grin with fangs -->
+          <path d="${mouth}" />
+          <path d="M10.6 21.6 L11.8 24 L12.8 22.2 M21.4 21.6 L20.2 24 L19.2 22.2" />
         </g>`;
       }
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="10,9 9,4 12,7" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.8" />
-        <polygon points="22,9 23,4 20,7" fill="#FEF08A" stroke="#CA8A04" stroke-width="0.8" />
-        <circle cx="16" cy="17" r="10" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <!-- Wild dark hair -->
-        <path d="M8 10 C10 8 13 8 16 8 C19 8 22 8 24 10" stroke="#1E293B" stroke-width="2.5" />
-        <!-- Fierce bulging eyes -->
-        <circle cx="12" cy="15" r="2.2" fill="#FFFFFF" />
-        <circle cx="12" cy="15" r="1" fill="#0F172A" />
-        <circle cx="20" cy="15" r="2.2" fill="#FFFFFF" />
-        <circle cx="20" cy="15" r="1" fill="#0F172A" />
-        <!-- Big mouth with upward fangs -->
-        <rect x="11" y="21.5" width="10" height="3" rx="1.5" fill="#1E293B" />
-        <polygon points="13,24.5 14,21.5 15,24.5" fill="#FFFFFF" />
-        <polygon points="17,24.5 18,21.5 19,24.5" fill="#FFFFFF" />
+        <defs>
+          <clipPath id="wimoji-ogre-mouth-clip"><path d="${mouth}" /></clipPath>
+        </defs>
+        <!-- Ivory horns -->
+        <path d="${hornL}" fill="${isDuotone ? c.secondary : '#FDE68A'}" stroke="${isDuotone ? c.stroke : '#CA8A04'}" stroke-width="0.8" />
+        <path d="${hornR}" fill="${isDuotone ? c.secondary : '#FDE68A'}" stroke="${isDuotone ? c.stroke : '#CA8A04'}" stroke-width="0.8" />
+        <!-- Wild spiky hair behind the mask, between the horns -->
+        <path d="${hair}" fill="${dark}" stroke="${dark}" stroke-width="0.8" />
+        <path d="M13 5.8 L14 8 M16 5 L16 8 M19 5.8 L18 8" stroke="${isDuotone ? c.stroke : '#6B3A2E'}" stroke-width="0.7" fill="none" opacity="0.8" />
+        <!-- Red mask with soft highlight -->
+        <path d="${face}" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <ellipse cx="16" cy="14" rx="8.8" ry="6.4" opacity="0.22" fill="${isDuotone ? c.secondary : '#FCA5A5'}" />
+        <!-- Wild dark hair on the forehead -->
+        <path d="M9.6 10.4 C11 7.8 14 7.4 16 8.6 C18 7.4 21 7.8 22.4 10.4 C20.2 9.8 18 10.4 16 11.6 C14 10.4 11.8 9.8 9.6 10.4 Z" fill="${dark}" stroke="none" />
+        <!-- Thick angry brows -->
+        <path d="M8.6 12.8 L13.8 14.4" stroke="${dark}" stroke-width="2.4" fill="none" />
+        <path d="M23.4 12.8 L18.2 14.4" stroke="${dark}" stroke-width="2.4" fill="none" />
+        <!-- Glaring yellow eyes -->
+        <ellipse cx="11.5" cy="15.8" rx="2.3" ry="1.7" fill="#FDE047" stroke="${dark}" stroke-width="0.6" />
+        <circle cx="11.8" cy="16" r="0.95" fill="#1E0F0A" />
+        <ellipse cx="20.5" cy="15.8" rx="2.3" ry="1.7" fill="#FDE047" stroke="${dark}" stroke-width="0.6" />
+        <circle cx="20.2" cy="16" r="0.95" fill="#1E0F0A" />
+        <!-- Nostrils -->
+        <ellipse cx="15" cy="18.6" rx="0.5" ry="0.7" fill="${c.stroke}" />
+        <ellipse cx="17" cy="18.6" rx="0.5" ry="0.7" fill="${c.stroke}" />
+        <!-- Wide grin -->
+        <path d="${mouth}" fill="${dark}" />
+        <g clip-path="url(#wimoji-ogre-mouth-clip)" fill="#FFFFFF">
+          <!-- Upper teeth band following the lip -->
+          <path d="M8 19.6 H24 V22.1 C20 23.3 12 23.3 8 22.1 Z" />
+          <!-- Big upper corner fangs -->
+          <polygon points="9.4,21 12.6,22 10.6,25" />
+          <polygon points="22.6,21 19.4,22 21.4,25" />
+          <!-- Lower fangs -->
+          <polygon points="13.4,26.6 14.4,23.8 15.4,26.6" />
+          <polygon points="16.6,26.6 17.6,23.8 18.6,26.6" />
+        </g>
       </g>`;
     },
   },
@@ -53,27 +90,50 @@ export const fantasyMythicalCreaturesIcons: WimojiIconDef[] = [
     category: 'faces-hands',
     tags: ['goblin', 'tengu', 'japanese', 'mask', 'long nose', 'red', 'creature', 'folklore', '👺'],
     renderContent: (opts) => {
-      const c = resolveColors(opts, { fillPrimary: '#DC2626', stroke: '#991B1B' });
+      const c = resolveColors(opts, { fillPrimary: '#DC2626', fillSecondary: '#7F1D1D', stroke: '#991B1B' });
       const badge = getBadgeMarkup(opts);
+      const isDuotone = opts.style === 'duotone';
+      const dark = isDuotone ? c.secondary : '#3B1A14';
+      const mask = 'M5.5 14 C5.5 8 9.5 4.5 16 4.5 C22.5 4.5 26.5 8 26.5 14 C26.5 19.5 24 24 20.5 26.2 C18.2 27.4 13.8 27.4 11.5 26.2 C8 24 5.5 19.5 5.5 14 Z';
+      const nose = 'M14.2 12.5 C17.5 12.3 22.5 14.6 27.6 19.2 C29.2 20.8 27.8 23.6 25.2 23 C21 22.2 17 20.6 14.2 18.6 Z';
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="round" stroke-linejoin="round" fill="none">
-          <circle cx="16" cy="17" r="10" />
-          <circle cx="12" cy="14" r="1.5" />
-          <circle cx="20" cy="14" r="1.5" />
-          <!-- Very long nose -->
-          <path d="M14 15 H9 C7 15 7 19 9 19 H14" />
-          <path d="M12 23 C14 25 18 25 20 23" />
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${Math.min(opts.strokeWidth ?? 1, 1.3)}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="${mask}" />
+          <!-- Long nose -->
+          <path d="${nose}" />
+          <!-- Angry brows -->
+          <path d="M7.5 8.8 L13 11.4" />
+          <path d="M24.5 8.4 L18.6 11.2" />
+          <!-- Eyes -->
+          <ellipse cx="11" cy="13.4" rx="2.2" ry="1.5" transform="rotate(18 11 13.4)" />
+          <ellipse cx="20.6" cy="13" rx="2.2" ry="1.5" transform="rotate(-18 20.6 13)" />
+          <!-- Frown -->
+          <path d="M9.5 24.2 C12 21.8 17.5 21.8 20.5 24.2" />
         </g>`;
       }
       return `${badge}<g stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="16" cy="17" r="10" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <!-- Thick bushy eyebrows and mustache -->
-        <path d="M10 12 L14 13 M22 12 L18 13" stroke="#FFFFFF" stroke-width="1.8" />
-        <circle cx="12" cy="15" r="1.2" fill="#0F172A" />
-        <circle cx="20" cy="15" r="1.2" fill="#0F172A" />
-        <!-- Famous long protruding nose -->
-        <rect x="7" y="16" width="9" height="3.5" rx="1.7" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
-        <path d="M12 23 C14 25 18 25 20 23" stroke="#1E293B" stroke-width="1.8" fill="none" />
+        <!-- Red mask with soft highlight -->
+        <path d="${mask}" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <ellipse cx="14" cy="11" rx="8.5" ry="6" opacity="0.22" fill="${isDuotone ? c.secondary : '#FCA5A5'}" />
+        <!-- Cheek wrinkles -->
+        <path d="M8 18 C9 19.5 10 20 11.2 20.2 M23.5 17 C23 18.5 22.2 19.4 21 20" stroke="${c.stroke}" stroke-width="0.8" fill="none" opacity="0.7" />
+        <!-- Long protruding nose with shaded underside -->
+        <path d="${nose}" fill="${c.primary}" stroke="${c.stroke}" stroke-width="0.8" />
+        <path d="M14.4 18.4 C17.4 20.4 21.2 22 25.2 22.8 C27.4 23.2 28.6 21.6 28 20.4 C25 21.4 19.5 20.6 14.4 17.2 Z" fill="${c.stroke}" opacity="0.35" stroke="none" />
+        <path d="M17 13.6 C19.6 14.2 22.6 16 25 18" stroke="#FCA5A5" stroke-width="1" fill="none" opacity="0.6" />
+        <!-- Eyes: white, brown iris, dark pupil -->
+        <ellipse cx="11" cy="13.4" rx="2.5" ry="1.8" transform="rotate(18 11 13.4)" fill="#FFFFFF" stroke="${dark}" stroke-width="0.6" />
+        <circle cx="11.3" cy="13.7" r="1.25" fill="${isDuotone ? c.secondary : '#8D5524'}" />
+        <circle cx="11.3" cy="13.7" r="0.6" fill="#1E0F0A" />
+        <ellipse cx="20.6" cy="13" rx="2.5" ry="1.8" transform="rotate(-18 20.6 13)" fill="#FFFFFF" stroke="${dark}" stroke-width="0.6" />
+        <circle cx="20.3" cy="13.3" r="1.25" fill="${isDuotone ? c.secondary : '#8D5524'}" />
+        <circle cx="20.3" cy="13.3" r="0.6" fill="#1E0F0A" />
+        <!-- Thick angry brows slanting down toward the nose -->
+        <path d="M7 8.6 L13.8 12" stroke="${dark}" stroke-width="2.6" fill="none" />
+        <path d="M25 8 L18 11.4" stroke="${dark}" stroke-width="2.6" fill="none" />
+        <!-- Dark moustache and downturned mouth -->
+        <path d="M6.8 19.4 C9.5 19.4 11.6 20.8 12.6 22.6" stroke="${dark}" stroke-width="2.2" fill="none" />
+        <path d="M9.8 24.6 C12.2 22 17.6 22 20.6 24.6" stroke="${dark}" stroke-width="2" fill="none" />
       </g>`;
     },
   },
@@ -191,33 +251,20 @@ export const fantasyMythicalCreaturesIcons: WimojiIconDef[] = [
     renderContent: (opts) => {
       const c = resolveColors(opts, { fillPrimary: '#A855F7', stroke: '#7E22CE' });
       const badge = getBadgeMarkup(opts);
+      // Classic 11x8 invader on a 2px grid (x 5..27, y 8..24), centered in the 32 box.
+      // Stroke is capped so it never fills the 2px pixel gaps.
+      const outlinePath = 'M9 8 L11 8 L11 10 L9 10 Z M11 10 L13 10 L13 12 L19 12 L19 10 L21 10 L21 8 L23 8 L23 10 L21 10 L21 12 L23 12 L23 14 L25 14 L25 16 L27 16 L27 22 L25 22 L25 18 L23 18 L23 22 L21 22 L21 20 L11 20 L11 22 L9 22 L9 18 L7 18 L7 22 L5 22 L5 16 L7 16 L7 14 L9 14 L9 12 L11 12 Z M13 14 L11 14 L11 16 L13 16 Z M21 14 L19 14 L19 16 L21 16 Z M11 22 L15 22 L15 24 L11 24 Z M21 22 L21 24 L17 24 L17 22 Z';
       if (opts.style === 'outline') {
-        return `${badge}<g stroke="${c.stroke}" stroke-width="${opts.strokeWidth}" stroke-linecap="square" stroke-linejoin="miter" fill="none">
-          <path d="M8 6 H10 V8 H8 Z M22 6 H24 V8 H22 Z" />
-          <path d="M10 8 H22 V14 H26 V22 H24 V26 H22 V22 H20 V26 H18 V22 H14 V26 H12 V22 H10 V26 H8 V22 H6 V14 H10 Z" />
-          <rect x="11" y="13" width="2" height="2" />
-          <rect x="19" y="13" width="2" height="2" />
+        return `${badge}<g stroke="${c.stroke}" stroke-width="${Math.min(opts.strokeWidth ?? 1, 1.2)}" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+          <path d="${outlinePath}" />
         </g>`;
       }
-      return `${badge}<g fill="${c.primary}">
-        <!-- Top antennas -->
-        <rect x="8" y="6" width="2" height="2" />
-        <rect x="22" y="6" width="2" height="2" />
-        <!-- Head / body pixel blocks -->
-        <rect x="10" y="8" width="12" height="2" />
-        <rect x="8" y="10" width="16" height="2" />
-        <rect x="6" y="12" width="20" height="4" />
-        <rect x="6" y="16" width="4" height="4" />
-        <rect x="12" y="16" width="8" height="4" />
-        <rect x="22" y="16" width="4" height="4" />
-        <!-- Tentacle feet -->
-        <rect x="6" y="20" width="2" height="4" />
-        <rect x="10" y="20" width="2" height="2" />
-        <rect x="20" y="20" width="2" height="2" />
-        <rect x="24" y="20" width="2" height="4" />
-        <!-- Pixel eyes cutout -->
-        <rect x="10" y="13" width="2" height="2" fill="#FFFFFF" />
-        <rect x="20" y="13" width="2" height="2" fill="#FFFFFF" />
+      return `${badge}<g shape-rendering="crispEdges">
+        <!-- Body: one merged path, so there are no hairline seams between pixel blocks -->
+        <path fill="${c.primary}" d="M9 8h2v2h-2z M21 8h2v2h-2z M11 10h2v2h-2z M19 10h2v2h-2z M9 12h14v2h-14z M7 14h4v2h-4z M13 14h6v2h-6z M21 14h4v2h-4z M5 16h22v2h-22z M5 18h2v2h-2z M9 18h14v2h-14z M25 18h2v2h-2z M5 20h2v2h-2z M9 20h2v2h-2z M21 20h2v2h-2z M25 20h2v2h-2z M11 22h4v2h-4z M17 22h4v2h-4z" />
+        <!-- Eyes -->
+        <rect x="11" y="14" width="2" height="2" fill="#FFFFFF" />
+        <rect x="19" y="14" width="2" height="2" fill="#FFFFFF" />
       </g>`;
     },
   },

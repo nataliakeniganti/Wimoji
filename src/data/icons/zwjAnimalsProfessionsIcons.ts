@@ -30,7 +30,7 @@ type FigLayer = { d: string; fill: string; stroke?: string; skin?: boolean };
 interface FigureSpec {
   id: string;
   layers: FigLayer[];
-  features: (ink: string, o: boolean, s: boolean) => string;
+  features: (ink: string, o: boolean, s: boolean, d?: boolean) => string;
 }
 
 const figEllipse = (cx: number, cy: number, rx: number, ry: number) =>
@@ -66,7 +66,7 @@ function renderBustFigure(opts: WimojiStyleOptions, fig: FigureSpec, k = 1, tx =
   const ink = o ? c.stroke : s ? '#FFFFFF' : '#37474F';
   return `${badge}<g transform="translate(${tx} ${ty}) scale(${k})" stroke-linecap="round" stroke-linejoin="round">
         ${body}
-        ${fig.features(ink, o, s)}
+        ${fig.features(ink, o, s, d)}
       </g>`;
 }
 
@@ -113,7 +113,8 @@ function buildProfessionTrio(
     chestLayers: FigLayer[];
     hatLayers?: FigLayer[];
     propLayers?: FigLayer[];
-    extraFeatures?: (ink: string, o: boolean, s: boolean) => string;
+    hairBackOverride?: string;
+    extraFeatures?: (ink: string, o: boolean, s: boolean, d?: boolean) => string;
     glasses?: boolean;
   }
 ): WimojiIconDef[] {
@@ -125,7 +126,7 @@ function buildProfessionTrio(
     const name = `${gp.namePrefix}${spec.baseName}`.trim();
 
     const baseLayers = figBase(spec.shirt, spec.shirtStroke, g !== 'woman');
-    const hairBack: FigLayer[] = g === 'woman' ? [{ d: LONG_HAIR_BACK, fill: gp.hairColor }] : [];
+    const hairBack: FigLayer[] = g === 'woman' ? [{ d: spec.hairBackOverride ?? LONG_HAIR_BACK, fill: gp.hairColor }] : [];
     const hairTop: FigLayer[] =
       g === 'woman'
         ? [{ d: FRINGE, fill: gp.hairColor }]
@@ -152,7 +153,7 @@ function buildProfessionTrio(
             ...(spec.hatLayers || []),
             ...(spec.propLayers || []),
           ],
-          features: (ink, o, s) => {
+          features: (ink, o, s, d) => {
             const brows =
               g === 'man'
                 ? figLine(ink, 'M11.6 11.4 L14.4 11.1 M17.6 11.1 L20.4 11.4', 1.1)
@@ -167,7 +168,7 @@ function buildProfessionTrio(
                 `<rect x="16.6" y="12.0" width="4.2" height="3.0" rx="0.9" fill="none" stroke="${ink}" stroke-width="0.9" />` +
                 figLine(ink, 'M15.4 13.4 H16.6', 0.9)
               : '';
-            return brows + eyes + glasses + smile + (spec.extraFeatures ? spec.extraFeatures(ink, o, s) : '');
+            return brows + eyes + glasses + smile + (spec.extraFeatures ? spec.extraFeatures(ink, o, s, d) : '');
           },
         }),
     };
@@ -592,18 +593,36 @@ export const zwjAnimalsProfessionsIcons: WimojiIconDef[] = [
     shirt: '#F8FAFC',
     shirtStroke: '#94A3B8',
     tags: ['astronaut', 'cosmonaut', 'space', 'helmet', 'spacesuit', 'nasa'],
+    hairBackOverride:
+      'M10.2 12.2 C9.4 6.6 12.2 4.2 16 4.2 C19.8 4.2 22.6 6.6 21.8 12.2 C21.6 15.2 21.4 17.6 19.6 18.8 L12.4 18.8 C10.6 17.6 10.4 15.2 10.2 12.2 Z',
     backLayers: [
-      { d: figEllipse(16, 12.2, 8.8, 9.2), fill: '#E2E8F0', stroke: '#64748B' },
+      { d: figEllipse(16, 11.8, 9.0, 9.6), fill: '#E2E8F0', stroke: '#64748B' },
+      { d: figEllipse(16, 12.0, 7.7, 8.5), fill: '#BAE6FD', stroke: '#64748B' },
     ],
     chestLayers: [
-      { d: 'M12.4 24.2 H19.6 V29.6 H12.4 Z', fill: '#CBD5E1', stroke: '#64748B' },
-      { d: figCircle(14.2, 26.8, 0.9), fill: '#EF4444' },
-      { d: figCircle(17.8, 26.8, 0.9), fill: '#2563EB' },
+      { d: 'M10.6 19.8 C12.6 21.6 19.4 21.6 21.4 19.8 L20.8 22.4 C18.4 23.8 13.6 23.8 11.2 22.4 Z', fill: '#CBD5E1', stroke: '#64748B' },
+      { d: 'M12.4 24.4 H19.6 V29.8 H12.4 Z', fill: '#CBD5E1', stroke: '#64748B' },
+      { d: figCircle(14.2, 27.1, 0.9), fill: '#EF4444' },
+      { d: figCircle(17.8, 27.1, 0.9), fill: '#2563EB' },
     ],
-    hatLayers: [
-      { d: 'M8.2 12.2 A7.8 8.0 0 1 0 23.8 12.2 A7.8 8.0 0 1 0 8.2 12.2 Z', fill: '#38BDF8', stroke: '#0284C7' },
-      { d: 'M10.2 9.4 C11.4 7.0 14.0 6.2 16.4 6.6', fill: '#FFFFFF', stroke: '#FFFFFF' },
-    ],
+    extraFeatures: (ink, o, s, d) => {
+      if (o) {
+        return figLine(ink, 'M10.4 9.2 C11.3 7.0 13.4 6.0 15.6 6.2', 0.75);
+      }
+      if (s) {
+        return `<ellipse cx="16" cy="12.0" rx="7.7" ry="8.5" fill="none" stroke="#FFFFFF" stroke-width="0.9" />`;
+      }
+      if (d) {
+        return (
+          `<ellipse cx="16" cy="12.0" rx="7.7" ry="8.5" fill="none" stroke="${ink}" stroke-width="0.9" />` +
+          `<path d="M10.2 9.4 C11.2 6.8 13.6 5.6 16.0 5.9" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity="0.8" />`
+        );
+      }
+      return (
+        `<ellipse cx="16" cy="12.0" rx="7.7" ry="8.5" fill="#38BDF8" fill-opacity="0.16" stroke="#0284C7" stroke-width="0.9" />` +
+        `<path d="M10.2 9.4 C11.2 6.8 13.6 5.6 16.0 5.9" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.85" />`
+      );
+    },
   }),
 
   // Firefighter (🧑‍🚒 👨‍🚒 👩‍🚒)

@@ -312,6 +312,9 @@ export const notoFacesIcons: WimojiIconDef[] = [
       const isSilhouette = opts.style === 'silhouette';
       const isDuotone = opts.style === 'duotone';
 
+      const leftTear = '<path d="M8.6 14 C9.5 16.1 11.1 17.6 11.1 19.7 C11.1 21.3 10 22.4 8.6 22.4 C7.2 22.4 6.1 21.3 6.1 19.7 C6.1 17.6 7.7 16.1 8.6 14 Z"';
+      const rightTear = '<path d="M23.4 14 C24.3 16.1 25.9 17.6 25.9 19.7 C25.9 21.3 24.8 22.4 23.4 22.4 C22 22.4 20.9 21.3 20.9 19.7 C20.9 17.6 22.5 16.1 23.4 14 Z"';
+
       if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
@@ -319,8 +322,8 @@ export const notoFacesIcons: WimojiIconDef[] = [
           <path d="M18.2 13.5 C19.2 11.5 22 11.5 23 13.5" stroke-width="${sw}" />
           <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" />
           <path d="M10.15 18.71 L21.85 18.71" stroke-width="${Math.max(1, sw * 0.7)}" />
-          <path d="M7 15 C5.5 15.5 4.5 17.5 5 19 C5.8 20.8 8 20.5 7.8 18.5 Z" />
-          <path d="M25 15 C26.5 15.5 27.5 17.5 27 19 C26.2 20.8 24 20.5 24.2 18.5 Z" />
+          <g transform="rotate(42 8.6 14)">${leftTear} stroke-width="${Math.max(1, sw * 0.8)}" /></g>
+          <g transform="rotate(-42 23.4 14)">${rightTear} stroke-width="${Math.max(1, sw * 0.8)}" /></g>
         </g>`;
       }
 
@@ -331,8 +334,8 @@ export const notoFacesIcons: WimojiIconDef[] = [
             <path d="M9 13.5 C10 11.5 12.8 11.5 13.8 13.5" stroke-width="2.2" fill="none" />
             <path d="M18.2 13.5 C19.2 11.5 22 11.5 23 13.5" stroke-width="2.2" fill="none" />
             <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" stroke="none" />
-            <path d="M7 15 C5.5 15.5 4.5 17.5 5 19 C5.8 20.8 8 20.5 7.8 18.5 Z" stroke="none" />
-            <path d="M25 15 C26.5 15.5 27.5 17.5 27 19 C26.2 20.8 24 20.5 24.2 18.5 Z" stroke="none" />
+            <g transform="rotate(42 8.6 14)">${leftTear} stroke="none" /></g>
+            <g transform="rotate(-42 23.4 14)">${rightTear} stroke="none" /></g>
           </g>
         </g>`;
       }
@@ -352,8 +355,14 @@ export const notoFacesIcons: WimojiIconDef[] = [
         <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" id="Path" fill="${mouthColor}" />
         <path d="M22 17 C22 17.6 21.95 18.17 21.85 18.71 L10.15 18.71 C10.05 18.17 10 17.6 10 17 L22 17 Z" fill-rule="evenodd" id="Path 1" fill="${teethColor}" />
         <path transform="matrix(-1, 0, 0, -1, 32, 41.102)" d="M16 17.3 C15.2 17.3 14.45 17.44 13.77 17.7 C13.95 18.49 14.51 19.31 16 19.55 C17.49 19.31 18.05 18.49 18.23 17.7 C17.55 17.44 16.8 17.3 16 17.3 Z" fill-rule="evenodd" id="Path 3" fill="${tongueColor}" />
-        <path d="M7 15 C5.5 15.5 4.5 17.5 5 19 C5.8 20.8 8 20.5 7.8 18.5 Z" fill="${tearColor}" stroke="${tearStroke}" stroke-width="0.6" />
-        <path d="M25 15 C26.5 15.5 27.5 17.5 27 19 C26.2 20.8 24 20.5 24.2 18.5 Z" fill="${tearColor}" stroke="${tearStroke}" stroke-width="0.6" />
+        <g transform="rotate(42 8.6 14)">
+          ${leftTear} fill="${tearColor}" stroke="${tearStroke}" stroke-width="0.6" />
+          <ellipse cx="7.7" cy="20" rx="0.6" ry="1.15" fill="#FFFFFF" />
+        </g>
+        <g transform="rotate(-42 23.4 14)">
+          ${rightTear} fill="${tearColor}" stroke="${tearStroke}" stroke-width="0.6" />
+          <ellipse cx="22.5" cy="20" rx="0.6" ry="1.15" fill="#FFFFFF" />
+        </g>
       </g>`;
     },
   },
@@ -484,6 +493,8 @@ export const notoFacesIcons: WimojiIconDef[] = [
       const isSilhouette = opts.style === 'silhouette';
       const isDuotone = opts.style === 'duotone';
 
+      const sweatDrop = 'M25.8 5 C26.6 7 28.3 8.4 28.3 10.6 C28.3 12.2 27.2 13.2 25.8 13.2 C24.4 13.2 23.3 12.2 23.3 10.6 C23.3 8.4 25 7 25.8 5 Z';
+
       if (isOutline) {
         return `${badge}<g stroke="${c.stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" fill="none">
           <ellipse cx="16" cy="16" rx="12.5" ry="12.5" />
@@ -491,7 +502,7 @@ export const notoFacesIcons: WimojiIconDef[] = [
           <path d="M18.5 13.5 C19.2 11 21.8 11 22.5 13.5" stroke-width="${sw}" />
           <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" />
           <path d="M10.15 18.71 L21.85 18.71" stroke-width="${Math.max(1, sw * 0.7)}" />
-          <path d="M7 7.5 C5.8 7.5 5 9 6.2 10.8 C7.5 12.5 8.8 11.5 8.5 9.8 C8.2 8.5 7.8 7.5 7 7.5 Z" />
+          <path d="${sweatDrop}" stroke-width="${Math.max(1, sw * 0.8)}" />
         </g>`;
       }
 
@@ -502,7 +513,7 @@ export const notoFacesIcons: WimojiIconDef[] = [
             <path d="M9.5 13.5 C10.2 11 12.8 11 13.5 13.5" />
             <path d="M18.5 13.5 C19.2 11 21.8 11 22.5 13.5" />
             <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" fill="#FFFFFF" stroke="none" />
-            <path d="M7 7.5 C5.8 7.5 5 9 6.2 10.8 C7.5 12.5 8.8 11.5 8.5 9.8 C8.2 8.5 7.8 7.5 7 7.5 Z" fill="#FFFFFF" stroke="none" />
+            <path d="${sweatDrop}" fill="#FFFFFF" stroke="none" />
           </g>
         </g>`;
       }
@@ -517,12 +528,13 @@ export const notoFacesIcons: WimojiIconDef[] = [
       return `${badge}<g>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" id="Ellipse" fill="${c.primary}" stroke="${c.stroke}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-width="0.8" />
         <ellipse cx="16" cy="15" rx="11" ry="11" id="Ellipse 1" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
-        <path d="M7 7.5 C5.8 7.5 5 9 6.2 10.8 C7.5 12.5 8.8 11.5 8.5 9.8 C8.2 8.5 7.8 7.5 7 7.5 Z" fill="${sweatColor}" stroke="${sweatStroke}" stroke-width="0.6" />
         <path d="M9.5 13.5 C10.2 11 12.8 11 13.5 13.5" stroke="${eyeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
         <path d="M18.5 13.5 C19.2 11 21.8 11 22.5 13.5" stroke="${eyeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
         <path d="M10 17 L22 17 C22 21.2 19.5 23.8 16 23.8 C12.5 23.8 10 21.2 10 17 Z" id="Path" fill="${mouthColor}" />
         <path d="M22 17 C22 17.6 21.95 18.17 21.85 18.71 L10.15 18.71 C10.05 18.17 10 17.6 10 17 L22 17 Z" fill-rule="evenodd" id="Path 1" fill="${teethColor}" />
         <path transform="matrix(-1, 0, 0, -1, 32, 41.102)" d="M16 17.3 C15.2 17.3 14.45 17.44 13.77 17.7 C13.95 18.49 14.51 19.31 16 19.55 C17.49 19.31 18.05 18.49 18.23 17.7 C17.55 17.44 16.8 17.3 16 17.3 Z" fill-rule="evenodd" id="Path 3" fill="${tongueColor}" />
+        <path d="${sweatDrop}" fill="${sweatColor}" stroke="${sweatStroke}" stroke-width="0.6" />
+        <ellipse cx="25" cy="10.9" rx="0.6" ry="1.1" fill="#FFFFFF" />
       </g>`;
     },
   },
@@ -725,12 +737,20 @@ export const notoFacesIcons: WimojiIconDef[] = [
       const eyeColor = isDuotone ? c.secondary : '#37474F';
       const mouthColor = isDuotone ? c.secondary : '#37474F';
       const blushColor = isDuotone ? c.secondary : '#FB7185';
+      const blushGradId = `wimoji-smiling-eyes-blush${isDuotone ? '-duotone' : ''}`;
 
       return `${badge}<g>
+        <defs>
+          <radialGradient id="${blushGradId}" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="${blushColor}" stop-opacity="0.8" />
+            <stop offset="52%" stop-color="${blushColor}" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="${blushColor}" stop-opacity="0" />
+          </radialGradient>
+        </defs>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" id="Ellipse" fill="${c.primary}" stroke="${c.stroke}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-width="0.8" />
         <ellipse cx="16" cy="15" rx="11" ry="11" id="Ellipse 1" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
-        <ellipse cx="8.5" cy="16.5" rx="2.2" ry="1.3" fill="${blushColor}" opacity="0.65" />
-        <ellipse cx="23.5" cy="16.5" rx="2.2" ry="1.3" fill="${blushColor}" opacity="0.65" />
+        <ellipse cx="8.5" cy="16.5" rx="2.7" ry="1.7" fill="url(#${blushGradId})" />
+        <ellipse cx="23.5" cy="16.5" rx="2.7" ry="1.7" fill="url(#${blushGradId})" />
         <path d="M9.5 13 C10.2 10.8 12.8 10.8 13.5 13" stroke="${eyeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
         <path d="M18.5 13 C19.2 10.8 21.8 10.8 22.5 13" stroke="${eyeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
         <path d="M11.5 18 C13 22 19 22 20.5 18" stroke="${mouthColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
@@ -831,13 +851,10 @@ export const notoFacesIcons: WimojiIconDef[] = [
 
       const eyeColor = isDuotone ? c.secondary : '#37474F';
       const mouthColor = isDuotone ? c.secondary : '#37474F';
-      const blushColor = isDuotone ? c.secondary : '#FB7185';
 
       return `${badge}<g>
         <ellipse cx="16" cy="16" rx="12.5" ry="12.5" id="Ellipse" fill="${c.primary}" stroke="${c.stroke}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-width="0.8" />
         <ellipse cx="16" cy="15" rx="11" ry="11" id="Ellipse 1" opacity="0.3" fill="${isDuotone ? c.secondary : '#FFE082'}" />
-        <ellipse cx="8.5" cy="16" rx="2" ry="1.1" fill="${blushColor}" opacity="0.45" />
-        <ellipse cx="23.5" cy="16" rx="2" ry="1.1" fill="${blushColor}" opacity="0.45" />
         <path d="M9.5 9.5 C10.5 8.2 12.5 8.2 13.5 9.5" stroke="${eyeColor}" stroke-width="1.3" stroke-linecap="round" fill="none" />
         <path d="M18.5 9.5 C19.5 8.2 21.5 8.2 22.5 9.5" stroke="${eyeColor}" stroke-width="1.3" stroke-linecap="round" fill="none" />
         <path d="M9.5 13.5 C10.5 15.5 12.5 15.5 13.5 13.5" stroke="${eyeColor}" stroke-width="2.2" stroke-linecap="round" fill="none" />
