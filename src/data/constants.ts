@@ -4,8 +4,8 @@ export const WIMOJI_VENDOR_URLS = {
   githubRepo: 'https://github.com/nataliakeniganti/Wimoji',
   emojipediaVendor: 'https://emojipedia.org/wimoji',
   emojipediaSupport: 'https://emojipedia.org/contact',
-  statusLabel: 'Upcoming',
-  statusNote: 'Upcoming — pending Emojipedia support',
+  statusLabel: 'Released',
+  statusNote: 'Released on Emojipedia',
 } as const;
 
 export const PALETTE_PRESETS: WimojiPalette[] = [
