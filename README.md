@@ -20,7 +20,7 @@
 
 - **Find the right artwork:** search by name, category, Unicode value, or tags.
 - **Match your style:** preview color, outline, duotone, and silhouette; customize palettes, strokes, badges, and skin tones.
-- **Export for your product:** copy SVG markup, download selected icons as a ZIP, or generate PNGs at 64, 128, 256, and 512 px.
+- **Export for your product:** copy SVG markup, download selected icons as a ZIP, or generate PNGs and React TSX components.
 - **Make text resolution-independent:** convert text to vector paths using included glyph outlines, so SVGs do not depend on fonts at render time.
 - **Automate from the terminal:** retrieve artwork by emoji, name, ID, or Unicode code point with the Wimoji CLI.
 
@@ -40,6 +40,13 @@ wimoji get "🎉" > party-popper.svg
 ```
 
 Use `--style color|outline|duotone|silhouette` and `--size <pixels>` to customize the result. Run `wimoji --help` for all commands.
+
+## Sources
+
+- [GitHub repository](https://github.com/nataliakeniganti/Wimoji)
+- [Emojipedia vendor page](https://emojipedia.org/wimoji)
+- [npm package](https://www.npmjs.com/package/wimoji)
+- [Web studio](https://nataliakeniganti.github.io/Wimoji/)
 
 [![Deploy website](https://github.com/nataliakeniganti/Wimoji/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/nataliakeniganti/Wimoji/actions/workflows/deploy-pages.yml)
 [![Generate SVGs](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-svgs.yml/badge.svg)](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-svgs.yml)
