@@ -6,6 +6,8 @@
   <a href="https://nataliakeniganti.github.io/Wimoji/"><strong>Open the web studio →</strong></a>
   &nbsp;&nbsp;
   <a href="https://www.npmjs.com/package/wimoji"><strong>Get the npm CLI</strong></a>
+  &nbsp;&nbsp;
+  <a href="https://emojipedia.org/wimoji"><strong>Wimoji on Emojipedia →</strong></a>
 </p>
 
 <p>
@@ -45,6 +47,7 @@ Use `--style color|outline|duotone|silhouette` and `--size <pixels>` to customiz
 [![Generate Fonts](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-fonts.yml/badge.svg)](https://github.com/nataliakeniganti/Wimoji/actions/workflows/generate-fonts.yml)
 [![Latest release](https://img.shields.io/github/v/release/nataliakeniganti/Wimoji.svg?style=flat)](https://github.com/nataliakeniganti/Wimoji/releases)
 [![npm](https://img.shields.io/npm/v/wimoji.svg?style=flat)](https://www.npmjs.com/package/wimoji)
+[![Emojipedia](https://img.shields.io/badge/Emojipedia-Wimoji-0c4a6e.svg)](https://emojipedia.org/wimoji)
 [![Fonts](https://img.shields.io/badge/fonts-9%20formats-2b6cb0.svg?style=flat)](font/)
 [![Artwork](https://img.shields.io/badge/artwork-CC%20BY%204.0-8a2be2.svg?style=flat)](color/)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)](LICENSE)
